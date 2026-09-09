@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import i18n from './i18n/index.js';
 import Loading from './layouts/Loading';
+import RobotError, { ErrorBoundary } from './layouts/Robot-Error';
 import Navbar from './layouts/Navbar';
 import Footer from './layouts/Footer';
 import Wa from './layouts/Wa';
@@ -169,6 +170,8 @@ export default function App() {
       <Route path="/product/maintenance" element={<Maintenance />} />
       <Route path="/product/app-and-game" element={<AppAndGame />} />
       <Route path="/product/ai" element={<Ai />} />
+      {/* 404 — semua route yang tidak dikenal */}
+      <Route path="*" element={<RobotError code={404} detail={location.pathname} />} />
     </Routes>
   );
 }
@@ -294,7 +297,7 @@ function HomePage({ displayedText }) {
       </section>
 
       {/* 3. KLIEN & ULASAN */}
-      <section id="klien" className="relative py-28 bg-[#070b14] overflow-hidden border-b border-cyan-500/10">
+      {/*<section id="klien" className="relative py-28 bg-[#070b14] overflow-hidden border-b border-cyan-500/10">
         <div
           className="absolute inset-0 pointer-events-none opacity-20"
           style={{
@@ -353,7 +356,7 @@ function HomePage({ displayedText }) {
             </div>
           </div>
         </div>
-      </section>
+      </section>*/}
 
       {/* 4. BLOG */}
       <BlogSection />

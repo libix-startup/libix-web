@@ -36,13 +36,13 @@
   "blog": {
     "label": "Blog",
     "title_pre": "Latest",
-    "title_highlight": "Articles",
+    "title_highlight": "Blogs",
     "subtitle_pre": "Insights, tips, and stories from the Libix Technology team",
     "read": "Read",
-    "error": "Unable to load articles at the moment. Please try again later.",
+    "error": "Unable to load blogs at the moment. Please try again later.",
     "error_link": "Visit blog.libix.tech directly",
-    "empty": "No articles published yet.",
-    "view_all": "View All Articles"
+    "empty": "No blogs published yet.",
+    "view_all": "View All Blogs"
   },
   "support": {
     "label": "Tech Stack",
@@ -347,6 +347,25 @@
   },
   "robot2": {
     "msg": "Hey, still here? Come on, get a free consultation now. Just tap the WA button!"
+  },
+  "err": {
+    "e404_title": "NOT FOUND",
+    "e404_msg": "The page you're looking for doesn't exist, has been moved, or the address is incorrect. Let me take you back!",
+    "e403_title": "FORBIDDEN",
+    "e403_msg": "Access to this page is not allowed. You do not have permission to enter here!",
+    "e401_title": "WHO ARE YOU?",
+    "e401_msg": "You need to log in or authenticate before you can access this page.",
+    "e500_title": "BROKEN",
+    "e500_msg": "The server is having issues. This is not your fault, our team is working on it!",
+    "e503_title": "OFFLINE",
+    "e503_msg": "The service is currently unavailable or under maintenance. Please try again in a moment!",
+    "offline_title": "NO SIGNAL",
+    "offline_msg": "Your internet connection is lost. Check your network and try again!",
+    "crash_title": "ERROR",
+    "crash_msg": "Something went wrong on our end. Try reloading the page, or contact support if the issue continues.",
+    "cta_home": "Back to Home",
+    "cta_reload": "Reload Page",
+    "contact_support": "Contact Support via WhatsApp"
   },
   "ai_page": {
     "hero_label": "Artificial Intelligence (AI)",

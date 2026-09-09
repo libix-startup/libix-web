@@ -148,18 +148,6 @@ export default function BlogSection() {
             </span>
           </h2>
           <div className="w-12 h-1 bg-cyan-400 rounded-full mb-6 shadow-[0_0_10px_#22d3ee]"></div>
-          <p className="text-slate-400 max-w-xl leading-relaxed">
-            {t('blog.subtitle_pre')}{' '}
-            <a
-              href={BLOG_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-cyan-400 hover:text-cyan-300 underline underline-offset-2 transition-colors"
-            >
-              blog.libix.tech
-            </a>
-            .
-          </p>
         </div>
 
         {/* Konten */}

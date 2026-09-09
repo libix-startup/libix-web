@@ -54,7 +54,7 @@ export default function Navbar() {
   const menuItems = [
     { nameKey: 'nav.beranda', href: '#beranda', id: 'beranda' },
     { nameKey: 'nav.tentang', href: '#tentang', id: 'tentang' },
-    { nameKey: 'nav.klien', href: '#klien', id: 'klien' },
+    //{ nameKey: 'nav.klien', href: '#klien', id: 'klien' },
     { nameKey: 'nav.blog', href: '#blog', id: 'blog' },
     { nameKey: 'nav.support', href: '#support', id: 'support' },
     { nameKey: 'nav.biaya', href: '#biaya', id: 'biaya' },

@@ -35,14 +35,14 @@
   },
   "blog": {
     "label": "Blog",
-    "title_pre": "Artikel",
+    "title_pre": "Blog",
     "title_highlight": "Terbaru",
     "subtitle_pre": "Insight, tips, dan cerita dari tim Libix Technology",
     "read": "Baca",
-    "error": "Tidak dapat memuat artikel saat ini. Coba lagi nanti.",
+    "error": "Tidak dapat memuat blog saat ini. Coba lagi nanti.",
     "error_link": "Kunjungi blog.libix.tech langsung",
-    "empty": "Belum ada artikel yang dipublikasikan.",
-    "view_all": "Lihat Semua Artikel"
+    "empty": "Belum ada blog yang dipublikasikan.",
+    "view_all": "Lihat Semua Blog"
   },
   "support": {
     "label": "Support Teknologi",
@@ -347,6 +347,25 @@
   },
   "robot2": {
     "msg": "Hallo, kok masih di sini?...yuk konsultasi gratis sekarang, langsung klik aja tombol WA nya ya!!"
+  },
+  "err": {
+    "e404_title": "TIDAK DITEMUKAN",
+    "e404_msg": "Halaman yang kamu cari tidak ada, sudah dipindah, atau salah alamat. Biar aku antarkan kembali!",
+    "e403_title": "DILARANG",
+    "e403_msg": "Akses ke halaman ini tidak diizinkan. Kamu tidak punya hak untuk masuk ke sini!",
+    "e401_title": "SIAPA KAMU?",
+    "e401_msg": "Kamu perlu login atau autentikasi dulu sebelum bisa mengakses halaman ini.",
+    "e500_title": "RUSAK",
+    "e500_msg": "Server sedang batuk-batuk. Ini bukan salah kamu, tim kami sedang memperbaikinya!",
+    "e503_title": "OFFLINE",
+    "e503_msg": "Layanan sedang tidak tersedia atau sedang maintenance. Coba lagi beberapa saat ya!",
+    "offline_title": "SINYAL HILANG",
+    "offline_msg": "Koneksi internetmu terputus. Cek jaringanmu lalu coba lagi!",
+    "crash_title": "ERROR",
+    "crash_msg": "Ada yang tidak beres di sistem kami. Coba muat ulang halaman, atau hubungi support jika masalah berlanjut.",
+    "cta_home": "Kembali ke Beranda",
+    "cta_reload": "Muat Ulang",
+    "contact_support": "Hubungi Support via WhatsApp"
   },
   "ai_page": {
     "hero_label": "Artificial Intelligence (AI)",
