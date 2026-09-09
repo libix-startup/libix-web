@@ -1,0 +1,35 @@
+{
+  "name": "Libix Technology",
+  "short_name": "Libix",
+  "description": "Jasa pembuatan web, aplikasi mobile, SaaS, dan AI terpercaya di Indonesia. Biaya fleksibel, hasil maksimal.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "orientation": "portrait-primary",
+  "lang": "id",
+  "scope": "/",
+  "categories": ["business", "productivity", "technology"],
+  "icons": [
+    {
+      "src": "/libix-logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/libix-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/thumbnail.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "label": "Libix Technology Homepage"
+    }
+  ]
+}
