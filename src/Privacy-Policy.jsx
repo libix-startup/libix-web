@@ -57,7 +57,7 @@ export default function PrivacyPolicy() {
                 <path d="M 0 0 L 20 8 L 40 0" />
               </svg>
             </div>
-            <h1 className="animate-cyber-text text-4xl sm:text-5xl md:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-cyan-400 to-fuchsia-500 mb-6 tracking-tight drop-shadow-[0_0_25px_rgba(34,211,238,0.6)] py-2 leading-tight">
+            <h1 className="animate-cyber-text text-4xl sm:text-5xl md:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-cyan-400 to-fuchsia-500 mb-6 tracking-tight drop-shadow-[0_0_25px_rgba(34,211,238,0.6)] pt-1 pb-3 leading-none">
               LIBIX TECHNOLOGY
             </h1>
           </div>

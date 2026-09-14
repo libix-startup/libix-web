@@ -99,9 +99,9 @@ export default function Navbar() {
             <img
               src="/libix-logo.png"
               alt="Logo Libix"
-              className="w-8 h-8 sm:w-11 sm:h-11 object-contain rounded border border-cyan-500/30 flex-shrink-0"
+              className="w-10 h-10 sm:w-13 sm:h-13 object-contain flex-shrink-0"
             />
-            <span className="font-extrabold text-base sm:text-xl lg:text-2xl text-white tracking-wider truncate drop-shadow-[0_0_10px_rgba(6,182,212,0.4)]">
+            <span className="hidden sm:inline font-extrabold text-base sm:text-xl lg:text-2xl text-white tracking-wider truncate drop-shadow-[0_0_10px_rgba(6,182,212,0.4)]">
               LIBIX TECHNOLOGY
             </span>
           </div>

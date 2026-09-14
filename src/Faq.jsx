@@ -71,7 +71,7 @@ export default function Faq() {
               </svg>
             </div>
             <h1
-              className="animate-cyber-text text-4xl sm:text-5xl md:text-7xl text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-cyan-400 to-fuchsia-500 mb-6 tracking-widest drop-shadow-[0_0_25px_rgba(34,211,238,0.8)] py-2 leading-tight [-webkit-text-stroke:1.5px_rgba(255,255,255,0.9)] sm:[-webkit-text-stroke:2px_rgba(255,255,255,0.9)]"
+              className="animate-cyber-text text-4xl sm:text-5xl md:text-7xl text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-cyan-400 to-fuchsia-500 mb-6 tracking-widest drop-shadow-[0_0_25px_rgba(34,211,238,0.8)] pt-1 pb-3 leading-none [-webkit-text-stroke:1.5px_rgba(255,255,255,0.9)] sm:[-webkit-text-stroke:2px_rgba(255,255,255,0.9)]"
               style={{ fontFamily: "'Orbitron', sans-serif", fontWeight: 900 }}
             >
               LIBIX TECHNOLOGY
