@@ -336,7 +336,9 @@
     "jexel_lang": "ID",
     "jexel_desc": "A pixel-art style fighter jet game. Complete an epic mission to planet TLB-01 to rescue the President kidnapped by aliens. Features 5 challenging levels, each with unique obstacles and a Boss Fight!",
     "jexel_btn": "Play JeXel",
-    "offline_tag": "Offline App"
+    "offline_tag": "Offline App",
+    "wip_title": "App Under Development",
+    "wip_desc": "This app is currently in active development by the Libix Technology team and is not yet available to the public. Stay tuned for the latest updates."
   },
   "wa": {
     "tooltip": "Have a question? Let's chat!"

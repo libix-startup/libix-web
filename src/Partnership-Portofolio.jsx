@@ -185,9 +185,10 @@ export default function PartnershipPortofolio() {
       <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden border-b border-cyan-500/10">
         <div
           className="absolute inset-0 z-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=2032&auto=format&fit=crop')" }}
+          style={{ backgroundImage: "url('/hero.gif')" }}
         >
-          <div className="absolute inset-0 bg-gradient-to-b from-[#070b14]/92 via-[#070b14]/75 to-[#070b14]"></div>
+          <div className="absolute inset-0 bg-black/50"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-[#070b14]/80 via-[#070b14]/60 to-[#070b14]"></div>
         </div>
 
         <div

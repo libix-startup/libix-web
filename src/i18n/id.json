@@ -336,7 +336,9 @@
     "jexel_lang": "ID",
     "jexel_desc": "Game pesawat tempur bergaya pixel-art. Selesaikan misi epik menuju planet TLB-01 untuk menyelamatkan Presiden yang diculik alien. Terdapat 5 level menantang, masing-masing dengan rintangan unik dan Boss Fight!",
     "jexel_btn": "Mainkan JeXel",
-    "offline_tag": "Offline App"
+    "offline_tag": "Offline App",
+    "wip_title": "Aplikasi dalam Pengembangan",
+    "wip_desc": "Aplikasi ini sedang dalam tahap pengembangan aktif oleh tim Libix Technology dan belum tersedia untuk publik. Pantau terus untuk update terbaru."
   },
   "wa": {
     "tooltip": "Ada pertanyaan? Yuk chat kami!"

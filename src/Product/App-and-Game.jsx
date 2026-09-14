@@ -14,9 +14,12 @@ import minelove2 from '../assets/reviews/minelove2.jpeg';
 export default function AppAndGame() {
   const { t } = useTranslation();
   const [modalData, setModalData] = useState({ isOpen: false, type: '', src: '' });
+  const [wipOpen, setWipOpen] = useState(false);
 
   const openModal = (type, src) => setModalData({ isOpen: true, type, src });
   const closeModal = () => setModalData({ isOpen: false, type: '', src: '' });
+  const openWip = () => setWipOpen(true);
+  const closeWip = () => setWipOpen(false);
 
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
@@ -26,8 +29,9 @@ export default function AppAndGame() {
 
       {/* HERO */}
       <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden border-b border-cyan-500/10">
-        <div className="absolute inset-0 z-0 bg-cover bg-center" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop')" }}>
-          <div className="absolute inset-0 bg-gradient-to-b from-[#070b14]/90 via-[#070b14]/70 to-[#070b14]"></div>
+        <div className="absolute inset-0 z-0 bg-cover bg-center" style={{ backgroundImage: "url('/hero.gif')" }}>
+          <div className="absolute inset-0 bg-black/50"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-[#070b14]/80 via-[#070b14]/60 to-[#070b14]"></div>
         </div>
         <div className="relative z-10 px-4 w-full max-w-5xl mx-auto">
           <div
@@ -110,7 +114,9 @@ export default function AppAndGame() {
                 </div>
               </div>
               <div className="relative z-10 mt-auto pt-6 border-t border-slate-800">
-                <a href="https://minelove.libix.tech" target="_blank" rel="noreferrer"
+                <a
+                  href="/apk/minelove-app.apk"
+                  download="MineLove.apk"
                   className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-fuchsia-600 to-pink-600 hover:from-fuchsia-500 hover:to-pink-500 text-white font-semibold px-5 py-3 rounded-xl shadow-[0_0_15px_rgba(217,70,239,0.3)] transition-all duration-300">
                   <i className="fas fa-download"></i> {t('appgame_page.minelove_btn')}
                 </a>
@@ -132,10 +138,11 @@ export default function AppAndGame() {
                 <p className="text-slate-400 text-sm leading-relaxed mb-6 text-justify hyphens-auto">{t('appgame_page.penote_desc')}</p>
               </div>
               <div className="relative z-10 mt-auto pt-6 border-t border-slate-800">
-                <a href="https://penote.libix.tech" target="_blank" rel="noreferrer"
+                <button
+                  onClick={openWip}
                   className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-semibold px-5 py-3 rounded-xl shadow-[0_0_15px_rgba(245,158,11,0.3)] transition-all duration-300">
                   <i className="fas fa-download"></i> {t('appgame_page.penote_btn')}
-                </a>
+                </button>
               </div>
             </div>
 
@@ -154,10 +161,11 @@ export default function AppAndGame() {
                 <p className="text-slate-400 text-sm leading-relaxed mb-6 text-justify hyphens-auto">{t('appgame_page.jexel_desc')}</p>
               </div>
               <div className="relative z-10 mt-auto pt-6 border-t border-slate-800">
-                <a href="http://jexel.libix.tech" target="_blank" rel="noreferrer"
+                <button
+                  onClick={openWip}
                   className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-semibold px-5 py-3 rounded-xl shadow-[0_0_15px_rgba(6,182,212,0.3)] transition-all duration-300">
                   <i className="fas fa-gamepad"></i> {t('appgame_page.jexel_btn')}
-                </a>
+                </button>
               </div>
             </div>
 
@@ -179,6 +187,31 @@ export default function AppAndGame() {
             ) : (
               <iframe src={modalData.src} title="Video Preview" className="w-full h-full" frameBorder="0" allow="autoplay; fullscreen; encrypted-media" allowFullScreen></iframe>
             )}
+          </div>
+        </div>
+      )}
+
+      {wipOpen && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4" onClick={closeWip}>
+          <div
+            className="relative w-full max-w-sm bg-slate-900 rounded-2xl border border-cyan-500/40 shadow-[0_0_50px_rgba(6,182,212,0.2)] p-8 text-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button onClick={closeWip} className="absolute top-4 right-4 bg-slate-800 text-slate-400 w-8 h-8 rounded-full flex items-center justify-center hover:bg-slate-700 hover:text-white transition-colors border border-slate-700">
+              <i className="fas fa-times text-xs"></i>
+            </button>
+            <div className="w-16 h-16 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mx-auto mb-5">
+              <i className="fas fa-tools text-cyan-400 text-2xl"></i>
+            </div>
+            <h3 className="text-xl font-extrabold text-white mb-3">{t('appgame_page.wip_title')}</h3>
+            <p className="text-slate-400 text-sm leading-relaxed mb-6">{t('appgame_page.wip_desc')}</p>
+            <button
+              onClick={closeWip}
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold px-6 py-2.5 rounded-full transition-all duration-300 text-sm"
+            >
+              <i className="fas fa-check"></i>
+              OK
+            </button>
           </div>
         </div>
       )}
