@@ -97,7 +97,7 @@ export default function Navbar() {
           {/* Logo */}
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <img
-              src="/src/assets/libix-logo.png"
+              src="/libix-logo.png"
               alt="Logo Libix"
               className="w-8 h-8 sm:w-11 sm:h-11 object-contain rounded border border-cyan-500/30 flex-shrink-0"
             />

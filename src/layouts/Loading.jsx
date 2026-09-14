@@ -138,7 +138,7 @@ export default function Loading() {
           {/* Logo Libix di tengah */}
           <div className="relative z-10 glow-pulse">
             <img
-              src="/src/assets/libix-logo.png"
+              src="/libix-logo.png"
               alt="Libix"
               className="w-14 h-14 object-contain rounded-xl border border-cyan-500/40 bg-slate-900/80 p-1.5"
             />

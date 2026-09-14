@@ -23,7 +23,7 @@ export default function Footer() {
           <div className="flex flex-col gap-5">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 bg-slate-900 border border-cyan-500/30 rounded-xl flex items-center justify-center shadow-[0_0_10px_rgba(6,182,212,0.2)]">
-                <img src="/src/assets/libix-logo.png" alt="Logo Libix" className="w-7 h-7 object-contain rounded" />
+                <img src="/libix-logo.png" alt="Logo Libix" className="w-7 h-7 object-contain rounded" />
               </div>
               <span className="font-extrabold text-lg text-white tracking-widest drop-shadow-[0_0_10px_rgba(6,182,212,0.3)]">
                 LIBIX <span className="text-cyan-400">TECHNOLOGY</span>
