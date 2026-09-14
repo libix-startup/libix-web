@@ -225,7 +225,7 @@ export default function PartnershipPortofolio() {
             </div>
 
             <h1
-              className="animate-cyber-text text-3xl sm:text-5xl md:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-cyan-400 to-fuchsia-500 mb-4 tracking-widest drop-shadow-[0_0_25px_rgba(34,211,238,0.8)] pt-1 pb-3 leading-none [-webkit-text-stroke:1px_rgba(255,255,255,0.7)] sm:[-webkit-text-stroke:1.5px_rgba(255,255,255,0.8)]"
+              className="animate-cyber-text text-2xl sm:text-5xl md:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-cyan-400 to-fuchsia-500 mb-4 tracking-wide sm:tracking-widest drop-shadow-[0_0_25px_rgba(34,211,238,0.8)] pt-1 pb-3 leading-none [-webkit-text-stroke:1px_rgba(255,255,255,0.7)] sm:[-webkit-text-stroke:1.5px_rgba(255,255,255,0.8)]"
               style={{ fontFamily: "'Orbitron', sans-serif", fontWeight: 900 }}
             >
               LIBIX TECHNOLOGY
