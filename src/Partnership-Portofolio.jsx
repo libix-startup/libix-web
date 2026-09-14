@@ -682,11 +682,6 @@ export default function PartnershipPortofolio() {
         </div>
 
         <div className="container mx-auto px-6 max-w-3xl text-center relative z-10">
-          <div className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-400/40 text-emerald-300 text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-8">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            {p('cta_badge').replace('{days}', countdown.days)}
-          </div>
-
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-5 leading-tight">
             {p('cta_title_pre')}<br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-emerald-400 to-fuchsia-500">
