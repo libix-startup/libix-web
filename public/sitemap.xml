@@ -107,4 +107,18 @@
     <priority>0.4</priority>
   </url>
 
+  <!-- Program Partnership -->
+  <url>
+    <loc>https://libix.tech/partnership</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/partnership" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/partnership" />
+    <image:image>
+      <image:loc>https://libix.tech/thumbnail.jpg</image:loc>
+      <image:title>Program Partnership Website GRATIS untuk UMKM - Libix Technology</image:title>
+    </image:image>
+  </url>
+
 </urlset>

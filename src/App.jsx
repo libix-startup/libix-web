@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import i18n from './i18n/index.js';
 import Loading from './layouts/Loading';
@@ -19,6 +19,7 @@ import Maintenance from './Product/Maintenance';
 import AppAndGame from './Product/App-and-Game';
 import Ai from './Product/Ai';
 import BlogSection from './BlogSection';
+import PartnershipPortofolio from './Partnership-Portofolio';
 
 // --- DATA STATIS ---
 const clients = Array(10).fill('Client Company');
@@ -170,6 +171,7 @@ export default function App() {
       <Route path="/product/maintenance" element={<Maintenance />} />
       <Route path="/product/app-and-game" element={<AppAndGame />} />
       <Route path="/product/ai" element={<Ai />} />
+      <Route path="/partnership" element={<PartnershipPortofolio />} />
       {/* 404 — semua route yang tidak dikenal */}
       <Route path="*" element={<RobotError code={404} detail={location.pathname} />} />
     </Routes>
@@ -357,6 +359,86 @@ function HomePage({ displayedText }) {
           </div>
         </div>
       </section>*/}
+
+      {/* 3. PARTNERSHIP CTA */}
+      <section className="py-28 bg-[#0a0f1d] border-b border-cyan-500/10 relative overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none">
+          <div
+            className="absolute inset-0"
+            style={{ backgroundImage: 'radial-gradient(circle at 15% 60%, rgba(6,182,212,0.08) 0%, transparent 55%), radial-gradient(circle at 85% 35%, rgba(217,70,239,0.06) 0%, transparent 50%)' }}
+          ></div>
+        </div>
+
+        <div className="container mx-auto px-6 max-w-5xl relative z-10 text-center">
+
+          {/* Label */}
+          <div className="inline-flex flex-col items-center mb-3">
+            <span className="text-cyan-400 text-xs font-bold tracking-widest uppercase">{t('partnership.label')}</span>
+            <svg className="w-12 h-2 text-cyan-400 mt-1" viewBox="0 0 40 10" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M 0 0 L 20 8 L 40 0" />
+            </svg>
+          </div>
+
+          {/* Judul */}
+          <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-4 leading-tight">
+            {t('partnership.title_pre')}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-500">
+              {t('partnership.title_highlight')}
+            </span>
+            {t('partnership.title_post')}
+          </h2>
+          <div className="w-12 h-1 bg-cyan-400 rounded-full mx-auto mb-6 shadow-[0_0_10px_#22d3ee]"></div>
+
+          {/* Deskripsi */}
+          <p className="text-slate-400 max-w-2xl mx-auto leading-relaxed text-justify hyphens-auto mb-8">
+            {t('partnership.desc').split(/(<0>.*?<\/0>)/g).map((part, i) => {
+              const match = part.match(/^<0>(.*)<\/0>$/);
+              return match
+                ? <strong key={i} className="text-cyan-300">{match[1]}</strong>
+                : part;
+            })}
+          </p>
+
+          {/* Perk tags */}
+          <div className="flex flex-wrap justify-center gap-2.5 mb-10">
+            {[
+              { icon: 'fas fa-tag',           key: 'perk1' },
+              { icon: 'fas fa-server',         key: 'perk2' },
+              { icon: 'fas fa-search',         key: 'perk3' },
+              { icon: 'fas fa-tachometer-alt', key: 'perk4' },
+              { icon: 'fas fa-globe',          key: 'perk5' },
+            ].map((p, i) => (
+              <span key={i} className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 bg-slate-900/80 border border-slate-700 rounded-full px-3 py-1.5 hover:border-cyan-500/50 hover:text-cyan-300 transition-colors">
+                <i className={`${p.icon} text-cyan-400 text-[10px]`}></i>
+                {t(`partnership.${p.key}`)}
+              </span>
+            ))}
+          </div>
+
+          {/* Slot count + CTA */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-2">
+            <div className="flex flex-col items-center">
+              <span className="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-500 drop-shadow-[0_0_20px_rgba(34,211,238,0.5)] leading-none">
+                {t('partnership.slot_count')}
+              </span>
+              <span className="text-xs text-slate-400 uppercase tracking-widest font-semibold mt-1">
+                {t('partnership.slot_label')}
+              </span>
+            </div>
+
+            <div className="hidden sm:block w-[2px] h-12 bg-cyan-500/30 rounded-full"></div>
+
+            <Link
+              to="/partnership"
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold px-7 py-3.5 rounded-full shadow-[0_0_20px_rgba(6,182,212,0.4)] transition-all duration-300 hover:-translate-y-0.5 text-sm"
+            >
+              <i className="fas fa-handshake text-base"></i>
+              {t('partnership.cta')}
+            </Link>
+          </div>
+
+        </div>
+      </section>
 
       {/* 4. BLOG */}
       <BlogSection />
