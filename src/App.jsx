@@ -267,7 +267,7 @@ function HomePage({ displayedText }) {
             </h2>
             <div className="w-12 h-1 bg-cyan-400 rounded-full mb-6 shadow-[0_0_10px_#22d3ee]"></div>
             <p className="text-slate-400 max-w-2xl leading-relaxed text-justify hyphens-auto">
-              <strong>Libix Technology</strong> {t('tentang.desc')}
+              <strong>Libix Technology </strong>{t('tentang.desc')}
             </p>
           </div>
 

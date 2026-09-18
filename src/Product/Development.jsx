@@ -15,6 +15,7 @@ export default function Development() {
     { name: 'HTML', icon: 'devicon-html5-plain colored' },
     { name: 'CSS', icon: 'devicon-css3-plain colored' },
     { name: 'JavaScript', icon: 'devicon-javascript-plain colored' },
+    { name: 'TypeScript', icon: 'devicon-typescript-plain colored' },
     { name: 'PHP', icon: 'devicon-php-plain colored' },
     { name: 'MySQL', icon: 'devicon-mysql-plain colored' },
     { name: 'PostgreSQL', icon: 'devicon-postgresql-plain colored' },
@@ -231,18 +232,26 @@ export default function Development() {
 
               <div className="p-8 md:p-12 bg-gradient-to-br from-slate-900/40 to-blue-900/20 relative">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-bl-full blur-2xl"></div>
-                <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+                <h3 className="text-2xl font-bold text-white mb-3 flex items-center gap-3">
                   <i className="fas fa-gift text-blue-400"></i> {t('dev_page.bonus_title')}
                 </h3>
-                <p className="text-sm text-slate-300 mb-6 leading-relaxed text-justify hyphens-auto">{t('dev_page.bonus_desc')}</p>
-                <div className="flex gap-4">
-                  <div className="w-1/2 bg-slate-800/80 border border-slate-700 rounded-xl p-4 text-center">
+                <p className="text-sm text-slate-300 mb-3 leading-relaxed text-justify hyphens-auto">{t('dev_page.bonus_desc')}</p>
+                <div className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-400/40 text-amber-300 text-xs font-semibold px-3 py-1.5 rounded-full mb-6">
+                  <i className="fas fa-tag text-amber-400 text-[10px]"></i>
+                  {t('dev_page.bonus_threshold')}
+                </div>
+                <div className="grid grid-cols-3 gap-3">
+                  <div className="bg-slate-800/80 border border-slate-700 rounded-xl p-4 text-center">
                     <i className="fas fa-tshirt text-3xl text-slate-400 mb-2"></i>
                     <p className="text-xs font-semibold text-slate-200">{t('dev_page.bonus_shirt')}</p>
                   </div>
-                  <div className="w-1/2 bg-slate-800/80 border border-slate-700 rounded-xl p-4 text-center">
+                  <div className="bg-slate-800/80 border border-slate-700 rounded-xl p-4 text-center">
                     <i className="fas fa-id-badge text-3xl text-slate-400 mb-2"></i>
                     <p className="text-xs font-semibold text-slate-200">{t('dev_page.bonus_card')}</p>
+                  </div>
+                  <div className="bg-slate-800/80 border border-slate-700 rounded-xl p-4 text-center">
+                    <i className="fas fa-certificate text-3xl text-slate-400 mb-2"></i>
+                    <p className="text-xs font-semibold text-slate-200">{t('dev_page.bonus_cert')}</p>
                   </div>
                 </div>
               </div>
@@ -264,6 +273,34 @@ export default function Development() {
               <div className="text-xs text-slate-300 space-y-1">
                 <p><i className="fas fa-check text-green-400 mr-2"></i><strong>{t('dev_page.warranty_1').split(':')[0]}:</strong> {t('dev_page.warranty_1').split(':').slice(1).join(':')}</p>
                 <p><i className="fas fa-info-circle text-blue-400 mr-2"></i><strong>{t('dev_page.warranty_2').split(':')[0]}:</strong> {t('dev_page.warranty_2').split(':').slice(1).join(':')}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* PASCA SERAH TERIMA */}
+      <section className="pb-20 relative">
+        <div className="container mx-auto px-6 max-w-4xl">
+          <div className="bg-gradient-to-br from-slate-900/80 to-orange-950/20 border border-orange-500/30 rounded-3xl p-8 md:p-10 shadow-[0_0_30px_rgba(249,115,22,0.08)]">
+            <div className="flex flex-col md:flex-row items-start gap-6 mb-6">
+              <div className="flex-shrink-0 w-14 h-14 bg-orange-500/10 border border-orange-500/40 rounded-2xl flex items-center justify-center text-2xl text-orange-400 shadow-[0_0_15px_rgba(249,115,22,0.2)]">
+                <i className="fas fa-hand-paper"></i>
+              </div>
+              <div>
+                <h3 className="text-2xl font-bold text-white mb-3">{t('dev_page.handover_post_title')}</h3>
+                <p className="text-slate-400 text-sm leading-relaxed text-justify hyphens-auto">{t('dev_page.handover_post_desc')}</p>
+              </div>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-4">
+              <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-5 flex items-start gap-3">
+                <i className="fas fa-clipboard-check text-cyan-400 mt-0.5 flex-shrink-0"></i>
+                <p className="text-slate-300 text-sm leading-relaxed">{t('dev_page.handover_post_note')}</p>
+              </div>
+              <div className="bg-cyan-500/5 border border-cyan-500/30 rounded-xl p-5 flex items-start gap-3">
+                <i className="fas fa-headset text-cyan-400 mt-0.5 flex-shrink-0"></i>
+                <p className="text-slate-300 text-sm leading-relaxed">{t('dev_page.handover_post_support')}</p>
               </div>
             </div>
           </div>

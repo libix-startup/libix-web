@@ -43,11 +43,6 @@ function BlogCard({ post }) {
             <div className="text-cyan-500/20 text-7xl font-black select-none">LX</div>
           </div>
         )}
-        <span className="absolute top-3 left-3 px-3 py-1 text-xs font-bold rounded-full
-                         bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 backdrop-blur-sm
-                         shadow-[0_0_10px_rgba(6,182,212,0.3)]">
-          {post.category}
-        </span>
       </div>
 
       <div className="flex flex-col flex-1 p-6 gap-3">
