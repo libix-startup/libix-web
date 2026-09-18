@@ -21,6 +21,7 @@ export default function Saas() {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedImage, setSelectedImage] = useState(null);
+  const [wipOpen, setWipOpen] = useState(false);
 
   const openModal = (imgSrc) => { setSelectedImage(imgSrc); setIsModalOpen(true); };
   const closeModal = () => { setIsModalOpen(false); setSelectedImage(null); };
@@ -258,10 +259,11 @@ export default function Saas() {
             </div>
 
             <div className="text-center relative z-10">
-              <a href="https://isrs.libix.tech" target="_blank" rel="noreferrer"
+              <button
+                onClick={() => setWipOpen(true)}
                 className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-700 via-teal-600 to-emerald-500 hover:from-blue-600 hover:via-teal-500 hover:to-emerald-400 text-white font-semibold px-8 py-3 rounded-full shadow-[0_0_20px_rgba(16,185,129,0.4)] transition-all duration-300">
                 <i className="fas fa-globe text-lg"></i> {t('saas_page.isrs_btn')}
-              </a>
+              </button>
             </div>
           </div>
 
@@ -283,6 +285,31 @@ export default function Saas() {
             <div className="relative rounded-2xl overflow-hidden border-2 border-orange-500/50 shadow-[0_0_30px_rgba(249,115,22,0.3)]" onClick={(e) => e.stopPropagation()}>
               <img src={selectedImage} alt="Full Preview" className="max-h-[85vh] w-auto max-w-full object-contain" />
             </div>
+          </div>
+        </div>
+      )}
+
+      {wipOpen && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4" onClick={() => setWipOpen(false)}>
+          <div
+            className="relative w-full max-w-sm bg-slate-900 rounded-2xl border border-cyan-500/40 shadow-[0_0_50px_rgba(6,182,212,0.2)] p-8 text-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button onClick={() => setWipOpen(false)} className="absolute top-4 right-4 bg-slate-800 text-slate-400 w-8 h-8 rounded-full flex items-center justify-center hover:bg-slate-700 hover:text-white transition-colors border border-slate-700">
+              <i className="fas fa-times text-xs"></i>
+            </button>
+            <div className="w-16 h-16 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mx-auto mb-5">
+              <i className="fas fa-tools text-cyan-400 text-2xl"></i>
+            </div>
+            <h3 className="text-xl font-extrabold text-white mb-3">{t('appgame_page.wip_title')}</h3>
+            <p className="text-slate-400 text-sm leading-relaxed mb-6">{t('appgame_page.wip_desc')}</p>
+            <button
+              onClick={() => setWipOpen(false)}
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold px-6 py-2.5 rounded-full transition-all duration-300 text-sm"
+            >
+              <i className="fas fa-check"></i>
+              OK
+            </button>
           </div>
         </div>
       )}
