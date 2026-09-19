@@ -15,13 +15,36 @@ export default function AppAndGame() {
   const { t } = useTranslation();
   const [modalData, setModalData] = useState({ isOpen: false, type: '', src: '' });
   const [wipOpen, setWipOpen] = useState(false);
+  const [downloadCount, setDownloadCount] = useState(1121);
+
+  const COUNTER_URL = 'https://libix.tech/counter.php';
 
   const openModal = (type, src) => setModalData({ isOpen: true, type, src });
   const closeModal = () => setModalData({ isOpen: false, type: '', src: '' });
   const openWip = () => setWipOpen(true);
   const closeWip = () => setWipOpen(false);
 
-  useEffect(() => { window.scrollTo(0, 0); }, []);
+  // Fetch angka saat halaman load
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    fetch(COUNTER_URL)
+      .then(res => res.json())
+      .then(data => { if (data.count) setDownloadCount(data.count); })
+      .catch(() => {}); // fallback ke default 1121
+  }, []);
+
+  // Klik download: POST ke counter lalu trigger download
+  const handleDownload = () => {
+    fetch(COUNTER_URL, { method: 'POST' })
+      .then(res => res.json())
+      .then(data => { if (data.count) setDownloadCount(data.count); })
+      .catch(() => {});
+    // Trigger download langsung tanpa menunggu response
+    const link = document.createElement('a');
+    link.href = '/apk/minelove-app.apk';
+    link.download = 'MineLove.apk';
+    link.click();
+  };
 
   return (
     <div className="font-sans bg-[#070b14] text-slate-100 min-h-screen selection:bg-cyan-500 selection:text-black">
@@ -114,12 +137,16 @@ export default function AppAndGame() {
                 </div>
               </div>
               <div className="relative z-10 mt-auto pt-6 border-t border-slate-800">
-                <a
-                  href="/apk/minelove-app.apk"
-                  download="MineLove.apk"
+                <p className="text-center mb-3 flex items-center justify-center gap-1.5">
+                  <i className="fas fa-download text-fuchsia-400 text-sm"></i>
+                  <span className="text-fuchsia-300 font-extrabold text-lg">{downloadCount.toLocaleString()}</span>
+                  <span className="text-slate-400 text-sm">{t('appgame_page.download_count_label')}</span>
+                </p>
+                <button
+                  onClick={handleDownload}
                   className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-fuchsia-600 to-pink-600 hover:from-fuchsia-500 hover:to-pink-500 text-white font-semibold px-5 py-3 rounded-xl shadow-[0_0_15px_rgba(217,70,239,0.3)] transition-all duration-300">
                   <i className="fas fa-download"></i> {t('appgame_page.minelove_btn')}
-                </a>
+                </button>
               </div>
             </div>
 

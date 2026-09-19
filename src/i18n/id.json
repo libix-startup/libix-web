@@ -344,7 +344,8 @@
     "jexel_btn": "Mainkan JeXel",
     "offline_tag": "Offline App",
     "wip_title": "Aplikasi dalam Pengembangan",
-    "wip_desc": "Aplikasi ini sedang dalam tahap pengembangan aktif oleh tim Libix Technology dan belum tersedia untuk publik. Pantau terus untuk update terbaru."
+    "wip_desc": "Aplikasi ini sedang dalam tahap pengembangan aktif oleh tim Libix Technology dan belum tersedia untuk publik. Pantau terus untuk update terbaru.",
+    "download_count_label": "kali diunduh"
   },
   "wa": {
     "tooltip": "Ada pertanyaan? Yuk chat kami!"

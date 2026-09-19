@@ -344,7 +344,8 @@
     "jexel_btn": "Play JeXel",
     "offline_tag": "Offline App",
     "wip_title": "App Under Development",
-    "wip_desc": "This app is currently in active development by the Libix Technology team and is not yet available to the public. Stay tuned for the latest updates."
+    "wip_desc": "This app is currently in active development by the Libix Technology team and is not yet available to the public. Stay tuned for the latest updates.",
+    "download_count_label": "times downloaded"
   },
   "wa": {
     "tooltip": "Have a question? Let's chat!"
