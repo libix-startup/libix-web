@@ -466,7 +466,7 @@ function HomePage() {
                     vectorEffect="non-scaling-stroke"
                     style={{ paintOrder: 'stroke' }}
                   >
-                    LIBIX
+                    LIBI
                   </text>
                 </svg>
               </div>
