@@ -364,10 +364,12 @@
     "tooltip": "Have a question? Let's chat!"
   },
   "robot1": {
+    "skip": "Skip robot animation",
     "msg1": "Hey, you've been browsing for a while. Let's get a free consultation now!",
     "msg2": "Just tap the WhatsApp button in the bottom right corner to start chatting with us!"
   },
   "robot2": {
+    "skip": "Skip robot animation",
     "msg": "Hey, still here? Come on, get a free consultation now. Just tap the WA button!"
   },
   "err": {

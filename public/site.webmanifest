@@ -26,9 +26,9 @@
   ],
   "screenshots": [
     {
-      "src": "/thumbnail.jpg",
-      "sizes": "1200x630",
-      "type": "image/jpeg",
+      "src": "/thumbnail.webp",
+      "sizes": "1671x941",
+      "type": "image/webp",
       "label": "LIBIX Homepage"
     }
   ]

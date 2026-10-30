@@ -1,57 +1,65 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 export default function Robot1() {
   const { t } = useTranslation();
   // States: 'hidden', 'entering', 'speaking1', 'speaking2', 'exiting', 'done'
-  const [stage, setStage] = useState('hidden');
-  const [isFirstVisit, setIsFirstVisit] = useState(false);
+  const [stage, setStage] = useState(() =>
+    sessionStorage.getItem('hasSeenRobot1') ? 'done' : 'hidden'
+  );
+  const timersRef = useRef([]);
 
   useEffect(() => {
-    // Mengecek apakah user baru pertama kali buka web di sesi ini (supaya gak muncul terus kalau direfresh)
     const hasSeenRobot = sessionStorage.getItem('hasSeenRobot1');
-    if (hasSeenRobot) {
-      setStage('done');
-      return;
+    if (hasSeenRobot) return undefined;
+
+    let sessionStartedAt = Number(sessionStorage.getItem('libix_robot_session_started_at'));
+    if (!sessionStartedAt) {
+      sessionStartedAt = Date.now();
+      sessionStorage.setItem('libix_robot_session_started_at', String(sessionStartedAt));
     }
 
-    setIsFirstVisit(true);
-
-    // Sequence Animasi & Timing
-    const runSequence = async () => {
-      // 1. Tunggu 20 detik saat pertama kali web dibuka
-      await new Promise((r) => setTimeout(r, 200000));
-      setStage('entering');
-
-      // 2. Waktu robot naik ke tengah layar (2 detik)
-      await new Promise((r) => setTimeout(r, 3500));
-      setStage('speaking1');
-
-      // 3. Menampilkan Teks 1 selama 5 detik
-      await new Promise((r) => setTimeout(r, 10000));
-      setStage('speaking2');
-
-      // 4. Menampilkan Teks 2 selama 5 detik
-      await new Promise((r) => setTimeout(r, 10000));
-      setStage('exiting');
-
-      // 5. Waktu robot turun menghilang (2 detik)
-      await new Promise((r) => setTimeout(r, 3000));
-      setStage('done');
-      
-      // Set flag supaya tidak muncul lagi
-      sessionStorage.setItem('hasSeenRobot1', 'true');
+    const scheduleAt = (offset, callback) => {
+      const remaining = Math.max(0, sessionStartedAt + offset - Date.now());
+      timersRef.current.push(setTimeout(callback, remaining));
     };
 
-    runSequence();
+    scheduleAt(120000, () => {
+      sessionStorage.setItem('hasSeenRobot1', 'true');
+      setStage('entering');
+    });
+    scheduleAt(123500, () => setStage('speaking1'));
+    scheduleAt(133500, () => setStage('speaking2'));
+    scheduleAt(143500, () => setStage('exiting'));
+    scheduleAt(146500, () => setStage('done'));
+
+    return () => {
+      timersRef.current.forEach(clearTimeout);
+      timersRef.current = [];
+    };
   }, []);
 
+  const skipAnimation = () => {
+    timersRef.current.forEach(clearTimeout);
+    timersRef.current = [];
+    sessionStorage.setItem('hasSeenRobot1', 'true');
+    setStage('done');
+  };
+
   // Kalau stage hidden atau udah done, gak perlu render apa-apa
-  if (stage === 'hidden' || stage === 'done' || !isFirstVisit) return null;
+  if (stage === 'hidden' || stage === 'done') return null;
 
   return (
     // Overlay menutupi seluruh layar (memblokir interaksi user)
     <div className="fixed inset-0 z-[99999] flex flex-col items-center justify-center pointer-events-auto">
+      <button
+        type="button"
+        onClick={skipAnimation}
+        aria-label={t('robot1.skip')}
+        className="absolute right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-cyan-400/50 bg-slate-950/90 text-2xl text-white shadow-[0_0_16px_rgba(6,182,212,0.25)] transition hover:border-cyan-300 hover:text-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+      >
+        <span aria-hidden="true">&times;</span>
+      </button>
       {/* Background Dimmer & Blur */}
       <div 
         className={`absolute inset-0 bg-[#070b14]/80 backdrop-blur-sm transition-opacity duration-1000 ${

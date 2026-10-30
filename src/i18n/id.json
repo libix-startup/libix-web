@@ -364,10 +364,12 @@
     "tooltip": "Ada pertanyaan? Yuk chat kami!"
   },
   "robot1": {
+    "skip": "Lewati animasi robot",
     "msg1": "Hey, kok dari tadi cuma liat liat terus, ayok konsultasi gratis sekarang",
     "msg2": "Langsung aja klik tombol whatsapp di pojok kanan bawah buat konsultasi yaa!!"
   },
   "robot2": {
+    "skip": "Lewati animasi robot",
     "msg": "Hallo, kok masih di sini?...yuk konsultasi gratis sekarang, langsung klik aja tombol WA nya ya!!"
   },
   "err": {

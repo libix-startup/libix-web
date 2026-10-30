@@ -1,52 +1,63 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 export default function Robot2() {
   const { t } = useTranslation();
   // States: 'hidden', 'entering', 'speaking', 'exiting', 'done'
-  const [stage, setStage] = useState('hidden');
+  const [stage, setStage] = useState(() =>
+    sessionStorage.getItem('hasSeenRobot2') ? 'done' : 'hidden'
+  );
+  const timersRef = useRef([]);
 
   useEffect(() => {
-    // Mengecek apakah user sudah pernah melihat Robot2 di sesi ini
     const hasSeenRobot2 = sessionStorage.getItem('hasSeenRobot2');
-    if (hasSeenRobot2) {
-      setStage('done');
-      return;
+    if (hasSeenRobot2) return undefined;
+
+    let sessionStartedAt = Number(sessionStorage.getItem('libix_robot_session_started_at'));
+    if (!sessionStartedAt) {
+      sessionStartedAt = Date.now();
+      sessionStorage.setItem('libix_robot_session_started_at', String(sessionStartedAt));
     }
 
-    // Sequence Timing (Muncul di 1,5 menit / 90.000 ms)
-    const delay = 400000; 
-    
-    const timerEnter = setTimeout(() => {
-      setStage('entering');
-    }, delay);
+    const scheduleAt = (offset, callback) => {
+      const remaining = Math.max(0, sessionStartedAt + offset - Date.now());
+      timersRef.current.push(setTimeout(callback, remaining));
+    };
 
-    const timerSpeak = setTimeout(() => {
-      setStage('speaking');
-    }, delay + 1500); // 1.5 detik setelah animasi masuk
-
-    const timerExit = setTimeout(() => {
-      setStage('exiting');
-    }, delay + 11500); // Tampil selama 10 detik
-
-    const timerDone = setTimeout(() => {
-      setStage('done');
+    scheduleAt(300000, () => {
       sessionStorage.setItem('hasSeenRobot2', 'true');
-    }, delay + 13000); // 1.5 detik setelah animasi keluar
+      setStage('entering');
+    });
+    scheduleAt(301500, () => setStage('speaking'));
+    scheduleAt(311500, () => setStage('exiting'));
+    scheduleAt(313000, () => setStage('done'));
 
     return () => {
-      clearTimeout(timerEnter);
-      clearTimeout(timerSpeak);
-      clearTimeout(timerExit);
-      clearTimeout(timerDone);
+      timersRef.current.forEach(clearTimeout);
+      timersRef.current = [];
     };
   }, []);
+
+  const skipAnimation = () => {
+    timersRef.current.forEach(clearTimeout);
+    timersRef.current = [];
+    sessionStorage.setItem('hasSeenRobot2', 'true');
+    setStage('done');
+  };
 
   if (stage === 'hidden' || stage === 'done') return null;
 
   return (
     // Memakai pointer-events-none supaya gak mengganggu klik di area web yang kosong
     <div className="fixed left-0 top-1/2 -translate-y-1/2 z-[9990] flex items-center pointer-events-none">
+      <button
+        type="button"
+        onClick={skipAnimation}
+        aria-label={t('robot2.skip')}
+        className="absolute left-44 top-0 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-fuchsia-400/50 bg-slate-950/90 text-2xl text-white shadow-[0_0_16px_rgba(217,70,239,0.25)] transition hover:border-fuchsia-300 hover:text-fuchsia-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-fuchsia-300 pointer-events-auto"
+      >
+        <span aria-hidden="true">&times;</span>
+      </button>
       
       <style>{`
         @keyframes slideInLeftHalf {
