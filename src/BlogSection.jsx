@@ -42,7 +42,7 @@ function BlogCard({ post }) {
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-900 to-slate-800">
-            <div className="text-cyan-500/20 text-7xl font-black select-none">LX</div>
+            <div className="text-cyan-500/20 text-7xl font-black select-none">LBX</div>
           </div>
         )}
       </div>
