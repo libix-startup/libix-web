@@ -1,8 +1,11 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
+import { getLocalizedPath } from '../routing.js';
 
 export default function Footer() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const language = i18n.language?.startsWith('id') ? 'id' : 'en';
 
   return (
     <footer className="relative bg-[#070b14] text-slate-400 border-t border-cyan-500/20 overflow-hidden">
@@ -56,19 +59,19 @@ export default function Footer() {
           <div className="flex flex-col gap-3">
             <h4 className="text-cyan-400 font-bold text-xs tracking-[0.2em] uppercase mb-2">{t('footer.nav_title')}</h4>
             {[
-              { labelKey: 'footer.about', href: '/about' },
-              { labelKey: 'footer.terms', href: '/terms-conditions' },
-              { labelKey: 'footer.privacy', href: '/privacy-policy' },
-              { labelKey: 'footer.faq', href: '/faq' },
+              { labelKey: 'footer.about', page: 'about' },
+              { labelKey: 'footer.terms', page: 'terms' },
+              { labelKey: 'footer.privacy', page: 'privacy' },
+              { labelKey: 'footer.faq', page: 'faq' },
             ].map((link) => (
-              <a
+              <Link
                 key={link.labelKey}
-                href={link.href}
+                to={getLocalizedPath(link.page, language)}
                 className="text-sm text-slate-400 hover:text-cyan-300 transition-colors duration-200 w-fit flex items-center gap-2 group"
               >
                 <i className="fas fa-chevron-right text-[9px] text-cyan-500/50 group-hover:text-cyan-400 group-hover:translate-x-0.5 transition-all"></i>
                 {t(link.labelKey)}
-              </a>
+              </Link>
             ))}
           </div>
 

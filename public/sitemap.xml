@@ -19,106 +19,190 @@
 
   <!-- Tentang Kami -->
   <url>
-    <loc>https://libix.tech/about</loc>
+    <loc>https://libix.tech/tentang-kami</loc>
     <lastmod>2026-08-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/about" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/about" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/tentang-kami" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/about-us" />
+  </url>
+  <url>
+    <loc>https://libix.tech/about-us</loc>
+    <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/tentang-kami" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/about-us" />
   </url>
 
   <!-- FAQ -->
   <url>
-    <loc>https://libix.tech/faq</loc>
+    <loc>https://libix.tech/pertanyaan-umum</loc>
     <lastmod>2026-08-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/faq" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/faq" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/pertanyaan-umum" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/frequently-asked-questions" />
+  </url>
+  <url>
+    <loc>https://libix.tech/frequently-asked-questions</loc>
+    <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/pertanyaan-umum" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/frequently-asked-questions" />
   </url>
 
   <!-- Produk: SaaS -->
   <url>
-    <loc>https://libix.tech/product/saas</loc>
+    <loc>https://libix.tech/aplikasi-langganan</loc>
     <lastmod>2026-08-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/product/saas" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/product/saas" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/aplikasi-langganan" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/subscription-software" />
     <image:image>
       <image:loc>https://libix.tech/thumbnail.jpg</image:loc>
       <image:title>LIBIX - SaaS: Flavory.id, Key.Flavory.id, ISRS</image:title>
     </image:image>
   </url>
-
-  <!-- Produk: Web & App Development -->
   <url>
-    <loc>https://libix.tech/product/development</loc>
+    <loc>https://libix.tech/subscription-software</loc>
     <lastmod>2026-08-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/product/development" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/product/development" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/aplikasi-langganan" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/subscription-software" />
+  </url>
+
+  <!-- Produk: Web & App Development -->
+  <url>
+    <loc>https://libix.tech/pengembangan-web-aplikasi</loc>
+    <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/pengembangan-web-aplikasi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/web-app-development" />
+  </url>
+  <url>
+    <loc>https://libix.tech/web-app-development</loc>
+    <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/pengembangan-web-aplikasi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/web-app-development" />
   </url>
 
   <!-- Produk: Maintenance -->
   <url>
-    <loc>https://libix.tech/product/maintenance</loc>
+    <loc>https://libix.tech/pemeliharaan-web-aplikasi</loc>
     <lastmod>2026-08-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/product/maintenance" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/product/maintenance" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/pemeliharaan-web-aplikasi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/web-app-maintenance" />
+  </url>
+  <url>
+    <loc>https://libix.tech/web-app-maintenance</loc>
+    <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/pemeliharaan-web-aplikasi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/web-app-maintenance" />
   </url>
 
   <!-- Produk: Apps & Games -->
   <url>
-    <loc>https://libix.tech/product/app-and-game</loc>
+    <loc>https://libix.tech/aplikasi-dan-game</loc>
     <lastmod>2026-08-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/product/app-and-game" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/product/app-and-game" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/aplikasi-dan-game" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/apps-and-games" />
+  </url>
+  <url>
+    <loc>https://libix.tech/apps-and-games</loc>
+    <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/aplikasi-dan-game" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/apps-and-games" />
   </url>
 
   <!-- Produk: AI -->
   <url>
-    <loc>https://libix.tech/product/ai</loc>
+    <loc>https://libix.tech/kecerdasan-buatan</loc>
     <lastmod>2026-08-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/product/ai" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/product/ai" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/kecerdasan-buatan" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/artificial-intelligence" />
+  </url>
+  <url>
+    <loc>https://libix.tech/artificial-intelligence</loc>
+    <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/kecerdasan-buatan" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/artificial-intelligence" />
   </url>
 
   <!-- Privacy Policy -->
+  <url>
+    <loc>https://libix.tech/kebijakan-privasi</loc>
+    <lastmod>2026-08-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/kebijakan-privasi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/privacy-policy" />
+  </url>
   <url>
     <loc>https://libix.tech/privacy-policy</loc>
     <lastmod>2026-08-21</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/kebijakan-privasi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/privacy-policy" />
   </url>
 
   <!-- Terms & Conditions -->
   <url>
-    <loc>https://libix.tech/terms-conditions</loc>
+    <loc>https://libix.tech/syarat-dan-ketentuan</loc>
     <lastmod>2026-08-21</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/syarat-dan-ketentuan" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/terms-and-conditions" />
+  </url>
+  <url>
+    <loc>https://libix.tech/terms-and-conditions</loc>
+    <lastmod>2026-08-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/syarat-dan-ketentuan" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/terms-and-conditions" />
   </url>
 
   <!-- Program Partnership -->
   <url>
-    <loc>https://libix.tech/partnership</loc>
+    <loc>https://libix.tech/program-kemitraan</loc>
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/partnership" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/partnership" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/program-kemitraan" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/partnership-program" />
     <image:image>
       <image:loc>https://libix.tech/thumbnail.jpg</image:loc>
       <image:title>Program Partnership Website GRATIS untuk UMKM - LIBIX</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://libix.tech/partnership-program</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/program-kemitraan" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/partnership-program" />
   </url>
 
 </urlset>

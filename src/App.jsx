@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Routes, Route, useLocation, Link } from 'react-router-dom';
+import { Routes, Route, useLocation, useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import i18n from './i18n/index.js';
 import Loading from './layouts/Loading';
@@ -20,6 +20,7 @@ import AppAndGame from './Product/App-and-Game';
 import Ai from './Product/Ai';
 import BlogSection from './BlogSection';
 import PartnershipPortofolio from './Partnership-Portofolio';
+import { getLocalizedPath, getLocalizedPathForPath, LEGACY_PATHS, PAGE_PATHS } from './routing';
 
 // --- DATA STATIS ---
 const clients = Array(10).fill('Client Company');
@@ -49,6 +50,19 @@ const techStack = [
   { name: 'C++', icon: 'devicon-cplusplus-plain colored' },
   { name: 'Qt', icon: 'devicon-qt-original colored' },
 ];
+
+const PAGE_COMPONENTS = {
+  about: About,
+  faq: Faq,
+  privacy: PrivacyPolicy,
+  terms: TermsConditions,
+  saas: Saas,
+  development: Development,
+  maintenance: Maintenance,
+  apps: AppAndGame,
+  ai: Ai,
+  partnership: PartnershipPortofolio,
+};
 
 // --- SUB-KOMPONEN ---
 function Counter({ target = 15, duration = 1500 }) {
@@ -176,6 +190,8 @@ function WebinarPopup() {
 // --- KOMPONEN UTAMA ---
 export default function App() {
   const location = useLocation();
+  const navigate = useNavigate();
+  const { i18n: activeI18n } = useTranslation();
 
   // --- Loading state ---
   // appReady: false hanya saat pertama kali visit (geo-detection, hanya 1x selamanya)
@@ -212,6 +228,15 @@ export default function App() {
     const timer = setTimeout(() => setPageLoading(false), 700);
     return () => clearTimeout(timer);
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (!appReady || pageLoading) return;
+
+    const localizedPath = getLocalizedPathForPath(location.pathname, activeI18n.language);
+    if (localizedPath !== location.pathname) {
+      navigate(localizedPath, { replace: true });
+    }
+  }, [activeI18n.language, appReady, location.pathname, navigate, pageLoading]);
 
   useEffect(() => {
     if (!appReady || pageLoading) return;
@@ -265,21 +290,19 @@ export default function App() {
 
   return (
     <>
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/about" element={<About />} />
-      <Route path="/faq" element={<Faq />} />
-      <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-      <Route path="/terms-conditions" element={<TermsConditions />} />
-      <Route path="/product/saas" element={<Saas />} />
-      <Route path="/product/development" element={<Development />} />
-      <Route path="/product/maintenance" element={<Maintenance />} />
-      <Route path="/product/app-and-game" element={<AppAndGame />} />
-      <Route path="/product/ai" element={<Ai />} />
-      <Route path="/partnership" element={<PartnershipPortofolio />} />
-      {/* 404 — semua route yang tidak dikenal */}
-      <Route path="*" element={<RobotError code={404} detail={location.pathname} />} />
-    </Routes>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        {Object.entries(PAGE_COMPONENTS).flatMap(([page, Component]) => [
+          <Route key={`${page}-id`} path={PAGE_PATHS[page].id} element={<Component />} />,
+          <Route key={`${page}-en`} path={PAGE_PATHS[page].en} element={<Component />} />,
+        ])}
+        {Object.entries(LEGACY_PATHS).map(([path, page]) => {
+          const Component = PAGE_COMPONENTS[page];
+          return <Route key={`legacy-${path}`} path={path} element={<Component />} />;
+        })}
+        {/* 404 — semua route yang tidak dikenal */}
+        <Route path="*" element={<RobotError code={404} detail={location.pathname} />} />
+      </Routes>
       <WebinarPopup />
     </>
   );
@@ -634,7 +657,7 @@ function HomePage() {
             <div className="hidden sm:block w-[2px] h-12 bg-cyan-500/30 rounded-full"></div>
 
             <Link
-              to="/partnership"
+              to={getLocalizedPath('partnership', i18n.language)}
               className="inline-flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold px-7 py-3.5 rounded-full shadow-[0_0_20px_rgba(6,182,212,0.4)] transition-all duration-300 hover:-translate-y-0.5 text-sm"
             >
               <i className="fas fa-handshake text-base"></i>

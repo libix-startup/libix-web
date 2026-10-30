@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import i18n from '../i18n/index.js';
+import { getLocalizedPath } from '../routing.js';
 
 export default function Navbar() {
   const { t } = useTranslation();
@@ -78,11 +79,11 @@ export default function Navbar() {
   };
 
   const produkItems = [
-    { name: 'Software As a Service', href: '/product/saas' },
-    { name: 'Web & App Development', href: '/product/development' },
-    { name: 'Web & App Maintenance', href: '/product/maintenance' },
-    { name: 'Apps & Games', href: '/product/app-and-game' },
-    { name: 'Artificial intelligence (AI)', href: '/product/ai' },
+    { name: 'Software As a Service', href: getLocalizedPath('saas', lang) },
+    { name: 'Web & App Development', href: getLocalizedPath('development', lang) },
+    { name: 'Web & App Maintenance', href: getLocalizedPath('maintenance', lang) },
+    { name: 'Apps & Games', href: getLocalizedPath('apps', lang) },
+    { name: 'Artificial intelligence (AI)', href: getLocalizedPath('ai', lang) },
   ];
 
   return (
