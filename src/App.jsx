@@ -176,6 +176,8 @@ function WebinarPopup() {
           </h2>
           <a
             href="https://bit.ly/Webinar-LIBIX-V1"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-7 py-3 text-sm font-extrabold tracking-wide text-slate-950 shadow-[0_0_24px_rgba(6,182,212,0.3)] transition duration-200 hover:-translate-y-0.5 hover:from-cyan-300 hover:to-blue-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
           >
             {t('webinar_popup.register')}
@@ -466,7 +468,7 @@ function HomePage() {
                     vectorEffect="non-scaling-stroke"
                     style={{ paintOrder: 'stroke' }}
                   >
-                    LIBI
+                    LIBIX
                   </text>
                 </svg>
               </div>

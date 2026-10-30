@@ -287,7 +287,7 @@ export default function Development() {
                         src="/tecno.webp"
                         alt={t('dev_page.bonus_phone_image_alt')}
                         loading="lazy"
-                        className="w-32 h-32 object-contain mx-auto"
+                        className="w-32 h-32 object-contain mx-auto drop-shadow-[0_8px_12px_rgba(0,0,0,0.45)]"
                       />
                     </div>
                     <div className="mt-4 rounded-xl bg-blue-500/10 border border-blue-500/20 p-3 text-sm text-blue-100">
