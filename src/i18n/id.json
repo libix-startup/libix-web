@@ -12,6 +12,13 @@
     "tagline_id": "\"Teknologi yang Menjadi Solusi bagi Bisnis dan Hidup Anda\"",
     "tagline_en": "\"Technology that Becomes the Solution for Your Business and Life\""
   },
+  "webinar_popup": {
+    "title": "RAHASIA MEMBACA GRAFIK APA-PUN DENGAN MUDAH",
+    "free": "EVENT GRATIS",
+    "register": "DAFTTAR SEKARANG",
+    "close": "Tutup popup webinar",
+    "flyer_alt": "Flyer webinar LIBIX: Rahasia Membaca Grafik Apa-pun dengan Mudah"
+  },
   "tentang": {
     "label": "Tentang",
     "title": "LIBIX",
@@ -72,7 +79,7 @@
     "privacy": "Kebijakan & Privasi",
     "faq": "FAQ",
     "contact_title": "Kontak",
-    "location": "Karawang, Jawa Barat, Indonesia",
+    "location": "Indonesia",
     "support_active": "Support Aktif",
     "support_hours": "08:00 – 22:00 WIB · 7 hari",
     "copyright": "Hak Cipta Dilindungi."
@@ -255,7 +262,7 @@
   "dev_page": {
     "hero_label": "Web & App Development",
     "price_title": "Biaya Super Fleksibel",
-    "price_desc": "Kami tidak memiliki paket harga tetap. Biaya proyek menyesuaikan sepenuhnya dengan budget klien, namun kami tetap menjamin hasil yang maksimal. Hosting dan domain sepenuhnya ditanggung oleh klien.",
+    "price_desc": "Tidak ada paket harga tetap atau batas minimum. Kami tetap menerima pembuatan website dan aplikasi dengan budget di bawah Rp1 juta; ruang lingkup dan fitur disesuaikan bersama. Untuk proyek website atau aplikasi web dengan budget di atas Rp1 juta, domain .com/.id dan hosting gratis selama 1 tahun.",
     "dp": "Down Payment (DP)",
     "dp_val": "40% di Awal",
     "pelunasan": "Pelunasan",
@@ -292,11 +299,17 @@
     "d4_title": "Surat Hak Cipta & Serah Terima Digital",
     "d4_desc": "Legalitas kepemilikan software.",
     "bonus_title": "Bonus Eksklusif Fisik",
-    "bonus_desc": "Sebagai tanda apresiasi dan kolaborasi, setiap klien LIBIX dengan total biaya proyek di atas Rp800.000 berhak mendapatkan merchandise premium fisik yang dikirimkan langsung ke alamat Anda.",
-    "bonus_threshold": "Berlaku untuk proyek dengan biaya di atas Rp800.000",
-    "bonus_shirt": "Kaos Klien LIBIX",
+    "bonus_desc": "Bonus diberikan berdasarkan total budget proyek. Bonus pada tingkat di atas Rp5 juta mencakup bonus tingkat di atas Rp1 juta.",
+    "bonus_tier1_title": "Bonus Proyek",
+    "bonus_tier1_threshold": "Budget di atas Rp1 juta",
+    "bonus_tier2_title": "Paket Bonus Eksklusif",
+    "bonus_tier2_threshold": "Budget di atas Rp5 juta",
+    "bonus_shirt": "Kaos premium LIBIX",
     "bonus_card": "ID Card Premium Klien",
     "bonus_cert": "Sertifikat Premium Klien LIBIX",
+    "bonus_web_hosting": "Khusus website/aplikasi web: domain .com atau .id dan hosting gratis selama 1 tahun.",
+    "bonus_phone": "Gratis 1 unit HP Tecno Spark 50 (6GB / 128GB)",
+    "bonus_phone_image_alt": "HP Tecno Spark 50 (6GB / 128GB) sebagai bonus proyek",
     "warranty_title": "Legalitas & Garansi 1 Bulan",
     "warranty_desc": "Saat sistem selesai, wajib dilakukan tanda tangan di atas materai Rp10.000 pada surat serah terima fisik maupun digital untuk keamanan hak cipta kedua belah pihak.",
     "warranty_1": "Gratis 1 Bulan: Revisi minor, Maintenance, Monitoring, & Debugging setelah rilis.",

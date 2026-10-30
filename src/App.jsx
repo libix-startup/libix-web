@@ -79,6 +79,100 @@ function Counter({ target = 15, duration = 1500 }) {
   return <span ref={ref}>{count}</span>;
 }
 
+function WebinarPopup() {
+  const { t } = useTranslation();
+  const [isOpen, setIsOpen] = useState(false);
+  const dialogRef = useRef(null);
+
+  useEffect(() => {
+    if (sessionStorage.getItem('libix_webinar_popup_seen')) return undefined;
+
+    const timer = setTimeout(() => {
+      if (sessionStorage.getItem('libix_webinar_popup_seen')) return;
+      sessionStorage.setItem('libix_webinar_popup_seen', 'true');
+      setIsOpen(true);
+    }, 350);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    const previouslyFocused = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    dialogRef.current?.focus();
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+      previouslyFocused?.focus?.();
+    };
+  }, [isOpen]);
+
+  if (!isOpen) return null;
+
+  return (
+    <div
+      className="webinar-popup-overlay fixed inset-0 z-[10000] flex items-center justify-center overflow-y-auto bg-slate-950/85 p-4 backdrop-blur-sm"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) setIsOpen(false);
+      }}
+    >
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="webinar-popup-title"
+        tabIndex="-1"
+        className="webinar-popup-panel relative my-auto grid w-full max-w-4xl overflow-hidden rounded-2xl border border-cyan-400/40 bg-[#080f20] shadow-[0_0_40px_rgba(6,182,212,0.2)] md:grid-cols-2"
+      >
+        <button
+          type="button"
+          onClick={() => setIsOpen(false)}
+          aria-label={t('webinar_popup.close')}
+          className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-slate-950/80 text-xl text-white transition-colors hover:border-cyan-300 hover:text-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <div className="flex items-center justify-center bg-slate-950/60 p-3 sm:p-5">
+          <img
+            src="/flyer.webp"
+            alt={t('webinar_popup.flyer_alt')}
+            className="max-h-[42vh] w-full rounded-xl object-contain md:max-h-[78vh]"
+          />
+        </div>
+
+        <div className="flex flex-col items-center justify-center px-6 py-8 text-center sm:px-10 md:py-12">
+          <span className="mb-4 rounded-full border border-fuchsia-400/40 bg-fuchsia-500/10 px-4 py-1.5 text-xs font-extrabold tracking-[0.25em] text-fuchsia-200">
+            {t('webinar_popup.free')}
+          </span>
+          <h2
+            id="webinar-popup-title"
+            className="mb-8 max-w-md text-2xl font-black leading-tight text-white sm:text-3xl"
+          >
+            {t('webinar_popup.title')}
+          </h2>
+          <a
+            href="https://bit.ly/Webinar-LIBIX-V1"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-7 py-3 text-sm font-extrabold tracking-wide text-slate-950 shadow-[0_0_24px_rgba(6,182,212,0.3)] transition duration-200 hover:-translate-y-0.5 hover:from-cyan-300 hover:to-blue-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+          >
+            {t('webinar_popup.register')}
+            <i className="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // --- KOMPONEN UTAMA ---
 export default function App() {
   const location = useLocation();
@@ -119,12 +213,58 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [location.pathname]);
 
+  useEffect(() => {
+    if (!appReady || pageLoading) return;
+
+    const sections = document.querySelectorAll('.font-sans section');
+    const directions = ['up', 'left', 'right', 'scale'];
+
+    sections.forEach((section, index) => {
+      section.dataset.scrollReveal = directions[index % directions.length];
+    });
+
+    if (!('IntersectionObserver' in window)) {
+      sections.forEach((section) => {
+        section.dataset.scrollRevealed = 'true';
+      });
+      return () => {
+        sections.forEach((section) => {
+          delete section.dataset.scrollReveal;
+          delete section.dataset.scrollRevealed;
+        });
+      };
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.dataset.scrollRevealed = 'true';
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    return () => {
+      observer.disconnect();
+      sections.forEach((section) => {
+        delete section.dataset.scrollReveal;
+        delete section.dataset.scrollRevealed;
+      });
+    };
+  }, [appReady, location.pathname, pageLoading]);
+
   // Tampilkan loading saat geo belum selesai (hanya visit pertama)
   // ATAU saat transisi halaman (selalu, termasuk reload)
   // Dua kondisi ini independen dan tidak saling menunggu
   if (!appReady || pageLoading) return <Loading />;
 
   return (
+    <>
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/about" element={<About />} />
@@ -140,6 +280,8 @@ export default function App() {
       {/* 404 — semua route yang tidak dikenal */}
       <Route path="*" element={<RobotError code={404} detail={location.pathname} />} />
     </Routes>
+      <WebinarPopup />
+    </>
   );
 }
 

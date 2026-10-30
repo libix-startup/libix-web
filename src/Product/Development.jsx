@@ -248,23 +248,52 @@ export default function Development() {
                 <h3 className="text-2xl font-bold text-white mb-3 flex items-center gap-3">
                   <i className="fas fa-gift text-blue-400"></i> {t('dev_page.bonus_title')}
                 </h3>
-                <p className="text-sm text-slate-300 mb-3 leading-relaxed text-justify hyphens-auto">{t('dev_page.bonus_desc')}</p>
-                <div className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-400/40 text-amber-300 text-xs font-semibold px-3 py-1.5 rounded-full mb-6">
-                  <i className="fas fa-tag text-amber-400 text-[10px]"></i>
-                  {t('dev_page.bonus_threshold')}
-                </div>
-                <div className="grid grid-cols-3 gap-3">
-                  <div className="bg-slate-800/80 border border-slate-700 rounded-xl p-4 text-center">
-                    <i className="fas fa-tshirt text-3xl text-slate-400 mb-2"></i>
-                    <p className="text-xs font-semibold text-slate-200">{t('dev_page.bonus_shirt')}</p>
+                <p className="text-sm text-slate-300 mb-6 leading-relaxed">{t('dev_page.bonus_desc')}</p>
+
+                <div className="space-y-4">
+                  <div className="bg-slate-800/70 border border-cyan-500/30 rounded-2xl p-5">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                      <h4 className="font-bold text-white">{t('dev_page.bonus_tier1_title')}</h4>
+                      <span className="text-xs font-semibold text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 rounded-full px-3 py-1 w-fit">
+                        {t('dev_page.bonus_tier1_threshold')}
+                      </span>
+                    </div>
+                    <ul className="space-y-2 text-sm text-slate-300">
+                      <li><i className="fas fa-check text-cyan-400 mr-2"></i>{t('dev_page.bonus_shirt')}</li>
+                      <li><i className="fas fa-check text-cyan-400 mr-2"></i>{t('dev_page.bonus_card')}</li>
+                      <li><i className="fas fa-check text-cyan-400 mr-2"></i>{t('dev_page.bonus_cert')}</li>
+                    </ul>
+                    <div className="mt-4 rounded-xl bg-blue-500/10 border border-blue-500/20 p-3 text-sm text-blue-100">
+                      <i className="fas fa-globe text-blue-300 mr-2"></i>
+                      {t('dev_page.bonus_web_hosting')}
+                    </div>
                   </div>
-                  <div className="bg-slate-800/80 border border-slate-700 rounded-xl p-4 text-center">
-                    <i className="fas fa-id-badge text-3xl text-slate-400 mb-2"></i>
-                    <p className="text-xs font-semibold text-slate-200">{t('dev_page.bonus_card')}</p>
-                  </div>
-                  <div className="bg-slate-800/80 border border-slate-700 rounded-xl p-4 text-center">
-                    <i className="fas fa-certificate text-3xl text-slate-400 mb-2"></i>
-                    <p className="text-xs font-semibold text-slate-200">{t('dev_page.bonus_cert')}</p>
+
+                  <div className="bg-gradient-to-br from-blue-950/70 to-slate-800/80 border border-blue-400/40 rounded-2xl p-5">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                      <h4 className="font-bold text-white">{t('dev_page.bonus_tier2_title')}</h4>
+                      <span className="text-xs font-semibold text-amber-200 bg-amber-500/10 border border-amber-400/30 rounded-full px-3 py-1 w-fit">
+                        {t('dev_page.bonus_tier2_threshold')}
+                      </span>
+                    </div>
+                    <div className="grid sm:grid-cols-[1fr_auto] items-center gap-4">
+                      <ul className="space-y-2 text-sm text-slate-300">
+                        <li><i className="fas fa-check text-cyan-400 mr-2"></i>{t('dev_page.bonus_shirt')}</li>
+                        <li><i className="fas fa-check text-cyan-400 mr-2"></i>{t('dev_page.bonus_card')}</li>
+                        <li><i className="fas fa-check text-cyan-400 mr-2"></i>{t('dev_page.bonus_cert')}</li>
+                        <li className="font-semibold text-blue-200"><i className="fas fa-gift text-blue-300 mr-2"></i>{t('dev_page.bonus_phone')}</li>
+                      </ul>
+                      <img
+                        src="/tecno.webp"
+                        alt={t('dev_page.bonus_phone_image_alt')}
+                        loading="lazy"
+                        className="w-32 h-32 object-contain mx-auto"
+                      />
+                    </div>
+                    <div className="mt-4 rounded-xl bg-blue-500/10 border border-blue-500/20 p-3 text-sm text-blue-100">
+                      <i className="fas fa-globe text-blue-300 mr-2"></i>
+                      {t('dev_page.bonus_web_hosting')}
+                    </div>
                   </div>
                 </div>
               </div>
