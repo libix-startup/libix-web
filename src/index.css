@@ -5,10 +5,14 @@
 
 @import "tailwindcss";
 
+html {
+  overflow-x: clip;
+}
+
 body {
   font-family: 'Inter', sans-serif;
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .lx-text text {

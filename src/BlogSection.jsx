@@ -21,6 +21,7 @@ function BlogCardSkeleton() {
 
 function BlogCard({ post }) {
   const { t } = useTranslation();
+  const [imageFailed, setImageFailed] = useState(false);
 
   return (
     <a
@@ -31,12 +32,13 @@ function BlogCard({ post }) {
                  hover:border-cyan-400 hover:shadow-[0_0_30px_rgba(6,182,212,0.2)] transition-all duration-300 h-full"
     >
       <div className="relative h-48 overflow-hidden bg-slate-800/80">
-        {post.cover_image ? (
+        {post.cover_image && !imageFailed ? (
           <img
             src={post.cover_image}
             alt={post.title}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             loading="lazy"
+            onError={() => setImageFailed(true)}
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-900 to-slate-800">
