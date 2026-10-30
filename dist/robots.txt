@@ -1,0 +1,56 @@
+# robots.txt — libix.tech
+# Generated for LIBIX
+
+User-agent: *
+Allow: /
+
+# Blok halaman yang tidak perlu diindex
+Disallow: /src/
+Disallow: /node_modules/
+Disallow: /*.json$
+Disallow: /*.jsx$
+Disallow: /*.js$
+
+# Izinkan semua crawler besar secara eksplisit
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# Crawler AI — penting untuk AEO/GEO agar terindeks oleh AI chatbot
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+# Sitemap
+Sitemap: https://libix.tech/sitemap.xml
