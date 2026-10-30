@@ -44,6 +44,10 @@ const techStack = [
   { name: 'Svelte', icon: 'devicon-svelte-plain colored' },
   { name: 'Redis', icon: 'devicon-redis-plain colored' },
   { name: 'Flutter', icon: 'devicon-flutter-plain colored' },
+  { name: 'Java', icon: 'devicon-java-plain colored' },
+  { name: 'Spring Boot', icon: 'devicon-spring-plain colored' },
+  { name: 'C++', icon: 'devicon-cplusplus-plain colored' },
+  { name: 'Qt', icon: 'devicon-qt-original colored' },
 ];
 
 // --- SUB-KOMPONEN ---
@@ -77,7 +81,6 @@ function Counter({ target = 15, duration = 1500 }) {
 
 // --- KOMPONEN UTAMA ---
 export default function App() {
-  const { t, i18n: i18nHook } = useTranslation();
   const location = useLocation();
 
   // --- Loading state ---
@@ -87,11 +90,6 @@ export default function App() {
   // pageLoading: HANYA aktif saat berpindah antar route (bukan saat mount pertama / reload)
   const [pageLoading, setPageLoading] = useState(false);
   const prevPath = useRef(location.pathname); // diinit dengan path saat ini, bukan null
-
-  // --- Typewriter state ---
-  const [textIndex, setTextIndex] = useState(0);
-  const [displayedText, setDisplayedText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
 
   // Polling geo: hanya aktif saat pertama kali visit (appReady masih false)
   useEffect(() => {
@@ -121,39 +119,6 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [location.pathname]);
 
-  // Reset typewriter saat bahasa berubah
-  useEffect(() => {
-    setDisplayedText('');
-    setIsDeleting(false);
-    setTextIndex(0);
-  }, [i18nHook.language]);
-
-  const phrases = [t('hero.tagline_id'), t('hero.tagline_en')];
-
-  // Animasi typewriter
-  useEffect(() => {
-    if (!appReady || pageLoading) return;
-    const currentFullText = phrases[textIndex];
-    if (!isDeleting && displayedText === currentFullText) {
-      const timeout = setTimeout(() => setIsDeleting(true), 2000);
-      return () => clearTimeout(timeout);
-    }
-    if (isDeleting && displayedText === '') {
-      setIsDeleting(false);
-      setTextIndex((prev) => (prev + 1) % phrases.length);
-      return;
-    }
-    const speed = isDeleting ? 30 : 60;
-    const timer = setTimeout(() => {
-      setDisplayedText((prev) =>
-        isDeleting
-          ? currentFullText.slice(0, prev.length - 1)
-          : currentFullText.slice(0, prev.length + 1)
-      );
-    }, speed);
-    return () => clearTimeout(timer);
-  }, [displayedText, isDeleting, textIndex, appReady, pageLoading]);
-
   // Tampilkan loading saat geo belum selesai (hanya visit pertama)
   // ATAU saat transisi halaman (selalu, termasuk reload)
   // Dua kondisi ini independen dan tidak saling menunggu
@@ -161,7 +126,7 @@ export default function App() {
 
   return (
     <Routes>
-      <Route path="/" element={<HomePage displayedText={displayedText} />} />
+      <Route path="/" element={<HomePage />} />
       <Route path="/about" element={<About />} />
       <Route path="/faq" element={<Faq />} />
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
@@ -178,7 +143,7 @@ export default function App() {
   );
 }
 
-function HomePage({ displayedText }) {
+function HomePage() {
   const { t } = useTranslation();
 
   const reviews = Array(13).fill({
@@ -213,37 +178,135 @@ function HomePage({ displayedText }) {
         </div>
 
         <div className="relative z-10 px-4 w-full max-w-5xl mx-auto">
-          <div
-            className="relative bg-slate-900/70 backdrop-blur-md p-8 md:p-14 text-center shadow-[0_0_50px_rgba(6,182,212,0.25)] border-y border-cyan-500/50"
-            style={{ clipPath: 'polygon(40px 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%, 0 40px)' }}
-          >
-            <div className="absolute top-0 left-10 w-20 h-[2px] bg-cyan-400 shadow-[0_0_10px_#22d3ee]"></div>
-            <div className="absolute bottom-0 right-10 w-20 h-[2px] bg-cyan-400 shadow-[0_0_10px_#22d3ee]"></div>
+          <style>{`
+            @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Orbitron:wght@700;900&display=swap');
 
-            <style>{`
-              @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap');
-              @keyframes cyberGradient {
-                0% { background-position: 0% 50%; }
-                50% { background-position: 100% 50%; }
-                100% { background-position: 0% 50%; }
-              }
-              .animate-cyber-text {
-                background-size: 200% 200%;
-                animation: cyberGradient 6s ease infinite;
-              }
-            `}</style>
+            /*
+             * Animasi slide dari kiri pakai scaleX + transform-origin: left
+             * BUKAN clip-path, agar clip-path polygon chamfer di panel tidak tertimpa.
+             */
 
-            <h1
-              className="animate-cyber-text text-3xl sm:text-5xl md:text-7xl text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-cyan-400 to-fuchsia-500 mb-6 tracking-wide sm:tracking-widest drop-shadow-[0_0_25px_rgba(34,211,238,0.8)] pt-1 pb-3 leading-none [-webkit-text-stroke:1.5px_rgba(255,255,255,0.9)] sm:[-webkit-text-stroke:2px_rgba(255,255,255,0.9)]"
-              style={{ fontFamily: "'Orbitron', sans-serif", fontWeight: 900 }}
+            /* Wrapper luar: scale dari 0 ke 1 (slide reveal dari kiri) */
+            @keyframes lxWrapSlide {
+              0%   { transform: scaleX(0); opacity: 0; }
+              8%   { opacity: 1; }
+              100% { transform: scaleX(1); opacity: 1; }
+            }
+            /* Garis accent draw-in */
+            @keyframes lxLineDraw {
+              0%   { transform: scaleX(0); opacity: 0; }
+              100% { transform: scaleX(1); opacity: 1; }
+            }
+            /* Fade-in untuk isi panel (teks) */
+            @keyframes lxContentIn {
+              0%   { opacity: 0; transform: scale(0.94); }
+              100% { opacity: 1; transform: scale(1); }
+            }
+            /* Pulse neon halus */
+            @keyframes lxNeonPulse {
+              0%,100% { filter: drop-shadow(0 0 5px rgba(59,130,246,.5)) drop-shadow(0 0 10px rgba(29,78,216,.28)); }
+              50%     { filter: drop-shadow(0 0 9px rgba(59,130,246,.7)) drop-shadow(0 0 18px rgba(29,78,216,.4)); }
+            }
+
+            /* Wrapper — transform-origin kiri agar scaleX slide dari kiri */
+            .lx-wrap {
+              transform-origin: left center;
+              animation: lxWrapSlide 0.6s cubic-bezier(.22,.61,.36,1) both;
+            }
+            .lx-line-t {
+              transform-origin: left center;
+              animation: lxLineDraw 0.45s ease 0.55s both;
+            }
+            .lx-line-b {
+              transform-origin: right center;
+              animation: lxLineDraw 0.45s ease 0.55s both;
+            }
+            .lx-content {
+              animation: lxContentIn 0.5s ease 0.45s both;
+            }
+            .lx-text {
+              animation: lxNeonPulse 3.5s ease-in-out 1.2s infinite;
+            }
+            @media (prefers-reduced-motion: reduce) {
+              .lx-wrap,.lx-line-t,.lx-line-b,.lx-content,.lx-text {
+                animation: none !important; opacity: 1 !important;
+                transform: none !important;
+              }
+            }
+          `}</style>
+
+          {/* Wrapper — scaleX slide dari kiri, tidak mengubah clip-path panel */}
+          <div className="lx-wrap relative">
+            {/* Frame neon — polygon chamfer, absolutely di atas panel */}
+            <div
+              className="absolute inset-0 pointer-events-none z-20"
+              style={{
+                clipPath: 'polygon(40px 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%, 0 40px)',
+                background: [
+                  'linear-gradient(90deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) top/100% 2px no-repeat',
+                  'linear-gradient(90deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) bottom/100% 2px no-repeat',
+                  'linear-gradient(180deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) left/2px 100% no-repeat',
+                  'linear-gradient(180deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) right/2px 100% no-repeat',
+                ].join(','),
+                boxShadow: '0 0 16px rgba(29,78,216,0.5), 0 0 30px rgba(29,78,216,0.2)',
+              }}
+            />
+
+            {/* Panel — bentuk polygon chamfer cyberpunk TETAP terjaga */}
+            <div
+              className="relative bg-slate-900/75 backdrop-blur-md p-8 md:p-14 text-center overflow-hidden"
+              style={{ clipPath: 'polygon(40px 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%, 0 40px)' }}
             >
-              LIBIX TECHNOLOGY
-            </h1>
+              {/* Accent lines */}
+              <div className="lx-line-t absolute top-0 left-10 w-20 h-[2px] bg-gradient-to-r from-blue-500 to-slate-300/80" style={{ boxShadow: '0 0 8px rgba(59,130,246,0.7)' }}></div>
+              <div className="lx-line-b absolute bottom-0 right-10 w-20 h-[2px] bg-gradient-to-l from-blue-500 to-slate-300/80" style={{ boxShadow: '0 0 8px rgba(148,163,184,0.6)' }}></div>
 
-            <p className="text-xl md:text-2xl text-cyan-200 font-medium tracking-wide inline-block">
-              {displayedText}
-              <span className="animate-pulse text-cyan-400 font-bold ml-1">|</span>
-            </p>
+              {/* Isi panel — fade+scale in setelah panel muncul */}
+              <div className="lx-content">
+                {/* LIBIX — SVG dengan stroke gradient biru↔silver bergerak + neon pulse */}
+                <svg
+                  className="lx-text w-[92%] max-w-xl sm:max-w-2xl md:max-w-4xl mx-auto block"
+                  viewBox="0 0 880 155"
+                  preserveAspectRatio="xMidYMid meet"
+                  role="img"
+                  aria-label="LIBIX"
+                  style={{ filter: 'drop-shadow(0 0 6px rgba(59,130,246,0.55)) drop-shadow(0 0 12px rgba(29,78,216,0.3))' }}
+                >
+                  <defs>
+                    <linearGradient id="lxStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%"   stopColor="#1d4ed8">
+                        <animate attributeName="stop-color" values="#1d4ed8;#e2e8f0;#1d4ed8" dur="5s" repeatCount="indefinite"/>
+                      </stop>
+                      <stop offset="40%"  stopColor="#94a3b8">
+                        <animate attributeName="stop-color" values="#94a3b8;#2563eb;#94a3b8" dur="5s" repeatCount="indefinite"/>
+                      </stop>
+                      <stop offset="70%"  stopColor="#e2e8f0">
+                        <animate attributeName="stop-color" values="#e2e8f0;#1d4ed8;#e2e8f0" dur="5s" repeatCount="indefinite"/>
+                      </stop>
+                      <stop offset="100%" stopColor="#1d4ed8">
+                        <animate attributeName="stop-color" values="#1d4ed8;#e2e8f0;#1d4ed8" dur="5s" repeatCount="indefinite"/>
+                      </stop>
+                    </linearGradient>
+                  </defs>
+                  <text
+                    x="50%" y="52%"
+                    textAnchor="middle"
+                    dominantBaseline="central"
+                    fontFamily="'Rajdhani', 'Orbitron', sans-serif"
+                    fontWeight="700"
+                    fontSize="118"
+                    letterSpacing="16"
+                    fill="#ffffff"
+                    stroke="url(#lxStroke)"
+                    strokeWidth="2.5"
+                    vectorEffect="non-scaling-stroke"
+                    style={{ paintOrder: 'stroke' }}
+                  >
+                    LIBIX
+                  </text>
+                </svg>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -263,11 +326,11 @@ function HomePage({ displayedText }) {
               </svg>
             </div>
             <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-5 leading-tight">
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-500">Libix Technology</span>
+              <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">LIBIX</span>
             </h2>
             <div className="w-12 h-1 bg-cyan-400 rounded-full mb-6 shadow-[0_0_10px_#22d3ee]"></div>
             <p className="text-slate-400 max-w-2xl leading-relaxed text-justify hyphens-auto">
-              <strong>Libix Technology </strong>{t('tentang.desc')}
+              <strong>LIBIX </strong>{t('tentang.desc')}
             </p>
           </div>
 
@@ -319,7 +382,7 @@ function HomePage({ displayedText }) {
             </div>
             <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-4 leading-tight">
               {t('klien.title_pre')}<span className="text-cyan-400 drop-shadow-[0_0_12px_rgba(34,211,238,0.8)]"><Counter target={15} /></span>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-500">{t('klien.title_post')}</span>
+              <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">{t('klien.title_post')}</span>
             </h2>
             <div className="w-12 h-1 bg-cyan-400 rounded-full mb-5 shadow-[0_0_10px_#22d3ee]"></div>
             <p className="text-slate-400 max-w-xl text-base">{t('klien.subtitle')}</p>
@@ -383,7 +446,7 @@ function HomePage({ displayedText }) {
           {/* Judul */}
           <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-4 leading-tight">
             {t('partnership.title_pre')}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-500">
+            <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">
               {t('partnership.title_highlight')}
             </span>
             {t('partnership.title_post')}
@@ -419,7 +482,7 @@ function HomePage({ displayedText }) {
           {/* Slot count + CTA */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-2">
             <div className="flex flex-col items-center">
-              <span className="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-500 drop-shadow-[0_0_20px_rgba(34,211,238,0.5)] leading-none">
+              <span className="text-5xl font-extrabold text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8] leading-none">
                 {t('partnership.slot_count')}
               </span>
               <span className="text-xs text-slate-400 uppercase tracking-widest font-semibold mt-1">
@@ -455,7 +518,7 @@ function HomePage({ displayedText }) {
           </div>
 
           <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-4 leading-tight">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-500">{t('support.title_pre')}</span>{t('support.title_post')}
+            <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">{t('support.title_pre')}</span>{t('support.title_post')}
           </h2>
           <div className="w-12 h-1 bg-cyan-400 rounded-full mb-5 mx-auto shadow-[0_0_10px_#22d3ee]"></div>
           <p className="text-slate-400 mb-16 max-w-2xl mx-auto leading-relaxed">{t('support.subtitle')}</p>
@@ -500,7 +563,7 @@ function HomePage({ displayedText }) {
 
             <h2 className="text-4xl md:text-5xl font-extrabold mb-4 leading-tight">
               {t('biaya.title_line1')}<br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-500">{t('biaya.title_line2')}</span>
+              <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">{t('biaya.title_line2')}</span>
             </h2>
             <div className="w-12 h-1 bg-cyan-400 rounded-full mx-auto mb-5 shadow-[0_0_10px_#22d3ee]"></div>
             <p className="text-slate-400 max-w-xl mx-auto leading-relaxed">{t('biaya.subtitle')}</p>

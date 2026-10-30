@@ -1,5 +1,5 @@
 # robots.txt — libix.tech
-# Generated for Libix Technology
+# Generated for LIBIX
 
 User-agent: *
 Allow: /

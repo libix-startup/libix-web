@@ -168,7 +168,7 @@ export default function Loading() {
             LIBIX
           </h1>
           <span className="text-cyan-400/60 text-[10px] tracking-[0.5em] uppercase font-semibold">
-            Technology
+            ///
           </span>
         </div>
 

@@ -26,7 +26,7 @@ export default function Footer() {
                 <img src="/libix-logo.png" alt="Logo Libix" className="w-7 h-7 object-contain rounded" />
               </div>
               <span className="font-extrabold text-lg text-white tracking-widest drop-shadow-[0_0_10px_rgba(6,182,212,0.3)]">
-                LIBIX <span className="text-cyan-400">TECHNOLOGY</span>
+                LIBIX
               </span>
             </div>
             <p className="text-sm text-slate-400 leading-relaxed max-w-xs text-justify hyphens-auto">
@@ -113,7 +113,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="border-t border-cyan-500/10 bg-[#05080f]">
           <div className="container mx-auto px-6 max-w-6xl py-5 justify-center items-center gap-2 text-xs text-slate-500">
-            <span>&copy; {new Date().getFullYear()} Libix Technology. {t('footer.copyright')}</span>
+            <span>&copy; {new Date().getFullYear()} LIBIX. {t('footer.copyright')}</span>
           </div>
         </div>
       </div>

@@ -62,7 +62,7 @@ export default function PartnershipPortofolio() {
     { icon: 'fas fa-globe-asia',     _title: 'Domain Fleksibel',          _title_en: 'Flexible Domain',           _desc: 'Gunakan domain sendiri atau domain default gratis .libix.tech, pilihan ada di tangan Anda.',                                                                             _desc_en: 'Use your own domain or the free default .libix.tech domain, the choice is yours.' },
     { icon: 'fas fa-paint-brush',    _title: '2x Revisi Tampilan',         _title_en: '2x Design Revisions',       _desc: 'Tampilan website bisa request sesuai keinginan, dengan maksimal 2 kali revisi desain.',                                                                              _desc_en: 'Website appearance can be requested as desired, with a maximum of 2 design revisions.' },
     { icon: 'fas fa-palette',        _title: 'Tema Warna Bebas',           _title_en: 'Free Color Theme',          _desc: 'Pilih warna sesuai identitas merek bisnis Anda, tidak ada batasan tema.',                                                                                          _desc_en: 'Choose colors that match your brand identity, no theme restrictions.' },
-    { icon: 'fas fa-copyright',      _title: 'Copyright Bersama',          _title_en: 'Shared Copyright',          _desc: 'Footer website menggunakan format: Nama Bisnis Anda by Libix Technology.',                                                                                       _desc_en: 'Website footer uses the format: Your Business Name by Libix Technology.' },
+    { icon: 'fas fa-copyright',      _title: 'Copyright Bersama',          _title_en: 'Shared Copyright',          _desc: 'Footer website menggunakan format: Nama Bisnis Anda by LIBIX.',                                                                                       _desc_en: 'Website footer uses the format: Your Business Name by LIBIX.' },
     { icon: 'fas fa-file-signature', _title: 'Surat Kontrak Digital',      _title_en: 'Digital Contract',          _desc: 'Partner mendapatkan surat kontrak kerja sama digital resmi untuk masa 1 tahun dan wajib menandatanganinya.',                                                      _desc_en: 'Partners receive an official 1-year digital partnership contract and must sign it.' },
     { icon: 'fas fa-shield-alt',     _title: 'Sebagian Hak Cipta',         _title_en: 'Partial Copyright',         _desc: 'Partner mendapatkan sebagian hak cipta dari website dan akses ke dashboard admin website tersebut.',                                                               _desc_en: 'Partners receive partial copyright of the website and access to the admin dashboard.' },
     { icon: 'fas fa-calendar-week',  _title: 'Pengerjaan Maks. 1 Minggu',  _title_en: 'Max 1 Week Delivery',       _desc: 'Website selesai dalam waktu maksimal 1 minggu sejak semua data bisnis dan kontrak diserahkan.',                                                                    _desc_en: 'Website is completed within a maximum of 1 week after all business data and the contract are submitted.' },
@@ -104,7 +104,7 @@ export default function PartnershipPortofolio() {
     { icon: 'fas fa-code',          _text: 'Source code website milik penuh Anda',          _text_en: 'Full website source code ownership' },
     { icon: 'fas fa-file-contract', _text: 'Dokumen hak cipta / serah terima web',           _text_en: 'Copyright / website handover document' },
     { icon: 'fas fa-database',      _text: 'Database website',                               _text_en: 'Website database' },
-    { icon: 'fas fa-tshirt',        _text: 'Kaos T-Shirt eksklusif Libix Technology',        _text_en: 'Exclusive Libix Technology T-Shirt' },
+    { icon: 'fas fa-tshirt',        _text: 'Kaos T-Shirt eksklusif LIBIX',        _text_en: 'Exclusive LIBIX T-Shirt' },
     { icon: 'fas fa-certificate',   _text: 'Sertifikat partnership fisik & digital',          _text_en: 'Physical & digital partnership certificate' },
     { icon: 'fas fa-id-badge',      _text: 'Kartu partnership fisik & digital',              _text_en: 'Physical & digital partnership card' },
     { icon: 'fas fa-server',        _text: 'Domain gratis + shared hosting gratis 3 bulan',  _text_en: 'Free domain + 3 months free shared hosting' },
@@ -115,8 +115,8 @@ export default function PartnershipPortofolio() {
     {
       _q: 'Apakah program ini benar-benar 100% GRATIS?',
       _q_en: 'Is this program truly 100% FREE?',
-      _a: 'Ya, 100% gratis selama masa kontrak 1 tahun. Tidak ada biaya tersembunyi, tidak ada biaya langganan, tidak ada biaya server, semuanya ditanggung Libix Technology.',
-      _a_en: 'Yes, 100% free for the 1-year contract period. No hidden fees, no subscription fees, no server costs, everything is covered by Libix Technology.',
+      _a: 'Ya, 100% gratis selama masa kontrak 1 tahun. Tidak ada biaya tersembunyi, tidak ada biaya langganan, tidak ada biaya server, semuanya ditanggung LIBIX.',
+      _a_en: 'Yes, 100% free for the 1-year contract period. No hidden fees, no subscription fees, no server costs, everything is covered by LIBIX.',
     },
     {
       _q: 'Apa bedanya landing page dengan website e-commerce?',
@@ -127,8 +127,8 @@ export default function PartnershipPortofolio() {
     {
       _q: 'Mengapa slot hanya 4?',
       _q_en: 'Why are there only 4 slots?',
-      _a: 'Slot dibatasi 4 agar tim Libix Technology bisa memberikan perhatian dan kualitas maksimal untuk setiap mitra. Program ini adalah inisiatif kolaborasi nyata, bukan program massal.',
-      _a_en: 'Slots are limited to 4 so the Libix Technology team can give maximum attention and quality to each partner. This is a genuine collaboration initiative, not a mass program.',
+      _a: 'Slot dibatasi 4 agar tim LIBIX bisa memberikan perhatian dan kualitas maksimal untuk setiap mitra. Program ini adalah inisiatif kolaborasi nyata, bukan program massal.',
+      _a_en: 'Slots are limited to 4 so the LIBIX team can give maximum attention and quality to each partner. This is a genuine collaboration initiative, not a mass program.',
     },
     {
       _q: 'Kapan batas pendaftaran program ini?',
@@ -139,8 +139,8 @@ export default function PartnershipPortofolio() {
     {
       _q: 'Setelah 1 tahun, apakah website langsung dihapus?',
       _q_en: 'After 1 year, is the website immediately deleted?',
-      _a: 'Tidak langsung dihapus. Anda akan dihubungi lebih dulu oleh tim Libix Technology mengenai opsi perpanjangan (pembelian website) dengan biaya yang disesuaikan dengan budget Anda.',
-      _a_en: 'Not immediately deleted. You will first be contacted by the Libix Technology team regarding extension options (website purchase) with costs adjusted to your budget.',
+      _a: 'Tidak langsung dihapus. Anda akan dihubungi lebih dulu oleh tim LIBIX mengenai opsi perpanjangan (pembelian website) dengan biaya yang disesuaikan dengan budget Anda.',
+      _a_en: 'Not immediately deleted. You will first be contacted by the LIBIX team regarding extension options (website purchase) with costs adjusted to your budget.',
     },
     {
       _q: 'Berapa biaya jika ingin membeli (perpanjang kontrak) website-nya?',
@@ -151,14 +151,14 @@ export default function PartnershipPortofolio() {
     {
       _q: 'Apakah bisa request teknologi yang digunakan?',
       _q_en: 'Can I request the technology to be used?',
-      _a: 'Tidak. Teknologi (framework, bahasa pemrograman, database, dll.) sepenuhnya ditentukan oleh tim Libix Technology sesuai kebutuhan proyek.',
-      _a_en: 'No. The technology (framework, programming language, database, etc.) is entirely determined by the Libix Technology team based on project requirements.',
+      _a: 'Tidak. Teknologi (framework, bahasa pemrograman, database, dll.) sepenuhnya ditentukan oleh tim LIBIX sesuai kebutuhan proyek.',
+      _a_en: 'No. The technology (framework, programming language, database, etc.) is entirely determined by the LIBIX team based on project requirements.',
     },
     {
       _q: 'Bagaimana cara mendaftar?',
       _q_en: 'How do I register?',
-      _a: 'Langsung hubungi Admin Libix Technology via WhatsApp atau kirim email ke support@libix.tech. Tim kami akan memandu proses selanjutnya.',
-      _a_en: 'Directly contact the Libix Technology Admin via WhatsApp or send an email to support@libix.tech. Our team will guide you through the next steps.',
+      _a: 'Langsung hubungi Admin LIBIX via WhatsApp atau kirim email ke support@libix.tech. Tim kami akan memandu proses selanjutnya.',
+      _a_en: 'Directly contact the LIBIX Admin via WhatsApp or send an email to support@libix.tech. Our team will guide you through the next steps.',
     },
   ];
 
@@ -200,64 +200,72 @@ export default function PartnershipPortofolio() {
         ></div>
 
         <div className="relative z-10 px-4 w-full max-w-5xl mx-auto text-center">
-          <div
-            className="relative bg-slate-900/70 backdrop-blur-md p-8 md:p-14 shadow-[0_0_50px_rgba(6,182,212,0.25)] border-y border-cyan-500/50"
-            style={{ clipPath: 'polygon(40px 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%, 0 40px)' }}
-          >
-            <div className="absolute top-0 left-10 w-20 h-[2px] bg-cyan-400 shadow-[0_0_10px_#22d3ee]"></div>
-            <div className="absolute bottom-0 right-10 w-20 h-[2px] bg-cyan-400 shadow-[0_0_10px_#22d3ee]"></div>
+          <style>{`
+            @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Orbitron:wght@700;900&display=swap');
+            @keyframes lxWrapSlide { 0%{transform:scaleX(0);opacity:0} 8%{opacity:1} 100%{transform:scaleX(1);opacity:1} }
+            @keyframes lxLineDraw  { 0%{transform:scaleX(0);opacity:0} 100%{transform:scaleX(1);opacity:1} }
+            @keyframes lxContentIn { 0%{opacity:0;transform:scale(0.94)} 100%{opacity:1;transform:scale(1)} }
+            @keyframes lxNeonPulse { 0%,100%{filter:drop-shadow(0 0 5px rgba(59,130,246,.5)) drop-shadow(0 0 10px rgba(29,78,216,.28))} 50%{filter:drop-shadow(0 0 9px rgba(59,130,246,.7)) drop-shadow(0 0 18px rgba(29,78,216,.4))} }
+            .lx-wrap { transform-origin:left center; animation:lxWrapSlide .6s cubic-bezier(.22,.61,.36,1) both }
+            .lx-line-t{ transform-origin:left center; animation:lxLineDraw .45s ease .55s both }
+            .lx-line-b{ transform-origin:right center; animation:lxLineDraw .45s ease .55s both }
+            .lx-content { animation:lxContentIn .5s ease .45s both }
+            .lx-text { animation:lxNeonPulse 3.5s ease-in-out 1.2s infinite }
+            @media(prefers-reduced-motion:reduce){.lx-wrap,.lx-line-t,.lx-line-b,.lx-content,.lx-text{animation:none!important;opacity:1!important;transform:none!important}}
+          `}</style>
 
-            <style>{`
-              @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap');
-              @keyframes cyberGradient {
-                0% { background-position: 0% 50%; }
-                50% { background-position: 100% 50%; }
-                100% { background-position: 0% 50%; }
-              }
-              .animate-cyber-text { background-size: 200% 200%; animation: cyberGradient 6s ease infinite; }
-            `}</style>
-
-            <div className="inline-flex flex-col items-center mb-4">
-              <span className="text-cyan-400 text-xs font-bold tracking-widest uppercase">{p('hero_label')}</span>
-              <svg className="w-12 h-2 text-cyan-400 mt-1" viewBox="0 0 40 10" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M 0 0 L 20 8 L 40 0" />
-              </svg>
-            </div>
-
-            <h1
-              className="animate-cyber-text text-2xl sm:text-5xl md:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-cyan-400 to-fuchsia-500 mb-4 tracking-wide sm:tracking-widest drop-shadow-[0_0_25px_rgba(34,211,238,0.8)] pt-1 pb-3 leading-none [-webkit-text-stroke:1px_rgba(255,255,255,0.7)] sm:[-webkit-text-stroke:1.5px_rgba(255,255,255,0.8)]"
-              style={{ fontFamily: "'Orbitron', sans-serif", fontWeight: 900 }}
+          {/* Wrapper — scaleX slide dari kiri, polygon chamfer di panel tidak tertimpa */}
+          <div className="lx-wrap relative">
+            {/* Frame neon polygon chamfer */}
+            <div
+              className="absolute inset-0 pointer-events-none z-20"
+              style={{ clipPath:'polygon(40px 0,100% 0,100% calc(100% - 40px),calc(100% - 40px) 100%,0 100%,0 40px)', background:'linear-gradient(90deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) top/100% 2px no-repeat,linear-gradient(90deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) bottom/100% 2px no-repeat,linear-gradient(180deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) left/2px 100% no-repeat,linear-gradient(180deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) right/2px 100% no-repeat', boxShadow:'0 0 16px rgba(29,78,216,0.5), 0 0 30px rgba(29,78,216,0.2)' }}
+            />
+            {/* Panel — polygon chamfer terjaga karena animasi ada di wrapper */}
+            <div
+              className="relative bg-slate-900/75 backdrop-blur-md p-8 md:p-14 text-center overflow-hidden"
+              style={{ clipPath:'polygon(40px 0,100% 0,100% calc(100% - 40px),calc(100% - 40px) 100%,0 100%,0 40px)' }}
             >
-              LIBIX TECHNOLOGY
-            </h1>
-
-            <p className="text-xl sm:text-2xl md:text-3xl font-extrabold text-white mb-8 tracking-wide">
-              {p('hero_title_pre')}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-500">
-                {p('hero_title_highlight')}
-              </span>
-              {p('hero_title_post')}
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a
-                href="https://wa.me/6285797574754?text=Halo%20Admin%20Libix!%20Saya%20tertarik%20dengan%20Program%20Partnership%20Website%20GRATIS%20untuk%20UMKM.%20Boleh%20info%20lebih%20lanjut%3F"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2.5 bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-white font-bold px-8 py-4 rounded-full shadow-[0_0_25px_rgba(52,211,153,0.4)] transition-all duration-300 hover:-translate-y-0.5 text-base"
-              >
-                <i className="fab fa-whatsapp text-xl"></i>
-                {p('hero_cta_wa')}
-              </a>
-              <a
-                href="#detail-program"
-                className="inline-flex items-center gap-2 text-cyan-400 border border-cyan-400/40 hover:border-cyan-400 hover:bg-cyan-500/10 font-semibold px-7 py-4 rounded-full transition-all duration-300 text-sm"
-              >
-                <i className="fas fa-info-circle"></i>
-                {p('hero_cta_detail')}
-              </a>
+              <div className="lx-line-t absolute top-0 left-10 w-20 h-[2px] bg-gradient-to-r from-blue-500 to-slate-300/80" style={{ boxShadow:'0 0 8px rgba(59,130,246,0.7)' }}></div>
+              <div className="lx-line-b absolute bottom-0 right-10 w-20 h-[2px] bg-gradient-to-l from-blue-500 to-slate-300/80" style={{ boxShadow:'0 0 8px rgba(148,163,184,0.6)' }}></div>
+              <div className="lx-content">
+                <div className="inline-flex flex-col items-center mb-3">
+                  <span className="text-cyan-400 text-xs font-bold tracking-widest uppercase">{p('hero_label')}</span>
+                  <svg className="w-12 h-2 text-cyan-400 mt-1" viewBox="0 0 40 10" fill="none" stroke="currentColor" strokeWidth="2"><path d="M 0 0 L 20 8 L 40 0"/></svg>
+                </div>
+                <svg className="lx-text w-[92%] max-w-xl sm:max-w-2xl md:max-w-4xl mx-auto block mb-4" viewBox="0 0 880 155" preserveAspectRatio="xMidYMid meet" role="img" aria-label="LIBIX" style={{ filter:'drop-shadow(0 0 6px rgba(59,130,246,0.55)) drop-shadow(0 0 12px rgba(29,78,216,0.3))' }}>
+                  <defs><linearGradient id="lxStrokePT" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stopColor="#1d4ed8"><animate attributeName="stop-color" values="#1d4ed8;#e2e8f0;#1d4ed8" dur="5s" repeatCount="indefinite"/></stop><stop offset="40%" stopColor="#94a3b8"><animate attributeName="stop-color" values="#94a3b8;#2563eb;#94a3b8" dur="5s" repeatCount="indefinite"/></stop><stop offset="70%" stopColor="#e2e8f0"><animate attributeName="stop-color" values="#e2e8f0;#1d4ed8;#e2e8f0" dur="5s" repeatCount="indefinite"/></stop><stop offset="100%" stopColor="#1d4ed8"><animate attributeName="stop-color" values="#1d4ed8;#e2e8f0;#1d4ed8" dur="5s" repeatCount="indefinite"/></stop></linearGradient></defs>
+                  <text x="50%" y="52%" textAnchor="middle" dominantBaseline="central" fontFamily="'Rajdhani','Orbitron',sans-serif" fontWeight="700" fontSize="118" letterSpacing="16" fill="#ffffff" stroke="url(#lxStrokePT)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" style={{paintOrder:'stroke'}}>LIBIX</text>
+                </svg>
+                <p className="text-xl sm:text-2xl md:text-3xl font-extrabold text-white mb-8 tracking-wide">
+                  {p('hero_title_pre')}
+                  <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">
+                    {p('hero_title_highlight')}
+                  </span>
+                  {p('hero_title_post')}
+                </p>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                  <a
+                    href="https://wa.me/6285797574754?text=Halo%20Admin%20Libix!%20Saya%20tertarik%20dengan%20Program%20Partnership%20Website%20GRATIS%20untuk%20UMKM.%20Boleh%20info%20lebih%20lanjut%3F"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2.5 bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-white font-bold px-8 py-4 rounded-full shadow-[0_0_25px_rgba(52,211,153,0.4)] transition-all duration-300 hover:-translate-y-0.5 text-base"
+                  >
+                    <i className="fab fa-whatsapp text-xl"></i>
+                    {p('hero_cta_wa')}
+                  </a>
+                  <a
+                    href="#detail-program"
+                    className="inline-flex items-center gap-2 text-cyan-400 border border-cyan-400/40 hover:border-cyan-400 hover:bg-cyan-500/10 font-semibold px-7 py-4 rounded-full transition-all duration-300 text-sm"
+                  >
+                    <i className="fas fa-info-circle"></i>
+                    {p('hero_cta_detail')}
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
+        
         </div>
 
         <div className="absolute bottom-0 left-0 w-full z-20">
@@ -305,7 +313,7 @@ export default function PartnershipPortofolio() {
             </div>
             <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-4 leading-tight">
               {p('about_title_pre')}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-500">
+              <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">
                 {p('about_title_highlight')}
               </span>
             </h2>
@@ -354,7 +362,7 @@ export default function PartnershipPortofolio() {
             </div>
             <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-3">
               {p('slot_title_pre')}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-500">
+              <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">
                 {p('slot_title_highlight')}
               </span>
             </h2>
@@ -389,7 +397,7 @@ export default function PartnershipPortofolio() {
             </div>
             <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-3">
               {p('terms_title_pre')}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-500">
+              <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">
                 {p('terms_title_highlight')}
               </span>
             </h2>
@@ -420,10 +428,10 @@ export default function PartnershipPortofolio() {
                 <h4 className="font-bold text-white mb-2">{p('copyright_title')}</h4>
                 <div className="flex flex-wrap gap-3">
                   <span className="bg-slate-800 border border-cyan-500/20 text-slate-300 text-sm px-4 py-2 rounded-lg font-mono">
-                    Toko Sembako Mang Oleh <span className="text-cyan-400">by Libix Technology</span>
+                    Toko Sembako Mang Oleh <span className="text-cyan-400">by LIBIX</span>
                   </span>
                   <span className="bg-slate-800 border border-cyan-500/20 text-slate-300 text-sm px-4 py-2 rounded-lg font-mono">
-                    Warung Kopi Bu Sari <span className="text-cyan-400">by Libix Technology</span>
+                    Warung Kopi Bu Sari <span className="text-cyan-400">by LIBIX</span>
                   </span>
                 </div>
                 <p className="text-slate-500 text-xs mt-2">{p('copyright_note')}</p>
@@ -447,7 +455,7 @@ export default function PartnershipPortofolio() {
             </div>
             <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-3">
               {p('req_title_pre')}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-500">
+              <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">
                 {p('req_title_highlight')}
               </span>
             </h2>
@@ -517,7 +525,7 @@ export default function PartnershipPortofolio() {
             </div>
             <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-3">
               {p('flow_title_pre')}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-500">
+              <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">
                 {p('flow_title_highlight')}
               </span>
             </h2>
@@ -563,7 +571,7 @@ export default function PartnershipPortofolio() {
             </div>
             <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-3">
               {p('ext_title_pre')}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-400 to-cyan-400">
+              <span className="text-transparent bg-clip-text text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">
                 {p('ext_title_highlight')}
               </span>
             </h2>
@@ -631,7 +639,7 @@ export default function PartnershipPortofolio() {
             </div>
             <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-3">
               {p('faq_title_pre')}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-500">
+              <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">
                 {p('faq_title_highlight')}
               </span>
             </h2>
@@ -685,7 +693,7 @@ export default function PartnershipPortofolio() {
         <div className="container mx-auto px-6 max-w-3xl text-center relative z-10">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-5 leading-tight">
             {p('cta_title_pre')}<br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-emerald-400 to-fuchsia-500">
+            <span className="text-transparent bg-clip-text text-blue-400 bg-none [-webkit-text-stroke:0.8px_#94a3b8]">
               {p('cta_title_highlight')}
             </span>
           </h2>
@@ -704,7 +712,7 @@ export default function PartnershipPortofolio() {
               {p('cta_wa')}
             </a>
             <a
-              href="mailto:support@libix.tech?subject=Pendaftaran%20Program%20Partnership%20Website%20GRATIS&body=Halo%20Tim%20Libix%20Technology%2C%0A%0ASaya%20tertarik%20mendaftar%20Program%20Partnership%20Website%20GRATIS.%0A%0ANama%20Bisnis%3A%0ANama%20Owner%3A%0AJenis%20Bisnis%3A%0ANo.%20WhatsApp%3A%0A%0ATerima%20kasih."
+              href="mailto:support@libix.tech?subject=Pendaftaran%20Program%20Partnership%20Website%20GRATIS&body=Halo%20Tim%20LIBIX%2C%0A%0ASaya%20tertarik%20mendaftar%20Program%20Partnership%20Website%20GRATIS.%0A%0ANama%20Bisnis%3A%0ANama%20Owner%3A%0AJenis%20Bisnis%3A%0ANo.%20WhatsApp%3A%0A%0ATerima%20kasih."
               className="inline-flex items-center gap-2.5 border border-cyan-400/50 hover:border-cyan-400 hover:bg-cyan-500/10 text-cyan-300 font-semibold px-8 py-4 rounded-full transition-all duration-300 hover:-translate-y-0.5 text-sm"
             >
               <i className="fas fa-envelope text-base"></i>

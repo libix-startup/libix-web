@@ -102,7 +102,7 @@ export default function Navbar() {
               className="w-10 h-10 sm:w-13 sm:h-13 object-contain flex-shrink-0"
             />
             <span className="hidden sm:inline font-extrabold text-base sm:text-xl lg:text-2xl text-white tracking-wider truncate drop-shadow-[0_0_10px_rgba(6,182,212,0.4)]">
-              LIBIX TECHNOLOGY
+              LIBIX
             </span>
           </div>
 
@@ -262,7 +262,7 @@ export default function Navbar() {
         </div>
 
         <div className="p-5 border-t border-cyan-500/10 bg-slate-950/50 text-center">
-          <p className="text-xs text-slate-500">© Libix Technology</p>
+          <p className="text-xs text-slate-500">© LIBIX</p>
         </div>
       </aside>
     </>

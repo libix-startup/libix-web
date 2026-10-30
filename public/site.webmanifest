@@ -1,5 +1,5 @@
 {
-  "name": "Libix Technology",
+  "name": "LIBIX",
   "short_name": "Libix",
   "description": "Jasa pembuatan web, aplikasi mobile, SaaS, dan AI terpercaya di Indonesia. Biaya fleksibel, hasil maksimal.",
   "start_url": "/",
@@ -29,7 +29,7 @@
       "src": "/thumbnail.jpg",
       "sizes": "1200x630",
       "type": "image/jpeg",
-      "label": "Libix Technology Homepage"
+      "label": "LIBIX Homepage"
     }
   ]
 }

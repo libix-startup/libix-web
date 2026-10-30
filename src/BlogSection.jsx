@@ -77,7 +77,7 @@ function BlogCard({ post }) {
         </div>
       </div>
 
-      <div className="h-[2px] w-0 group-hover:w-full bg-gradient-to-r from-cyan-400 to-fuchsia-500
+      <div className="h-[2px] w-0 group-hover:w-full bg-blue-500
                       transition-all duration-500 shadow-[0_0_8px_#06b6d4]"></div>
     </a>
   );
@@ -138,7 +138,7 @@ export default function BlogSection() {
 
           <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-5 leading-tight">
             {t('blog.title_pre')}{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-500">
+            <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">
               {t('blog.title_highlight')}
             </span>
           </h2>
