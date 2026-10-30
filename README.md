@@ -1,6 +1,6 @@
 <div align="center">
   <img src="./public/libix-logo.png" alt="Logo LIBIX" width="120" />
-  <h1>LIBIX — Website Resmi</h1>
+  <h1>LIBIX</h1>
   <p>Website perusahaan teknologi LIBIX untuk memperkenalkan layanan, produk, dan portofolio.</p>
   <p>
     <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white" alt="React 19" /></a>
