@@ -15,7 +15,7 @@ export default function Robot2() {
     }
 
     // Sequence Timing (Muncul di 1,5 menit / 90.000 ms)
-    const delay = 90000; 
+    const delay = 400000; 
     
     const timerEnter = setTimeout(() => {
       setStage('entering');

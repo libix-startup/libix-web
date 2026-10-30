@@ -179,7 +179,6 @@ function HomePage() {
 
         <div className="relative z-10 px-4 w-full max-w-5xl mx-auto">
           <style>{`
-            @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Orbitron:wght@700;900&display=swap');
 
             /*
              * Animasi slide dari kiri pakai scaleX + transform-origin: left

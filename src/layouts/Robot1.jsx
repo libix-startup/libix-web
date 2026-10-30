@@ -20,7 +20,7 @@ export default function Robot1() {
     // Sequence Animasi & Timing
     const runSequence = async () => {
       // 1. Tunggu 20 detik saat pertama kali web dibuka
-      await new Promise((r) => setTimeout(r, 40000));
+      await new Promise((r) => setTimeout(r, 200000));
       setStage('entering');
 
       // 2. Waktu robot naik ke tengah layar (2 detik)
