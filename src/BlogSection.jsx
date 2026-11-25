@@ -4,6 +4,13 @@ import { useTranslation } from 'react-i18next';
 const BLOG_API = 'https://blog.libix.tech/api/posts?limit=3';
 const BLOG_URL = 'https://blog.libix.tech';
 
+/** Normalisasi cover_image: jadikan URL absolut jika masih berupa path relatif */
+function resolveImageUrl(url) {
+  if (!url) return null;
+  if (url.startsWith('http://') || url.startsWith('https://')) return url;
+  return `${BLOG_URL}${url.startsWith('/') ? '' : '/'}${url}`;
+}
+
 function BlogCardSkeleton() {
   return (
     <div className="flex flex-col bg-slate-900/60 border border-cyan-500/10 rounded-2xl overflow-hidden animate-pulse">
@@ -22,6 +29,7 @@ function BlogCardSkeleton() {
 function BlogCard({ post }) {
   const { t } = useTranslation();
   const [imageFailed, setImageFailed] = useState(false);
+  const imageUrl = resolveImageUrl(post.cover_image);
 
   return (
     <a
@@ -32,9 +40,9 @@ function BlogCard({ post }) {
                  hover:border-cyan-400 hover:shadow-[0_0_30px_rgba(6,182,212,0.2)] transition-all duration-300 h-full"
     >
       <div className="relative h-48 overflow-hidden bg-slate-800/80">
-        {post.cover_image && !imageFailed ? (
+        {imageUrl && !imageFailed ? (
           <img
-            src={post.cover_image}
+            src={imageUrl}
             alt={post.title}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             loading="lazy"
@@ -97,6 +105,7 @@ export default function BlogSection() {
       try {
         const res = await fetch(BLOG_API, {
           headers: { Accept: 'application/json' },
+          mode: 'cors',
           signal: AbortSignal.timeout(8000),
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);

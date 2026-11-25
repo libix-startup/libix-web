@@ -8,7 +8,6 @@ export const PAGE_PATHS = {
   maintenance: { id: '/pemeliharaan-web-aplikasi', en: '/web-app-maintenance' },
   apps: { id: '/aplikasi-dan-game', en: '/apps-and-games' },
   ai: { id: '/kecerdasan-buatan', en: '/artificial-intelligence' },
-  partnership: { id: '/program-kemitraan', en: '/partnership-program' },
 };
 
 export const LEGACY_PATHS = {
@@ -20,7 +19,6 @@ export const LEGACY_PATHS = {
   '/product/maintenance': 'maintenance',
   '/product/app-and-game': 'apps',
   '/product/ai': 'ai',
-  '/partnership': 'partnership',
 };
 
 export function getLocalizedPath(page, language) {

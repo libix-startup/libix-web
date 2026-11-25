@@ -183,26 +183,4 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/terms-and-conditions" />
   </url>
 
-  <!-- Program Partnership -->
-  <url>
-    <loc>https://libix.tech/program-kemitraan</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/program-kemitraan" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/partnership-program" />
-    <image:image>
-      <image:loc>https://libix.tech/thumbnail.webp</image:loc>
-      <image:title>Program Partnership Website GRATIS untuk UMKM - LIBIX</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://libix.tech/partnership-program</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://libix.tech/program-kemitraan" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://libix.tech/partnership-program" />
-  </url>
-
 </urlset>

@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Routes, Route, useLocation, useNavigate, Link } from 'react-router-dom';
+import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import i18n from './i18n/index.js';
 import Loading from './layouts/Loading';
 import RobotError, { ErrorBoundary } from './layouts/Robot-Error';
 import Navbar from './layouts/Navbar';
@@ -19,7 +18,6 @@ import Maintenance from './Product/Maintenance';
 import AppAndGame from './Product/App-and-Game';
 import Ai from './Product/Ai';
 import BlogSection from './BlogSection';
-import PartnershipPortofolio from './Partnership-Portofolio';
 import { getLocalizedPath, getLocalizedPathForPath, LEGACY_PATHS, PAGE_PATHS } from './routing';
 
 // --- DATA STATIS ---
@@ -61,7 +59,6 @@ const PAGE_COMPONENTS = {
   maintenance: Maintenance,
   apps: AppAndGame,
   ai: Ai,
-  partnership: PartnershipPortofolio,
 };
 
 // --- SUB-KOMPONEN ---
@@ -91,102 +88,6 @@ function Counter({ target = 15, duration = 1500 }) {
   }, [target, duration, hasAnimated]);
 
   return <span ref={ref}>{count}</span>;
-}
-
-function WebinarPopup() {
-  const { t } = useTranslation();
-  const [isOpen, setIsOpen] = useState(false);
-  const dialogRef = useRef(null);
-
-  useEffect(() => {
-    if (sessionStorage.getItem('libix_webinar_popup_seen')) return undefined;
-
-    const timer = setTimeout(() => {
-      if (sessionStorage.getItem('libix_webinar_popup_seen')) return;
-      sessionStorage.setItem('libix_webinar_popup_seen', 'true');
-      setIsOpen(true);
-    }, 350);
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
-    if (!isOpen) return undefined;
-
-    const previouslyFocused = document.activeElement;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    dialogRef.current?.focus();
-
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') setIsOpen(false);
-    };
-    window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-      previouslyFocused?.focus?.();
-    };
-  }, [isOpen]);
-
-  if (!isOpen) return null;
-
-  return (
-    <div
-      className="webinar-popup-overlay fixed inset-0 z-[10000] flex items-center justify-center overflow-y-auto bg-slate-950/85 p-4 backdrop-blur-sm"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) setIsOpen(false);
-      }}
-    >
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="webinar-popup-title"
-        tabIndex="-1"
-        className="webinar-popup-panel relative my-auto grid w-full max-w-4xl overflow-hidden rounded-2xl border border-cyan-400/40 bg-[#080f20] shadow-[0_0_40px_rgba(6,182,212,0.2)] md:grid-cols-2"
-      >
-        <button
-          type="button"
-          onClick={() => setIsOpen(false)}
-          aria-label={t('webinar_popup.close')}
-          className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-slate-950/80 text-xl text-white transition-colors hover:border-cyan-300 hover:text-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
-        >
-          <span aria-hidden="true">&times;</span>
-        </button>
-
-        <div className="flex items-center justify-center bg-slate-950/60 p-3 sm:p-5">
-          <img
-            src="/flyer.webp"
-            alt={t('webinar_popup.flyer_alt')}
-            className="max-h-[42vh] w-full rounded-xl object-contain md:max-h-[78vh]"
-          />
-        </div>
-
-        <div className="flex flex-col items-center justify-center px-6 py-8 text-center sm:px-10 md:py-12">
-          <span className="mb-4 rounded-full border border-fuchsia-400/40 bg-fuchsia-500/10 px-4 py-1.5 text-xs font-extrabold tracking-[0.25em] text-fuchsia-200">
-            {t('webinar_popup.free')}
-          </span>
-          <h2
-            id="webinar-popup-title"
-            className="mb-8 max-w-md text-2xl font-black leading-tight text-white sm:text-3xl"
-          >
-            {t('webinar_popup.title')}
-          </h2>
-          <a
-            href="https://bit.ly/Webinar-LIBIX-V1"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-7 py-3 text-sm font-extrabold tracking-wide text-slate-950 shadow-[0_0_24px_rgba(6,182,212,0.3)] transition duration-200 hover:-translate-y-0.5 hover:from-cyan-300 hover:to-blue-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
-          >
-            {t('webinar_popup.register')}
-            <i className="fas fa-arrow-right" aria-hidden="true"></i>
-          </a>
-        </div>
-      </div>
-    </div>
-  );
 }
 
 // --- KOMPONEN UTAMA ---
@@ -305,7 +206,6 @@ export default function App() {
         {/* 404 — semua route yang tidak dikenal */}
         <Route path="*" element={<RobotError code={404} detail={location.pathname} />} />
       </Routes>
-      <WebinarPopup />
     </>
   );
 }
@@ -590,90 +490,10 @@ function HomePage() {
         </div>
       </section>*/}
 
-      {/* 3. PARTNERSHIP CTA */}
-      <section className="py-28 bg-[#0a0f1d] border-b border-cyan-500/10 relative overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div
-            className="absolute inset-0"
-            style={{ backgroundImage: 'radial-gradient(circle at 15% 60%, rgba(6,182,212,0.08) 0%, transparent 55%), radial-gradient(circle at 85% 35%, rgba(217,70,239,0.06) 0%, transparent 50%)' }}
-          ></div>
-        </div>
-
-        <div className="container mx-auto px-6 max-w-5xl relative z-10 text-center">
-
-          {/* Label */}
-          <div className="inline-flex flex-col items-center mb-3">
-            <span className="text-cyan-400 text-xs font-bold tracking-widest uppercase">{t('partnership.label')}</span>
-            <svg className="w-12 h-2 text-cyan-400 mt-1" viewBox="0 0 40 10" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M 0 0 L 20 8 L 40 0" />
-            </svg>
-          </div>
-
-          {/* Judul */}
-          <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-4 leading-tight">
-            {t('partnership.title_pre')}
-            <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">
-              {t('partnership.title_highlight')}
-            </span>
-            {t('partnership.title_post')}
-          </h2>
-          <div className="w-12 h-1 bg-cyan-400 rounded-full mx-auto mb-6 shadow-[0_0_10px_#22d3ee]"></div>
-
-          {/* Deskripsi */}
-          <p className="text-slate-400 max-w-2xl mx-auto leading-relaxed text-justify hyphens-auto mb-8">
-            {t('partnership.desc').split(/(<0>.*?<\/0>)/g).map((part, i) => {
-              const match = part.match(/^<0>(.*)<\/0>$/);
-              return match
-                ? <strong key={i} className="text-cyan-300">{match[1]}</strong>
-                : part;
-            })}
-          </p>
-
-          {/* Perk tags */}
-          <div className="flex flex-wrap justify-center gap-2.5 mb-10">
-            {[
-              { icon: 'fas fa-tag',           key: 'perk1' },
-              { icon: 'fas fa-server',         key: 'perk2' },
-              { icon: 'fas fa-search',         key: 'perk3' },
-              { icon: 'fas fa-tachometer-alt', key: 'perk4' },
-              { icon: 'fas fa-globe',          key: 'perk5' },
-            ].map((p, i) => (
-              <span key={i} className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 bg-slate-900/80 border border-slate-700 rounded-full px-3 py-1.5 hover:border-cyan-500/50 hover:text-cyan-300 transition-colors">
-                <i className={`${p.icon} text-cyan-400 text-[10px]`}></i>
-                {t(`partnership.${p.key}`)}
-              </span>
-            ))}
-          </div>
-
-          {/* Slot count + CTA */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-2">
-            <div className="flex flex-col items-center">
-              <span className="text-5xl font-extrabold text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8] leading-none">
-                {t('partnership.slot_count')}
-              </span>
-              <span className="text-xs text-slate-400 uppercase tracking-widest font-semibold mt-1">
-                {t('partnership.slot_label')}
-              </span>
-            </div>
-
-            <div className="hidden sm:block w-[2px] h-12 bg-cyan-500/30 rounded-full"></div>
-
-            <Link
-              to={getLocalizedPath('partnership', i18n.language)}
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold px-7 py-3.5 rounded-full shadow-[0_0_20px_rgba(6,182,212,0.4)] transition-all duration-300 hover:-translate-y-0.5 text-sm"
-            >
-              <i className="fas fa-handshake text-base"></i>
-              {t('partnership.cta')}
-            </Link>
-          </div>
-
-        </div>
-      </section>
-
-      {/* 4. BLOG */}
+      {/* 3. BLOG */}
       <BlogSection />
 
-      {/* 5. SUPPORT TEKNOLOGI */}
+      {/* 4. SUPPORT TEKNOLOGI */}
       <section id="support" className="py-28 bg-[#0a0f1d] border-b border-cyan-500/10">
         <div className="container mx-auto px-6 max-w-5xl text-center">
           <div className="inline-flex flex-col items-center mb-4">
@@ -702,7 +522,7 @@ function HomePage() {
         </div>
       </section>
 
-      {/* 6. BIAYA & HARGA */}
+      {/* 5. BIAYA & HARGA */}
       <section id="biaya" className="relative py-28 bg-[#070b14] text-white overflow-hidden">
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           <div
