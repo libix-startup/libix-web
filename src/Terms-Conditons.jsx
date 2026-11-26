@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import Navbar from './layouts/Navbar';
 import Footer from './layouts/Footer';
@@ -6,34 +6,55 @@ import Wa from './layouts/Wa';
 import Robot1 from './layouts/Robot1';
 import Robot2 from './layouts/Robot2';
 
+// --- KOMPONEN BANTU (bahasa visual sama dengan halaman utama) ---
+const CHAMFER_SM = 'polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px)';
+
+function Marker() {
+  return <span className="mt-0.5 text-cyan-400 font-bold drop-shadow-[0_0_8px_rgba(34,211,238,0.8)] whitespace-nowrap">&lt;-&gt;</span>;
+}
+
+function ChamferLink({ href, icon, children }) {
+  return (
+    <div className="inline-block" style={{ filter: 'drop-shadow(0 0 10px rgba(34,211,238,0.55))' }}>
+      <a
+        href={href}
+        target="_blank"
+        rel="noreferrer"
+        className="inline-flex items-center gap-3 bg-cyan-400 hover:bg-white text-[#070b14] font-bold px-10 py-4 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+        style={{ clipPath: CHAMFER_SM }}
+      >
+        <i className={`${icon} text-xl`}></i>
+        {children}
+      </a>
+    </div>
+  );
+}
+
 export default function TermsConditions() {
   const { t } = useTranslation();
+
+  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const terms = [
     {
       titleKey: 'terms_page.t1_title',
-      icon: 'fas fa-file-contract',
       contentKey: 'terms_page.t1_content',
     },
     {
       titleKey: 'terms_page.t2_title',
-      icon: 'fas fa-wallet',
       contentKey: 'terms_page.t2_content',
       pointKeys: ['terms_page.t2_p1', 'terms_page.t2_p2'],
     },
     {
       titleKey: 'terms_page.t3_title',
-      icon: 'fas fa-server',
       contentKey: 'terms_page.t3_content',
     },
     {
       titleKey: 'terms_page.t4_title',
-      icon: 'fas fa-briefcase',
       contentKey: 'terms_page.t4_content',
     },
     {
       titleKey: 'terms_page.t5_title',
-      icon: 'fas fa-star-half-alt',
       contentKey: 'terms_page.t5_content',
     },
   ];
@@ -98,31 +119,23 @@ export default function TermsConditions() {
       </section>
 
       {/* KONTEN */}
-      <section className="py-20 bg-[#0a0f1d] border-b border-cyan-500/10">
-        <div className="container mx-auto px-6 max-w-5xl">
-          <div className="grid gap-12">
-            {terms.map((item, idx) => (
-              <div
-                key={idx}
-                className="relative pl-6 md:pl-8 py-2 border-l-[2px] border-cyan-400 flex flex-col justify-start"
-              >
-                <div className="flex items-center gap-4 mb-4">
-                  <i className={`${item.icon} text-3xl text-cyan-400 drop-shadow-[0_0_8px_rgba(34,211,238,0.6)]`}></i>
-                  <h2 className="text-xl md:text-2xl font-bold text-white tracking-wide">{t(item.titleKey)}</h2>
-                </div>
+      <section className="py-28 bg-[#0a0f1d] border-b border-cyan-500/10">
+        <div className="container mx-auto px-6 max-w-4xl">
+          <div className="grid gap-16">
+            {terms.map((item) => (
+              <div key={item.titleKey} className="border-l-2 border-cyan-400 pl-6">
+                <h2 className="text-2xl font-bold text-white mb-3 tracking-wide">{t(item.titleKey)}</h2>
 
-                <p className="text-slate-300 leading-relaxed text-base md:text-lg text-justify hyphens-auto">
+                <p className="text-slate-300 leading-relaxed text-justify hyphens-auto">
                   {t(item.contentKey)}
                 </p>
 
                 {item.pointKeys && (
-                  <ul className="mt-4 space-y-3">
-                    {item.pointKeys.map((pointKey, pIdx) => (
-                      <li key={pIdx} className="flex items-start gap-3 text-slate-300">
-                        <span className="mt-1 w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center flex-shrink-0 text-xs border border-cyan-500/40">
-                          <i className="fas fa-check"></i>
-                        </span>
-                        <span className="leading-relaxed text-base md:text-lg text-justify">{t(pointKey)}</span>
+                  <ul className="mt-5 space-y-3 text-slate-300">
+                    {item.pointKeys.map((pointKey) => (
+                      <li key={pointKey} className="flex items-start gap-4">
+                        <Marker />
+                        <span className="leading-relaxed text-justify hyphens-auto">{t(pointKey)}</span>
                       </li>
                     ))}
                   </ul>
@@ -134,21 +147,20 @@ export default function TermsConditions() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-[#070b14] relative">
-        <div className="container mx-auto px-6 max-w-4xl text-center">
-          <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">{t('terms_page.cta_title')}</h3>
-          <p className="text-slate-300 text-base md:text-lg leading-relaxed mb-8 max-w-2xl mx-auto">
-            {t('terms_page.cta_desc')}
-          </p>
-          <a
-            href="https://wa.me/6285797574754"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold px-8 py-3.5 rounded-full shadow-[0_0_20px_rgba(6,182,212,0.4)] transition-all duration-300 hover:-translate-y-0.5"
-          >
-            <i className="fab fa-whatsapp text-lg"></i>
-            {t('terms_page.cta_btn')}
-          </a>
+      <section className="py-28 bg-[#070b14]">
+        <div className="container mx-auto px-6 max-w-3xl">
+          <div className="flex flex-col items-center text-center">
+            <h2 className="text-3xl md:text-4xl font-extrabold mb-5 leading-tight">
+              <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">{t('terms_page.cta_title')}</span>
+            </h2>
+            <div className="w-12 h-1 bg-cyan-400 rounded-full mb-6 shadow-[0_0_10px_#22d3ee]"></div>
+            <p className="text-slate-400 max-w-2xl leading-relaxed text-justify hyphens-auto mb-10">
+              {t('terms_page.cta_desc')}
+            </p>
+            <ChamferLink href="https://wa.me/6285797574754" icon="fab fa-whatsapp">
+              {t('terms_page.cta_btn')}
+            </ChamferLink>
+          </div>
         </div>
       </section>
 

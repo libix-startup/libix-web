@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import Navbar from './layouts/Navbar';
 import Footer from './layouts/Footer';
@@ -6,10 +6,36 @@ import Wa from './layouts/Wa';
 import Robot1 from './layouts/Robot1';
 import Robot2 from './layouts/Robot2';
 
+// --- KOMPONEN BANTU (bahasa visual sama dengan halaman utama) ---
+const CHAMFER_SM = 'polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px)';
+
+function Marker() {
+  return <span className="mt-0.5 text-cyan-400 font-bold drop-shadow-[0_0_8px_rgba(34,211,238,0.8)] whitespace-nowrap">&lt;-&gt;</span>;
+}
+
+function ChamferLink({ href, icon, children }) {
+  return (
+    <div className="inline-block" style={{ filter: 'drop-shadow(0 0 10px rgba(34,211,238,0.55))' }}>
+      <a
+        href={href}
+        target="_blank"
+        rel="noreferrer"
+        className="inline-flex items-center gap-3 bg-cyan-400 hover:bg-white text-[#070b14] font-bold px-10 py-4 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+        style={{ clipPath: CHAMFER_SM }}
+      >
+        <i className={`${icon} text-xl`}></i>
+        {children}
+      </a>
+    </div>
+  );
+}
+
 export default function Faq() {
   const { t } = useTranslation();
   const [openIndex, setOpenIndex] = useState(null);
   const [activeCategory, setActiveCategory] = useState('all');
+
+  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const categories = [
     { key: 'all', labelKey: 'faq_page.filter_all' },
@@ -61,7 +87,6 @@ export default function Faq() {
             @media(prefers-reduced-motion:reduce){.lx-wrap,.lx-line-t,.lx-line-b,.lx-content,.lx-text{animation:none!important;opacity:1!important;transform:none!important}}
           `}</style>
 
-          {/* Wrapper — scaleX slide dari kiri, polygon chamfer di panel tidak tertimpa */}
           <div className="lx-wrap relative">
             {/* Frame neon polygon chamfer */}
             <div
@@ -87,7 +112,6 @@ export default function Faq() {
               </div>
             </div>
           </div>
-        
         </div>
 
         <div className="absolute bottom-0 left-0 w-full z-20">
@@ -96,55 +120,58 @@ export default function Faq() {
       </section>
 
       {/* FAQ CONTENT */}
-      <section className="py-20 bg-[#0a0f1d] border-b border-cyan-500/10">
+      <section className="py-28 bg-[#0a0f1d] border-b border-cyan-500/10">
         <div className="container mx-auto px-6 max-w-4xl">
 
-          {/* Filter */}
-          <div className="flex flex-wrap justify-center gap-3 mb-12">
-            {categories.map((cat) => (
-              <button
-                key={cat.key}
-                onClick={() => { setActiveCategory(cat.key); setOpenIndex(null); }}
-                className={`px-5 py-2.5 rounded-full text-xs md:text-sm font-semibold transition-all duration-300 ${
-                  activeCategory === cat.key
-                    ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-[0_0_15px_rgba(6,182,212,0.4)]'
-                    : 'bg-slate-900/80 border border-cyan-500/20 text-slate-400 hover:text-white hover:border-cyan-400'
-                }`}
-              >
-                {t(cat.labelKey)}
-              </button>
-            ))}
+          {/* Filter — tab datar dengan garis glow, tanpa pill */}
+          <div className="flex flex-wrap justify-center gap-x-10 gap-y-4 mb-16" role="tablist">
+            {categories.map((cat) => {
+              const active = activeCategory === cat.key;
+              return (
+                <button
+                  key={cat.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => { setActiveCategory(cat.key); setOpenIndex(null); }}
+                  className={`pb-2 text-sm md:text-base font-bold tracking-wide border-b-2 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300 ${
+                    active
+                      ? 'text-cyan-400 border-cyan-400 shadow-[0_6px_10px_-6px_#22d3ee]'
+                      : 'text-slate-400 border-transparent hover:text-white'
+                  }`}
+                >
+                  {t(cat.labelKey)}
+                </button>
+              );
+            })}
           </div>
 
-          {/* Accordion */}
-          <div className="space-y-4">
+          {/* Accordion — daftar datar, dipisah garis tipis */}
+          <div className="border-t border-cyan-500/20">
             {filteredFaq.map((item, idx) => {
               const isOpen = openIndex === idx;
               return (
-                <div
-                  key={idx}
-                  className={`bg-slate-900/60 border backdrop-blur-md rounded-2xl transition-all duration-300 overflow-hidden ${
-                    isOpen
-                      ? 'border-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.15)]'
-                      : 'border-cyan-500/20 hover:border-cyan-500/40'
-                  }`}
-                >
+                <div key={item.questionKey} className="border-b border-cyan-500/20">
                   <button
+                    type="button"
                     onClick={() => toggleAccordion(idx)}
-                    className="w-full p-6 text-left flex justify-between items-center gap-4 transition-colors focus:outline-none"
+                    aria-expanded={isOpen}
+                    className="w-full py-6 text-left flex justify-between items-start gap-6 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
                   >
-                    <span className="font-bold text-base md:text-lg text-white flex items-center gap-3">
-                      <i className="fas fa-question-circle text-cyan-400 text-lg flex-shrink-0"></i>
-                      {t(item.questionKey)}
+                    <span className="flex items-start gap-4">
+                      <Marker />
+                      <span className={`text-lg md:text-xl font-bold tracking-wide transition-colors duration-200 ${isOpen ? 'text-cyan-400' : 'text-white group-hover:text-cyan-300'}`}>
+                        {t(item.questionKey)}
+                      </span>
                     </span>
-                    <span className={`w-8 h-8 rounded-full bg-slate-800 border border-cyan-500/30 flex items-center justify-center text-cyan-400 transition-transform duration-300 flex-shrink-0 ${isOpen ? 'rotate-180 bg-cyan-500/20' : ''}`}>
-                      <i className="fas fa-chevron-down text-xs"></i>
-                    </span>
+                    <i className={`fas fa-chevron-down text-cyan-400 text-sm mt-2 flex-shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}></i>
                   </button>
 
                   {isOpen && (
-                    <div className="px-6 pb-6 pt-2 border-t border-slate-800/80 text-slate-300 text-sm md:text-base leading-relaxed">
-                      <p>{t(item.answerKey)}</p>
+                    <div className="pb-8 pl-0 md:pl-14">
+                      <div className="border-l-2 border-cyan-400 pl-6">
+                        <p className="text-slate-300 leading-relaxed text-justify hyphens-auto">{t(item.answerKey)}</p>
+                      </div>
                     </div>
                   )}
                 </div>
@@ -155,25 +182,19 @@ export default function Faq() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-[#070b14] relative">
-        <div className="container mx-auto px-6 max-w-4xl text-center">
-          <div className="bg-gradient-to-br from-slate-900/90 via-slate-900/80 to-cyan-950/40 border border-cyan-500/30 p-8 md:p-12 rounded-3xl backdrop-blur-md shadow-[0_0_35px_rgba(6,182,212,0.15)]">
-            <div className="w-14 h-14 bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 rounded-2xl flex items-center justify-center mx-auto mb-6">
-              <i className="fas fa-headset text-2xl"></i>
-            </div>
-            <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">{t('faq_page.cta_title')}</h3>
-            <p className="text-slate-300 text-base md:text-lg leading-relaxed mb-8 max-w-2xl mx-auto">
+      <section className="py-28 bg-[#070b14]">
+        <div className="container mx-auto px-6 max-w-3xl">
+          <div className="flex flex-col items-center text-center">
+            <h2 className="text-3xl md:text-4xl font-extrabold mb-5 leading-tight">
+              <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">{t('faq_page.cta_title')}</span>
+            </h2>
+            <div className="w-12 h-1 bg-cyan-400 rounded-full mb-6 shadow-[0_0_10px_#22d3ee]"></div>
+            <p className="text-slate-400 max-w-2xl leading-relaxed text-justify hyphens-auto mb-10">
               {t('faq_page.cta_desc')}
             </p>
-            <a
-              href="https://wa.me/6285797574754"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold px-8 py-3.5 rounded-full shadow-[0_0_20px_rgba(6,182,212,0.4)] transition-all duration-300 hover:-translate-y-0.5"
-            >
-              <i className="fab fa-whatsapp text-lg"></i>
+            <ChamferLink href="https://wa.me/6285797574754" icon="fab fa-whatsapp">
               {t('faq_page.cta_btn')}
-            </a>
+            </ChamferLink>
           </div>
         </div>
       </section>

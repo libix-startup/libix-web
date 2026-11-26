@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Loading from './layouts/Loading';
@@ -18,11 +19,10 @@ import Maintenance from './Product/Maintenance';
 import AppAndGame from './Product/App-and-Game';
 import Ai from './Product/Ai';
 import BlogSection from './BlogSection';
+import Portofolio from './Portofolio';
 import { getLocalizedPath, getLocalizedPathForPath, LEGACY_PATHS, PAGE_PATHS } from './routing';
 
 // --- DATA STATIS ---
-const clients = Array(10).fill('Client Company');
-
 const techStack = [
   { name: 'HTML', icon: 'devicon-html5-plain colored' },
   { name: 'CSS', icon: 'devicon-css3-plain colored' },
@@ -49,6 +49,19 @@ const techStack = [
   { name: 'Qt', icon: 'devicon-qt-original colored' },
 ];
 
+const completedProjects = [
+  { image: '/preview/POS(Point_Of_Sale).webp', titleKey: 'klien.project_pos' },
+  { image: '/preview/booking-hotel-atau-penginapan.webp', titleKey: 'klien.project_hotel' },
+  { image: '/preview/grafik-dan-manajemen-bisnis.webp', titleKey: 'klien.project_analytics' },
+  { image: '/preview/manajemen-operasional-pendidikan-dan-absensi-sekolah.webp', titleKey: 'klien.project_school' },
+  { image: '/preview/manajemen-operasional-pendidikan-pondok-pesantren.webp', titleKey: 'klien.project_pesantren' },
+  { image: '/preview/pengelolaan-stok-gudang-perusahaan-material.webp', titleKey: 'klien.project_inventory' },
+  { image: '/preview/platform-e-commerce.webp', titleKey: 'klien.project_ecommerce' },
+  { image: '/preview/platform-manajemen-tim.webp', titleKey: 'klien.project_team' },
+  { image: '/preview/platform-penyewaan-alat-atau-barang.webp', titleKey: 'klien.project_rental' },
+  { image: '/preview/situs-blog-dan-artikel.webp', titleKey: 'klien.project_blog' },
+];
+
 const PAGE_COMPONENTS = {
   about: About,
   faq: Faq,
@@ -60,35 +73,6 @@ const PAGE_COMPONENTS = {
   apps: AppAndGame,
   ai: Ai,
 };
-
-// --- SUB-KOMPONEN ---
-function Counter({ target = 15, duration = 1500 }) {
-  const [count, setCount] = useState(0);
-  const ref = useRef(null);
-  const [hasAnimated, setHasAnimated] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasAnimated) {
-          setHasAnimated(true);
-          let start = 0;
-          const stepTime = Math.floor(duration / target);
-          const timer = setInterval(() => {
-            start += 1;
-            setCount(start);
-            if (start >= target) clearInterval(timer);
-          }, stepTime);
-        }
-      },
-      { threshold: 0.5 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [target, duration, hasAnimated]);
-
-  return <span ref={ref}>{count}</span>;
-}
 
 // --- KOMPONEN UTAMA ---
 export default function App() {
@@ -195,6 +179,7 @@ export default function App() {
     <>
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/portofolio" element={<Portofolio />} />
         {Object.entries(PAGE_COMPONENTS).flatMap(([page, Component]) => [
           <Route key={`${page}-id`} path={PAGE_PATHS[page].id} element={<Component />} />,
           <Route key={`${page}-en`} path={PAGE_PATHS[page].en} element={<Component />} />,
@@ -210,14 +195,410 @@ export default function App() {
   );
 }
 
+// --- ANGKA BERJALAN (0 → end) ---
+// Mulai saat angka terlihat di layar (sekali saja). Lebar dikunci sesuai angka akhir
+// supaya judul tidak bergeser selama menghitung.
+function CountUp({ end, suffix = '', duration = 1800, className = '' }) {
+  const ref = useRef(null);
+  const [value, setValue] = useState(0);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !('IntersectionObserver' in window)) {
+      setValue(end);
+      return undefined;
+    }
+
+    let raf = 0;
+    const run = () => {
+      const start = performance.now();
+      const tick = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic: cepat di awal, melambat di akhir
+        setValue(Math.round(end * eased));
+        if (progress < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          observer.disconnect();
+          run();
+        }
+      },
+      { threshold: 0.6 }
+    );
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [end, duration]);
+
+  return (
+    <span ref={ref} className={`relative inline-block tabular-nums ${className}`}>
+      <span className="sr-only">{end}{suffix}</span>
+      <span className="invisible" aria-hidden="true">{end}{suffix}</span>
+      <span className="absolute inset-0 text-left" aria-hidden="true">{value}{suffix}</span>
+    </span>
+  );
+}
+
+// --- SLIDER PROYEK (animasi geser antar gambar + modal perbesar gambar) ---
+const CHAMFER_LG = 'polygon(24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%, 0 24px)';
+const CHAMFER_XS = 'polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px)';
+const FRAME_GRADIENT = 'linear-gradient(90deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) top/100% 2px no-repeat,linear-gradient(90deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) bottom/100% 2px no-repeat,linear-gradient(180deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) left/2px 100% no-repeat,linear-gradient(180deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) right/2px 100% no-repeat';
+const SLIDE_MS = 700;
+
+function SliderArrow({ side, label, onClick, icon }) {
+  return (
+    <div
+      className={`absolute top-1/2 -translate-y-1/2 z-10 ${side === 'left' ? 'left-3 md:left-6' : 'right-3 md:right-6'}`}
+      style={{ filter: 'drop-shadow(0 0 8px rgba(34,211,238,0.45))' }}
+    >
+      <button
+        type="button"
+        aria-label={label}
+        onClick={onClick}
+        className="w-10 h-10 md:w-12 md:h-12 bg-slate-950/85 text-cyan-300 hover:bg-cyan-400 hover:text-[#070b14] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+        style={{ clipPath: CHAMFER_XS }}
+      >
+        <i className={`fas ${icon}`} aria-hidden="true"></i>
+      </button>
+    </div>
+  );
+}
+
+// Modal gambar penuh. Dirender lewat portal ke <body> karena section induk punya
+// transform (efek scroll-reveal) yang akan merusak position: fixed.
+function ProjectLightbox({
+  slide, total, title, labels, renderSlide, enterCls, leaveCls,
+  step, onClose, onTouchStart, onTouchEnd,
+}) {
+  const dialogRef = useRef(null);
+  const closeRef = useRef(null);
+
+  // Fokus masuk ke modal, kunci scroll body, lalu kembalikan keduanya saat ditutup
+  useEffect(() => {
+    const previouslyFocused = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeRef.current?.focus();
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      if (previouslyFocused && previouslyFocused.focus) previouslyFocused.focus();
+    };
+  }, []);
+
+  // Keyboard: Escape = tutup, panah = pindah, Tab = tetap di dalam modal
+  useEffect(() => {
+    const handleKey = (e) => {
+      if (e.key === 'Escape') { onClose(); return; }
+      if (e.key === 'ArrowRight') { step(1); return; }
+      if (e.key === 'ArrowLeft') { step(-1); return; }
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusable = dialogRef.current.querySelectorAll('button:not([disabled])');
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
+    document.addEventListener('keydown', handleKey);
+    return () => document.removeEventListener('keydown', handleKey);
+  }, [onClose, step]);
+
+  return (
+    <div
+      ref={dialogRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8"
+    >
+      <div className="pj-backdrop absolute inset-0 bg-black/85 backdrop-blur-sm" onClick={onClose}></div>
+
+      <div className="pj-modal relative z-10 w-full">
+        <div className="mx-auto" style={{ width: 'min(100%, calc(76vh * 16 / 9))' }}>
+          {/* Header: judul, counter, tombol tutup */}
+          <div className="flex items-center gap-4 mb-4">
+            <h4
+              key={slide.current}
+              aria-live="polite"
+              className="pj-fade flex-1 min-w-0 text-lg md:text-2xl font-bold text-white tracking-wide border-l-2 border-cyan-400 pl-4"
+            >
+              {title}
+            </h4>
+            <span className="text-cyan-400 text-sm font-bold tabular-nums drop-shadow-[0_0_8px_rgba(34,211,238,0.6)] flex-shrink-0">
+              {String(slide.current + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+            </span>
+            <div className="flex-shrink-0" style={{ filter: 'drop-shadow(0 0 8px rgba(34,211,238,0.45))' }}>
+              <button
+                ref={closeRef}
+                type="button"
+                onClick={onClose}
+                aria-label={labels.close}
+                className="w-10 h-10 bg-slate-900 text-slate-300 hover:bg-cyan-400 hover:text-[#070b14] flex items-center justify-center transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+                style={{ clipPath: CHAMFER_XS }}
+              >
+                <i className="fas fa-times" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          {/* Frame neon + gambar */}
+          <div style={{ filter: 'drop-shadow(0 0 20px rgba(29,78,216,0.55))' }}>
+            <div className="relative">
+              <div
+                className="absolute inset-0 pointer-events-none z-20"
+                style={{ clipPath: CHAMFER_LG, background: FRAME_GRADIENT }}
+                aria-hidden="true"
+              ></div>
+              <div
+                className="relative aspect-video bg-slate-950 overflow-hidden"
+                style={{ clipPath: CHAMFER_LG }}
+                onTouchStart={onTouchStart}
+                onTouchEnd={onTouchEnd}
+              >
+                {slide.prev !== null && renderSlide(slide.prev, leaveCls)}
+                {renderSlide(slide.current, enterCls)}
+                <SliderArrow side="left" label={labels.prev} icon="fa-chevron-left" onClick={() => step(-1)} />
+                <SliderArrow side="right" label={labels.next} icon="fa-chevron-right" onClick={() => step(1)} />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ProjectSlider() {
+  const { t, i18n } = useTranslation();
+  const total = completedProjects.length;
+  const isId = i18n.language?.startsWith('id');
+
+  // Label baru (klien.zoom_project, klien.close_preview) punya fallback bawaan,
+  // jadi tetap tampil benar walau belum ditambahkan ke file terjemahan.
+  const labels = {
+    prev: t('klien.previous_project'),
+    next: t('klien.next_project'),
+    zoom: t('klien.zoom_project', { defaultValue: isId ? 'Perbesar gambar' : 'Enlarge image' }),
+    close: t('klien.close_preview', { defaultValue: isId ? 'Tutup' : 'Close' }),
+  };
+
+  // current = slide yang tampil, prev = slide yang sedang keluar (null saat diam),
+  // dir = arah geser (1 = maju / masuk dari kanan, -1 = mundur / masuk dari kiri)
+  const [slide, setSlide] = useState({ current: 0, prev: null, dir: 1, moved: false });
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const pausedRef = useRef(false);
+  const touchX = useRef(null);
+  const swipedRef = useRef(false);
+
+  // Klik saat animasi masih berjalan diabaikan supaya geserannya selalu mulus
+  const step = useCallback((dir) => setSlide((s) => (
+    s.prev !== null ? s : { current: (s.current + dir + total) % total, prev: s.current, dir, moved: true }
+  )), [total]);
+  const jump = (i) => setSlide((s) => (
+    s.prev !== null || i === s.current ? s : { current: i, prev: s.current, dir: i > s.current ? 1 : -1, moved: true }
+  ));
+  const closeLightbox = useCallback(() => setLightboxOpen(false), []);
+
+  // Hapus slide lama setelah animasi selesai
+  useEffect(() => {
+    if (slide.prev === null) return undefined;
+    const timer = setTimeout(() => setSlide((s) => ({ ...s, prev: null })), SLIDE_MS + 50);
+    return () => clearTimeout(timer);
+  }, [slide.current, slide.prev]);
+
+  // Preload gambar tetangga agar tidak kosong saat bergeser masuk
+  useEffect(() => {
+    [(slide.current + 1) % total, (slide.current - 1 + total) % total].forEach((i) => {
+      const img = new Image();
+      img.src = completedProjects[i].image;
+    });
+  }, [slide.current, total]);
+
+  // Auto-play: berhenti saat di-hover/fokus, modal terbuka, tab tidak aktif,
+  // atau pengguna memilih reduced-motion
+  useEffect(() => {
+    if (lightboxOpen) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const timer = setInterval(() => {
+      if (!pausedRef.current && !document.hidden) step(1);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [lightboxOpen, step]);
+
+  const handleTouchStart = (e) => {
+    touchX.current = e.touches[0].clientX;
+    swipedRef.current = false;
+  };
+  const handleTouchEnd = (e) => {
+    if (touchX.current === null) return;
+    const dx = e.changedTouches[0].clientX - touchX.current;
+    touchX.current = null;
+    // Geseran > 10px tidak dihitung sebagai klik (agar swipe tidak membuka modal)
+    if (Math.abs(dx) > 10) swipedRef.current = true;
+    if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+  };
+  const handleOpen = () => {
+    if (swipedRef.current) { swipedRef.current = false; return; }
+    setLightboxOpen(true);
+  };
+
+  const enterCls = slide.moved ? (slide.dir === 1 ? 'pj-in-r' : 'pj-in-l') : '';
+  const leaveCls = slide.dir === 1 ? 'pj-out-l' : 'pj-out-r';
+  const active = completedProjects[slide.current];
+
+  const renderSlide = (index, cls) => (
+    <div key={index} className={`absolute inset-0 ${cls}`}>
+      <img
+        src={completedProjects[index].image}
+        alt={t(completedProjects[index].titleKey)}
+        className="w-full h-full object-contain select-none"
+        draggable={false}
+      />
+    </div>
+  );
+
+  return (
+    <div
+      className="mx-auto max-w-5xl"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={t('klien.projects_title')}
+      onMouseEnter={() => { pausedRef.current = true; }}
+      onMouseLeave={() => { pausedRef.current = false; }}
+      onFocus={() => { pausedRef.current = true; }}
+      onBlur={() => { pausedRef.current = false; }}
+    >
+      <style>{`
+        @keyframes pjInR  { from{transform:translateX(100%)}  to{transform:translateX(0)} }
+        @keyframes pjInL  { from{transform:translateX(-100%)} to{transform:translateX(0)} }
+        @keyframes pjOutL { from{transform:translateX(0)} to{transform:translateX(-100%)} }
+        @keyframes pjOutR { from{transform:translateX(0)} to{transform:translateX(100%)} }
+        @keyframes pjFade { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes pjBackdropIn { from{opacity:0} to{opacity:1} }
+        @keyframes pjModalIn { from{opacity:0;transform:scale(.96)} to{opacity:1;transform:scale(1)} }
+        .pj-in-r  { animation: pjInR  ${SLIDE_MS}ms cubic-bezier(.65,0,.35,1) both }
+        .pj-in-l  { animation: pjInL  ${SLIDE_MS}ms cubic-bezier(.65,0,.35,1) both }
+        .pj-out-l { animation: pjOutL ${SLIDE_MS}ms cubic-bezier(.65,0,.35,1) both }
+        .pj-out-r { animation: pjOutR ${SLIDE_MS}ms cubic-bezier(.65,0,.35,1) both }
+        .pj-fade  { animation: pjFade .5s ease both }
+        .pj-backdrop { animation: pjBackdropIn .3s ease both }
+        .pj-modal { animation: pjModalIn .35s cubic-bezier(.22,.61,.36,1) both }
+        @media (prefers-reduced-motion: reduce) {
+          .pj-in-r,.pj-in-l,.pj-fade,.pj-backdrop,.pj-modal { animation: none !important }
+          .pj-out-l,.pj-out-r { display: none }
+        }
+      `}</style>
+
+      {/* Frame neon chamfer, sama seperti panel hero */}
+      <div style={{ filter: 'drop-shadow(0 0 16px rgba(29,78,216,0.45))' }}>
+        <div className="relative">
+          <div
+            className="absolute inset-0 pointer-events-none z-20"
+            style={{ clipPath: CHAMFER_LG, background: FRAME_GRADIENT }}
+            aria-hidden="true"
+          ></div>
+          <div
+            className="relative aspect-video bg-slate-950 overflow-hidden"
+            style={{ clipPath: CHAMFER_LG }}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          >
+            {slide.prev !== null && renderSlide(slide.prev, leaveCls)}
+            {renderSlide(slide.current, enterCls)}
+
+            {/* Lapisan klik untuk membuka modal (di bawah panah, di atas gambar) */}
+            <button
+              type="button"
+              onClick={handleOpen}
+              aria-label={`${labels.zoom}: ${t(active.titleKey)}`}
+              aria-haspopup="dialog"
+              className="absolute inset-0 z-[5] cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-cyan-300"
+            ></button>
+
+            {/* Petunjuk bisa diperbesar (penting di HP yang tidak punya hover) */}
+            <div
+              className="absolute top-4 right-4 z-10 w-9 h-9 bg-slate-950/85 text-cyan-300 flex items-center justify-center pointer-events-none"
+              style={{ clipPath: CHAMFER_XS }}
+              aria-hidden="true"
+            >
+              <i className="fas fa-expand text-sm"></i>
+            </div>
+
+            <SliderArrow side="left" label={labels.prev} icon="fa-chevron-left" onClick={() => step(-1)} />
+            <SliderArrow side="right" label={labels.next} icon="fa-chevron-right" onClick={() => step(1)} />
+          </div>
+        </div>
+      </div>
+
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-8">
+        <h4
+          key={slide.current}
+          aria-live="polite"
+          className="pj-fade text-xl md:text-2xl font-bold text-white tracking-wide border-l-2 border-cyan-400 pl-4"
+        >
+          {t(active.titleKey)}
+        </h4>
+        <span className="text-cyan-400 text-sm font-bold tabular-nums drop-shadow-[0_0_8px_rgba(34,211,238,0.6)]">
+          {String(slide.current + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+        </span>
+      </div>
+
+      {/* Indikator: garis datar, yang aktif memanjang dan glow */}
+      <div className="flex flex-wrap justify-center gap-2 mt-6">
+        {completedProjects.map((project, i) => (
+          <button
+            key={project.titleKey}
+            type="button"
+            onClick={() => jump(i)}
+            aria-label={t(project.titleKey)}
+            aria-current={i === slide.current}
+            className="group py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+          >
+            <span
+              className={`block h-[3px] transition-all duration-300 ${
+                i === slide.current
+                  ? 'w-10 bg-cyan-400 shadow-[0_0_10px_#22d3ee]'
+                  : 'w-5 bg-slate-700 group-hover:bg-cyan-500/60'
+              }`}
+            ></span>
+          </button>
+        ))}
+      </div>
+
+      {lightboxOpen && createPortal(
+        <ProjectLightbox
+          slide={slide}
+          total={total}
+          title={t(active.titleKey)}
+          labels={labels}
+          renderSlide={renderSlide}
+          enterCls={enterCls}
+          leaveCls={leaveCls}
+          step={step}
+          onClose={closeLightbox}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        />,
+        document.body
+      )}
+    </div>
+  );
+}
+
 function HomePage() {
   const { t } = useTranslation();
-
-  const reviews = Array(13).fill({
-    name: t('klien.review_name'),
-    comment: t('klien.review_comment'),
-    rating: 5,
-  });
 
   useEffect(() => {
     const target = sessionStorage.getItem('scrollTarget');
@@ -428,17 +809,9 @@ function HomePage() {
         </div>
       </section>
 
-      {/* 3. KLIEN & ULASAN */}
-      {/*<section id="klien" className="relative py-28 bg-[#070b14] overflow-hidden border-b border-cyan-500/10">
-        <div
-          className="absolute inset-0 pointer-events-none opacity-20"
-          style={{
-            backgroundImage: 'linear-gradient(rgba(6, 182, 212, 0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(6, 182, 212, 0.15) 1px, transparent 1px)',
-            backgroundSize: '40px 40px',
-          }}
-        ></div>
-
-        <div className="container mx-auto px-6 max-w-7xl relative z-10">
+      {/* 3. KLIEN & PROYEK */}
+      <section id="klien" className="py-28 bg-[#070b14] border-b border-cyan-500/10">
+        <div className="container mx-auto px-6 max-w-6xl">
           <div className="flex flex-col items-center text-center mb-16">
             <div className="inline-flex flex-col items-center mb-3">
               <span className="text-cyan-400 text-xs font-bold tracking-widest uppercase">{t('klien.label')}</span>
@@ -446,54 +819,38 @@ function HomePage() {
                 <path d="M 0 0 L 20 8 L 40 0" />
               </svg>
             </div>
-            <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-4 leading-tight">
-              {t('klien.title_pre')}<span className="text-cyan-400 drop-shadow-[0_0_12px_rgba(34,211,238,0.8)]"><Counter target={15} /></span>
+            <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-5 leading-tight">
+              {t('klien.title_pre')}{' '}
+              <CountUp end={50} suffix="+" className="text-cyan-400 drop-shadow-[0_0_12px_rgba(34,211,238,0.8)]" />
               <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">{t('klien.title_post')}</span>
             </h2>
-            <div className="w-12 h-1 bg-cyan-400 rounded-full mb-5 shadow-[0_0_10px_#22d3ee]"></div>
-            <p className="text-slate-400 max-w-xl text-base">{t('klien.subtitle')}</p>
+            <div className="w-12 h-1 bg-cyan-400 rounded-full mb-6 shadow-[0_0_10px_#22d3ee]"></div>
+            <p className="text-slate-400 max-w-2xl leading-relaxed text-justify hyphens-auto">{t('klien.subtitle')}</p>
           </div>
 
-          <div className="mb-16">
-            <div className="animate-marquee-left flex gap-8 items-center">
-              {[...clients, ...clients].map((_, i) => (
-                <div key={i} className="flex-shrink-0 w-36 h-16 bg-slate-900/60 backdrop-blur-sm border border-cyan-500/20 rounded-2xl flex items-center justify-center hover:bg-cyan-500/10 hover:border-cyan-400 hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] transition-all duration-300">
-                  <span className="font-bold text-cyan-400/60 text-sm tracking-widest hover:text-cyan-400 transition-colors">LOGO</span>
-                </div>
-              ))}
-            </div>
-          </div>
+          {/* Kategori klien — tanpa pill, pakai marker seperti daftar Misi */}
+          <ul className="flex flex-wrap justify-center gap-x-10 gap-y-4 mb-24 text-slate-300">
+            {['companies', 'individuals', 'smes', 'organizations'].map((category) => (
+              <li key={category} className="flex items-center gap-3">
+                <span className="text-cyan-400 font-bold drop-shadow-[0_0_8px_rgba(34,211,238,0.8)] whitespace-nowrap">&lt;-&gt;</span>
+                <span className="font-semibold">{t(`klien.category_${category}`)}</span>
+              </li>
+            ))}
+          </ul>
 
           <div className="flex flex-col items-center text-center mb-10">
-            <h3 className="text-2xl font-bold text-white mb-1">{t('klien.review_title')}</h3>
-            <p className="text-slate-400 text-sm">{t('klien.review_subtitle')}</p>
+            <h3 className="text-2xl font-bold text-white mb-3 tracking-wide">{t('klien.projects_title')}</h3>
+            <p className="text-slate-400 max-w-2xl leading-relaxed">{t('klien.projects_subtitle')}</p>
           </div>
 
-          <div>
-            <div className="animate-marquee-right flex gap-5 items-stretch">
-              {[...reviews, ...reviews].map((rev, i) => (
-                <div key={i} className="flex-shrink-0 w-76 bg-slate-900/60 backdrop-blur-md border border-fuchsia-500/20 p-6 rounded-2xl hover:border-fuchsia-400 hover:shadow-[0_0_25px_rgba(217,70,239,0.3)] transition-all duration-300 group">
-                  <div className="flex text-fuchsia-400 mb-3 gap-0.5 drop-shadow-[0_0_5px_rgba(217,70,239,0.5)]">
-                    {[...Array(rev.rating)].map((_, idx) => <i key={idx} className="fas fa-star text-xs"></i>)}
-                  </div>
-                  <p className="text-slate-300 text-sm leading-relaxed mb-4 group-hover:text-white transition-colors">"{rev.comment}"</p>
-                  <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-full bg-cyan-500/20 border border-cyan-500/50 flex items-center justify-center shadow-[0_0_10px_rgba(34,211,238,0.3)]">
-                      <i className="fas fa-user text-xs text-cyan-400"></i>
-                    </div>
-                    <p className="font-semibold text-cyan-100 text-sm group-hover:text-cyan-300 transition-colors">{rev.name}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          <ProjectSlider />
         </div>
-      </section>*/}
+      </section>
 
-      {/* 3. BLOG */}
+      {/* 4. BLOG */}
       <BlogSection />
 
-      {/* 4. SUPPORT TEKNOLOGI */}
+      {/* 5. SUPPORT TEKNOLOGI */}
       <section id="support" className="py-28 bg-[#0a0f1d] border-b border-cyan-500/10">
         <div className="container mx-auto px-6 max-w-5xl text-center">
           <div className="inline-flex flex-col items-center mb-4">
@@ -522,66 +879,61 @@ function HomePage() {
         </div>
       </section>
 
-      {/* 5. BIAYA & HARGA */}
-      <section id="biaya" className="relative py-28 bg-[#070b14] text-white overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div
-            className="absolute top-0 left-0 w-full h-full opacity-10"
-            style={{ backgroundImage: 'radial-gradient(circle at 15% 50%, #06b6d4 0%, transparent 60%), radial-gradient(circle at 85% 30%, #d946ef 0%, transparent 50%)' }}
-          ></div>
-          <div
-            className="absolute inset-0 opacity-20"
-            style={{
-              backgroundImage: 'linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)',
-              backgroundSize: '60px 60px',
-            }}
-          ></div>
-        </div>
-
-        <div className="container mx-auto px-6 max-w-4xl relative z-10">
-          <div className="text-center mb-14">
-            <div className="inline-flex flex-col items-center mb-4">
+      {/* 6. BIAYA & HARGA */}
+      <section id="biaya" className="py-28 bg-[#070b14] text-white">
+        <div className="container mx-auto px-6 max-w-6xl">
+          <div className="flex flex-col items-center text-center mb-16">
+            <div className="inline-flex flex-col items-center mb-3">
               <span className="text-cyan-400 text-xs font-bold tracking-widest uppercase">{t('biaya.label')}</span>
-              <svg className="w-8 h-1.5 text-cyan-400 mt-1" viewBox="0 0 40 10" fill="none" stroke="currentColor" strokeWidth="3">
-                <path d="M 0 0 L 20 8 L 40 0"></path>
+              <svg className="w-12 h-2 text-cyan-400 mt-1" viewBox="0 0 40 10" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M 0 0 L 20 8 L 40 0" />
               </svg>
             </div>
-
-            <h2 className="text-4xl md:text-5xl font-extrabold mb-4 leading-tight">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-5 leading-tight">
               {t('biaya.title_line1')}<br />
               <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">{t('biaya.title_line2')}</span>
             </h2>
-            <div className="w-12 h-1 bg-cyan-400 rounded-full mx-auto mb-5 shadow-[0_0_10px_#22d3ee]"></div>
-            <p className="text-slate-400 max-w-xl mx-auto leading-relaxed">{t('biaya.subtitle')}</p>
+            <div className="w-12 h-1 bg-cyan-400 rounded-full mb-6 shadow-[0_0_10px_#22d3ee]"></div>
+            <p className="text-slate-400 max-w-2xl leading-relaxed">{t('biaya.subtitle')}</p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-5 mb-12">
+          {/* Tiga poin — tanpa card, dipisah garis neon seperti Misi / Visi */}
+          <div className="flex flex-col md:flex-row md:items-stretch gap-10 md:gap-0 mt-12">
             {[
-              { icon: 'fas fa-sliders-h', titleKey: 'biaya.card1_title', descKey: 'biaya.card1_desc' },
-              { icon: 'fas fa-drafting-compass', titleKey: 'biaya.card2_title', descKey: 'biaya.card2_desc' },
-              { icon: 'fas fa-headset', titleKey: 'biaya.card3_title', descKey: 'biaya.card3_desc' },
-            ].map((item, i) => (
-              <div key={i} className="bg-slate-900/60 hover:bg-slate-900/90 border border-cyan-500/20 hover:border-cyan-400 p-6 rounded-2xl transition-all duration-300 backdrop-blur-md group hover:shadow-[0_0_20px_rgba(6,182,212,0.2)]">
-                <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mb-4 group-hover:bg-cyan-500 group-hover:text-black transition-all duration-300">
-                  <i className={`${item.icon} text-cyan-400 group-hover:text-black`}></i>
+              { titleKey: 'biaya.card1_title', descKey: 'biaya.card1_desc' },
+              { titleKey: 'biaya.card2_title', descKey: 'biaya.card2_desc' },
+              { titleKey: 'biaya.card3_title', descKey: 'biaya.card3_desc' },
+            ].map((item, i, arr) => (
+              <React.Fragment key={i}>
+                {i > 0 && (
+                  <>
+                    <div className="hidden md:block w-[2px] bg-cyan-400 shadow-[0_0_15px_#22d3ee,0_0_30px_#22d3ee] rounded-full"></div>
+                    <div className="md:hidden h-[2px] w-full bg-cyan-400 shadow-[0_0_15px_#22d3ee,0_0_30px_#22d3ee] rounded-full"></div>
+                  </>
+                )}
+                <div className={`flex-1 ${i > 0 ? 'md:pl-10' : ''} ${i < arr.length - 1 ? 'md:pr-10' : ''}`}>
+                  <h3 className="text-2xl font-bold text-white mb-4 tracking-wide text-center md:text-left">{t(item.titleKey)}</h3>
+                  <p className="text-slate-300 leading-relaxed text-justify hyphens-auto">{t(item.descKey)}</p>
                 </div>
-                <h4 className="font-bold text-white mb-2">{t(item.titleKey)}</h4>
-                <p className="text-slate-400 text-sm leading-relaxed">{t(item.descKey)}</p>
-              </div>
+              </React.Fragment>
             ))}
           </div>
 
-          <div className="bg-gradient-to-br from-slate-900/80 via-slate-900/90 to-cyan-950/30 border border-cyan-500/30 p-8 md:p-10 rounded-3xl text-center backdrop-blur-md shadow-[0_0_30px_rgba(6,182,212,0.15)]">
-            <p className="text-slate-300 text-lg leading-relaxed mb-6 max-w-lg mx-auto">{t('biaya.cta_desc')}</p>
-            <a
-              href="https://wa.me/6286797574754"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold px-8 py-3.5 rounded-full shadow-[0_0_20px_rgba(6,182,212,0.4)] transition-all duration-300 hover:-translate-y-0.5"
-            >
-              <i className="fab fa-whatsapp text-lg"></i>
-              {t('biaya.cta_btn')}
-            </a>
+          {/* CTA — teks + tombol chamfer (bahasa bentuk yang sama dengan hero) */}
+          <div className="flex flex-col items-center text-center mt-20">
+            <p className="text-slate-300 text-lg leading-relaxed mb-8 max-w-xl">{t('biaya.cta_desc')}</p>
+            <div style={{ filter: 'drop-shadow(0 0 10px rgba(34,211,238,0.55))' }}>
+              <a
+                href="https://wa.me/6286797574754"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-3 bg-cyan-400 hover:bg-white text-[#070b14] font-bold px-10 py-4 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+                style={{ clipPath: 'polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px)' }}
+              >
+                <i className="fab fa-whatsapp text-xl"></i>
+                {t('biaya.cta_btn')}
+              </a>
+            </div>
           </div>
         </div>
       </section>

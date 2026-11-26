@@ -3,13 +3,91 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { getLocalizedPath } from '../routing.js';
 
+// --- KOMPONEN BANTU (bahasa visual sama dengan halaman utama) ---
+const CHAMFER_XS = 'polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px)';
+const GLOW_LINE = 'bg-cyan-400 shadow-[0_0_15px_#22d3ee,0_0_30px_#22d3ee]';
+
+function Marker({ className = '' }) {
+  return (
+    <span className={`text-cyan-400 font-bold drop-shadow-[0_0_8px_rgba(34,211,238,0.8)] whitespace-nowrap ${className}`}>
+      &lt;-&gt;
+    </span>
+  );
+}
+
+// Wordmark: "LIBI" + logo LIBIX (yang berbentuk X) sebagai huruf terakhir.
+// Sama dengan Wordmark di Navbar. Atur ukuran/posisi logo di <img>:
+//   h-[1.8em]     → ukuran X
+//   -ml-[0.38em]  → kerapatan dengan huruf I (lebih negatif = lebih dempet)
+//   -my-[0.375em] → agar tinggi baris tidak ikut membesar
+function Wordmark({ className = '' }) {
+  return (
+    <span
+      className={`inline-flex items-center font-bold text-white tracking-wider drop-shadow-[0_0_10px_rgba(6,182,212,0.4)] ${className}`}
+      style={{ fontFamily: "'Rajdhani','Orbitron',sans-serif" }}
+      aria-label="LIBIX"
+    >
+      <span aria-hidden="true">LIBI</span>
+      <img src="/libix-logo.png" alt="" aria-hidden="true" className="h-[1.8em] w-auto object-contain -ml-[0.38em] -my-[0.375em]" />
+    </span>
+  );
+}
+
+function ColumnLabel({ children }) {
+  return (
+    <div className="inline-flex flex-col items-start mb-2">
+      <h4 className="text-cyan-400 text-xs font-bold tracking-widest uppercase">{children}</h4>
+      <svg className="w-12 h-2 text-cyan-400 mt-1" viewBox="0 0 40 10" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <path d="M 0 0 L 20 8 L 40 0" />
+      </svg>
+    </div>
+  );
+}
+
+function SocialButton({ href, label, icon, external = false }) {
+  return (
+    <div style={{ filter: 'drop-shadow(0 0 8px rgba(34,211,238,0.35))' }}>
+      <a
+        href={href}
+        {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
+        aria-label={label}
+        className="w-10 h-10 bg-slate-900 text-slate-300 hover:bg-cyan-400 hover:text-[#070b14] flex items-center justify-center transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+        style={{ clipPath: CHAMFER_XS }}
+      >
+        <i className={`${icon} text-lg`}></i>
+      </a>
+    </div>
+  );
+}
+
 export default function Footer() {
   const { t, i18n } = useTranslation();
   const language = i18n.language?.startsWith('id') ? 'id' : 'en';
 
+  const navLinks = [
+    { labelKey: 'footer.about', page: 'about' },
+    { labelKey: 'footer.terms', page: 'terms' },
+    { labelKey: 'footer.privacy', page: 'privacy' },
+    { labelKey: 'footer.faq', page: 'faq' },
+  ];
+
+  // Kontak langsung + media sosial (urutan tampil sesuai urutan array)
+  const socialLinks = [
+    { label: 'WhatsApp', icon: 'fab fa-whatsapp', href: 'https://wa.me/6285797574754' },
+    { label: 'Email', icon: 'fas fa-envelope', href: 'mailto:support@libix.tech', external: false },
+    { label: 'LinkedIn', icon: 'fab fa-linkedin-in', href: 'https://www.linkedin.com/company/libix' },
+    { label: 'Facebook', icon: 'fab fa-facebook-f', href: 'https://www.facebook.com/libix.tech' },
+    { label: 'Instagram', icon: 'fab fa-instagram', href: 'https://www.instagram.com/libix.tech/' },
+    { label: 'TikTok', icon: 'fab fa-tiktok', href: 'https://www.tiktok.com/@libix.tech' },
+    { label: 'YouTube', icon: 'fab fa-youtube', href: 'https://www.youtube.com/@libix-technology' },
+  ];
+
+  const focusRing = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300';
+
   return (
-    <footer className="relative bg-[#070b14] text-slate-400 border-t border-cyan-500/20 overflow-hidden">
-      <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-cyan-400 to-transparent shadow-[0_0_12px_#22d3ee]"></div>
+    <footer className="relative bg-[#070b14] text-slate-400 overflow-hidden">
+      {/* Garis glow di atas footer (sama seperti dasar hero) */}
+      <div className={`h-[2px] w-full ${GLOW_LINE}`} aria-hidden="true"></div>
 
       <div
         className="absolute inset-0 pointer-events-none opacity-10"
@@ -17,6 +95,7 @@ export default function Footer() {
           backgroundImage: 'linear-gradient(rgba(6, 182, 212, 0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(6, 182, 212, 0.15) 1px, transparent 1px)',
           backgroundSize: '30px 30px'
         }}
+        aria-hidden="true"
       ></div>
 
       <div className="pt-16 pb-0 relative z-10">
@@ -24,52 +103,35 @@ export default function Footer() {
 
           {/* Brand */}
           <div className="flex flex-col gap-5">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-slate-900 border border-cyan-500/30 rounded-xl flex items-center justify-center shadow-[0_0_10px_rgba(6,182,212,0.2)]">
-                <img src="/libix-logo.png" alt="Logo Libix" className="w-7 h-7 object-contain rounded" />
-              </div>
-              <span className="font-extrabold text-lg text-white tracking-widest drop-shadow-[0_0_10px_rgba(6,182,212,0.3)]">
-                LIBIX
-              </span>
+            <div>
+              <Wordmark className="text-3xl" />
             </div>
             <p className="text-sm text-slate-400 leading-relaxed max-w-xs text-justify hyphens-auto">
               {t('footer.desc')}
             </p>
-            <div className="flex items-center gap-3 mt-1">
-              <a
-                href="https://wa.me/6286797574754"
-                target="_blank"
-                rel="noreferrer"
-                className="w-10 h-10 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-cyan-400 hover:text-cyan-400 hover:shadow-[0_0_15px_rgba(34,211,238,0.3)] flex items-center justify-center transition-all duration-300 text-slate-300"
-                aria-label="WhatsApp"
-              >
-                <i className="fab fa-whatsapp text-lg"></i>
-              </a>
-              <a
-                href="mailto:support@libix.tech"
-                className="w-10 h-10 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-fuchsia-400 hover:text-fuchsia-400 hover:shadow-[0_0_15px_rgba(217,70,239,0.3)] flex items-center justify-center transition-all duration-300 text-slate-300"
-                aria-label="Email"
-              >
-                <i className="fas fa-envelope text-base"></i>
-              </a>
+            <div className="flex flex-wrap items-center gap-3 mt-1">
+              {socialLinks.map((item) => (
+                <SocialButton
+                  key={item.label}
+                  href={item.href}
+                  label={item.label}
+                  icon={item.icon}
+                  external={item.external !== false}
+                />
+              ))}
             </div>
           </div>
 
           {/* Navigasi */}
           <div className="flex flex-col gap-3">
-            <h4 className="text-cyan-400 font-bold text-xs tracking-[0.2em] uppercase mb-2">{t('footer.nav_title')}</h4>
-            {[
-              { labelKey: 'footer.about', page: 'about' },
-              { labelKey: 'footer.terms', page: 'terms' },
-              { labelKey: 'footer.privacy', page: 'privacy' },
-              { labelKey: 'footer.faq', page: 'faq' },
-            ].map((link) => (
+            <ColumnLabel>{t('footer.nav_title')}</ColumnLabel>
+            {navLinks.map((link) => (
               <Link
                 key={link.labelKey}
                 to={getLocalizedPath(link.page, language)}
-                className="text-sm text-slate-400 hover:text-cyan-300 transition-colors duration-200 w-fit flex items-center gap-2 group"
+                className={`group text-sm text-slate-400 hover:text-cyan-300 transition-colors duration-200 w-fit flex items-center gap-3 ${focusRing}`}
               >
-                <i className="fas fa-chevron-right text-[9px] text-cyan-500/50 group-hover:text-cyan-400 group-hover:translate-x-0.5 transition-all"></i>
+                <Marker className="text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
                 {t(link.labelKey)}
               </Link>
             ))}
@@ -77,31 +139,34 @@ export default function Footer() {
 
           {/* Kontak */}
           <div className="flex flex-col gap-4">
-            <h4 className="text-cyan-400 font-bold text-xs tracking-[0.2em] uppercase mb-2">{t('footer.contact_title')}</h4>
+            <ColumnLabel>{t('footer.contact_title')}</ColumnLabel>
 
-            <a href="https://wa.me/6285797574754" target="_blank" rel="noreferrer" className="flex items-center gap-3 text-sm text-slate-400 hover:text-cyan-300 transition-colors group">
-              <span className="w-8 h-8 rounded-lg bg-slate-900 border border-cyan-500/20 group-hover:border-cyan-400 flex items-center justify-center flex-shrink-0 transition-all text-cyan-400">
-                <i className="fab fa-whatsapp text-sm"></i>
-              </span>
+            <a
+              href="https://wa.me/6285797574754"
+              target="_blank"
+              rel="noreferrer"
+              className={`flex items-center gap-4 text-sm text-slate-400 hover:text-cyan-300 transition-colors duration-200 w-fit ${focusRing}`}
+            >
+              <i className="fab fa-whatsapp text-lg text-cyan-400 w-5 text-center"></i>
               <span>+62 857-9757-4754</span>
             </a>
 
-            <a href="mailto:support@libix.tech" className="flex items-center gap-3 text-sm text-slate-400 hover:text-fuchsia-300 transition-colors group">
-              <span className="w-8 h-8 rounded-lg bg-slate-900 border border-fuchsia-500/20 group-hover:border-fuchsia-400 flex items-center justify-center flex-shrink-0 transition-all text-fuchsia-400">
-                <i className="fas fa-envelope text-sm"></i>
-              </span>
+            <a
+              href="mailto:support@libix.tech"
+              className={`flex items-center gap-4 text-sm text-slate-400 hover:text-cyan-300 transition-colors duration-200 w-fit ${focusRing}`}
+            >
+              <i className="fas fa-envelope text-base text-cyan-400 w-5 text-center"></i>
               <span>support@libix.tech</span>
             </a>
 
-            <div className="flex items-center gap-3 text-sm text-slate-400">
-              <span className="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center flex-shrink-0 text-slate-400">
-                <i className="fas fa-map-marker-alt text-sm"></i>
-              </span>
+            <div className="flex items-center gap-4 text-sm text-slate-400">
+              <i className="fas fa-map-marker-alt text-base text-cyan-400 w-5 text-center"></i>
               <span>{t('footer.location')}</span>
             </div>
 
-            <div className="flex items-center gap-3 mt-2 bg-slate-900/80 border border-cyan-500/30 rounded-2xl p-3.5 backdrop-blur-md shadow-[0_0_15px_rgba(6,182,212,0.1)]">
-              <span className="relative flex h-2.5 w-2.5">
+            {/* Status support */}
+            <div className="mt-3 border-l-2 border-cyan-400 pl-4 flex items-center gap-3">
+              <span className="relative flex h-2.5 w-2.5 flex-shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-400"></span>
               </span>
@@ -115,7 +180,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="border-t border-cyan-500/10 bg-[#05080f]">
-          <div className="container mx-auto px-6 max-w-6xl py-5 justify-center items-center gap-2 text-xs text-slate-500">
+          <div className="container mx-auto px-6 max-w-6xl py-5 flex justify-center items-center gap-2 text-xs text-slate-500">
             <span>&copy; {new Date().getFullYear()} LIBIX. {t('footer.copyright')}</span>
           </div>
         </div>

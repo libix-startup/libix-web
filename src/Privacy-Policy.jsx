@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import Navbar from './layouts/Navbar';
 import Footer from './layouts/Footer';
@@ -6,20 +6,45 @@ import Wa from './layouts/Wa';
 import Robot1 from './layouts/Robot1';
 import Robot2 from './layouts/Robot2';
 
+// --- KOMPONEN BANTU (bahasa visual sama dengan halaman utama) ---
+const CHAMFER_SM = 'polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px)';
+
+function Marker() {
+  return <span className="mt-0.5 text-cyan-400 font-bold drop-shadow-[0_0_8px_rgba(34,211,238,0.8)] whitespace-nowrap">&lt;-&gt;</span>;
+}
+
+function ChamferLink({ href, icon, children }) {
+  return (
+    <div className="inline-block" style={{ filter: 'drop-shadow(0 0 10px rgba(34,211,238,0.55))' }}>
+      <a
+        href={href}
+        target="_blank"
+        rel="noreferrer"
+        className="inline-flex items-center gap-3 bg-cyan-400 hover:bg-white text-[#070b14] font-bold px-10 py-4 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+        style={{ clipPath: CHAMFER_SM }}
+      >
+        <i className={`${icon} text-xl`}></i>
+        {children}
+      </a>
+    </div>
+  );
+}
+
 export default function PrivacyPolicy() {
   const { t } = useTranslation();
 
+  useEffect(() => { window.scrollTo(0, 0); }, []);
+
   const sections = [
-    { titleKey: 'privacy_page.s1_title', icon: 'fas fa-shield-alt', contentKey: 'privacy_page.s1_content' },
-    { titleKey: 'privacy_page.s2_title', icon: 'fas fa-comments', contentKey: 'privacy_page.s2_content' },
-    { titleKey: 'privacy_page.s3_title', icon: 'fas fa-exclamation-triangle', contentKey: 'privacy_page.s3_content' },
+    { titleKey: 'privacy_page.s1_title', contentKey: 'privacy_page.s1_content' },
+    { titleKey: 'privacy_page.s2_title', contentKey: 'privacy_page.s2_content' },
+    { titleKey: 'privacy_page.s3_title', contentKey: 'privacy_page.s3_content' },
     {
       titleKey: 'privacy_page.s4_title',
-      icon: 'fas fa-address-book',
       contentKey: 'privacy_page.s4_content',
       contacts: [
-        { labelKey: 'privacy_page.wa_label', value: '085797574754', href: 'https://wa.me/6285797574754', icon: 'fab fa-whatsapp text-emerald-400' },
-        { labelKey: 'privacy_page.email_label', value: 'support@libix.tech', href: 'mailto:support@libix.tech', icon: 'fas fa-envelope text-cyan-400' },
+        { labelKey: 'privacy_page.wa_label', value: '085797574754', href: 'https://wa.me/6285797574754', icon: 'fab fa-whatsapp' },
+        { labelKey: 'privacy_page.email_label', value: 'support@libix.tech', href: 'mailto:support@libix.tech', icon: 'fas fa-envelope' },
       ],
     },
   ];
@@ -84,43 +109,37 @@ export default function PrivacyPolicy() {
       </section>
 
       {/* KONTEN */}
-      <section className="py-20 bg-[#0a0f1d] border-b border-cyan-500/10">
-        <div className="container mx-auto px-6 max-w-5xl">
-          <div className="grid gap-12">
-            {sections.map((sec, idx) => (
-              <div
-                key={idx}
-                className="relative pl-6 md:pl-8 py-2 border-l-[2px] border-cyan-400 flex flex-col justify-start"
-              >
-                <div className="flex items-center gap-4 mb-4">
-                  <i className={`${sec.icon} text-3xl text-cyan-400 drop-shadow-[0_0_8px_rgba(34,211,238,0.6)]`}></i>
-                  <h2 className="text-xl md:text-2xl font-bold text-white tracking-wide">{t(sec.titleKey)}</h2>
-                </div>
+      <section className="py-28 bg-[#0a0f1d] border-b border-cyan-500/10">
+        <div className="container mx-auto px-6 max-w-4xl">
+          <div className="grid gap-16">
+            {sections.map((sec) => (
+              <div key={sec.titleKey} className="border-l-2 border-cyan-400 pl-6">
+                <h2 className="text-2xl font-bold text-white mb-3 tracking-wide">{t(sec.titleKey)}</h2>
 
-                <p className="text-slate-300 leading-relaxed text-base md:text-lg mb-4 text-justify hyphens-auto">
+                <p className="text-slate-300 leading-relaxed text-justify hyphens-auto">
                   {t(sec.contentKey)}
                 </p>
 
                 {sec.contacts && (
-                  <div className="grid md:grid-cols-2 gap-4 mt-6">
-                    {sec.contacts.map((contact, cIdx) => (
-                      <a
-                        key={cIdx}
-                        href={contact.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex items-center gap-4 bg-slate-800/50 border border-slate-700/60 p-4 rounded-2xl hover:border-cyan-400 hover:bg-slate-800 transition-all duration-300 group"
-                      >
-                        <div className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
-                          <i className={contact.icon}></i>
-                        </div>
+                  <ul className="mt-6 space-y-4">
+                    {sec.contacts.map((contact) => (
+                      <li key={contact.href} className="flex items-start gap-4">
+                        <Marker />
                         <div>
-                          <span className="block text-xs text-slate-400 font-medium">{t(contact.labelKey)}</span>
-                          <span className="text-white font-bold group-hover:text-cyan-300 transition-colors">{contact.value}</span>
+                          <span className="block text-sm text-slate-400">{t(contact.labelKey)}</span>
+                          <a
+                            href={contact.href}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-3 text-lg font-bold text-cyan-400 hover:text-white transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+                          >
+                            <i className={contact.icon}></i>
+                            {contact.value}
+                          </a>
                         </div>
-                      </a>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 )}
               </div>
             ))}
@@ -129,21 +148,20 @@ export default function PrivacyPolicy() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-[#070b14] relative">
-        <div className="container mx-auto px-6 max-w-4xl text-center">
-          <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">{t('privacy_page.cta_title')}</h3>
-          <p className="text-slate-300 text-base md:text-lg leading-relaxed mb-8 max-w-2xl mx-auto">
-            {t('privacy_page.cta_desc')}
-          </p>
-          <a
-            href="https://wa.me/6285797574754"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold px-8 py-3.5 rounded-full shadow-[0_0_20px_rgba(6,182,212,0.4)] transition-all duration-300 hover:-translate-y-0.5"
-          >
-            <i className="fab fa-whatsapp text-lg"></i>
-            {t('privacy_page.cta_btn')}
-          </a>
+      <section className="py-28 bg-[#070b14]">
+        <div className="container mx-auto px-6 max-w-3xl">
+          <div className="flex flex-col items-center text-center">
+            <h2 className="text-3xl md:text-4xl font-extrabold mb-5 leading-tight">
+              <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">{t('privacy_page.cta_title')}</span>
+            </h2>
+            <div className="w-12 h-1 bg-cyan-400 rounded-full mb-6 shadow-[0_0_10px_#22d3ee]"></div>
+            <p className="text-slate-400 max-w-2xl leading-relaxed text-justify hyphens-auto mb-10">
+              {t('privacy_page.cta_desc')}
+            </p>
+            <ChamferLink href="https://wa.me/6285797574754" icon="fab fa-whatsapp">
+              {t('privacy_page.cta_btn')}
+            </ChamferLink>
+          </div>
         </div>
       </section>
 

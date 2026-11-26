@@ -6,6 +6,58 @@ import Wa from '../layouts/Wa';
 import Robot1 from '../layouts/Robot1';
 import Robot2 from '../layouts/Robot2';
 
+// --- KOMPONEN BANTU (bahasa visual sama dengan halaman utama) ---
+function GlowDivider() {
+  return (
+    <>
+      <div className="hidden md:block w-[2px] bg-cyan-400 shadow-[0_0_15px_#22d3ee,0_0_30px_#22d3ee] rounded-full"></div>
+      <div className="md:hidden h-[2px] w-full bg-cyan-400 shadow-[0_0_15px_#22d3ee,0_0_30px_#22d3ee] rounded-full"></div>
+    </>
+  );
+}
+
+function Marker() {
+  return <span className="mt-0.5 text-cyan-400 font-bold drop-shadow-[0_0_8px_rgba(34,211,238,0.8)] whitespace-nowrap">&lt;-&gt;</span>;
+}
+
+function SectionHeader({ title, subtitle }) {
+  return (
+    <div className="flex flex-col items-center text-center mb-16">
+      <h2 className="text-4xl md:text-5xl font-extrabold mb-5 leading-tight">
+        <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">{title}</span>
+      </h2>
+      <div className="w-12 h-1 bg-cyan-400 rounded-full shadow-[0_0_10px_#22d3ee]"></div>
+      {subtitle && (
+        <p className="text-slate-400 max-w-2xl leading-relaxed text-justify hyphens-auto mt-6">{subtitle}</p>
+      )}
+    </div>
+  );
+}
+
+// Urutan tahap memang berurutan, jadi garis + titik di sini sah secara makna
+function TimelineList({ steps }) {
+  const { t } = useTranslation();
+  return (
+    <ol className="relative space-y-5 pl-7">
+      <span aria-hidden="true" className="absolute left-[7px] top-2 bottom-2 w-[2px] bg-cyan-400/60 shadow-[0_0_10px_#22d3ee]"></span>
+      {steps.map((step, i) => (
+        <li key={i} className="relative flex items-baseline justify-between gap-3">
+          <span aria-hidden="true" className="absolute -left-7 top-1.5 w-4 h-4 bg-[#070b14] border-2 border-cyan-400 rounded-full shadow-[0_0_8px_rgba(34,211,238,0.8)]"></span>
+          <span className="text-slate-300">{t(step.stepKey)}</span>
+          <span className="text-cyan-400 font-bold text-sm whitespace-nowrap text-right">
+            {step.finalKey ? t(step.finalKey) : step.time}
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function splitLabel(text) {
+  const [label, ...rest] = text.split(':');
+  return [label, rest.join(':').trim()];
+}
+
 export default function Development() {
   const { t } = useTranslation();
 
@@ -62,19 +114,11 @@ export default function Development() {
     { stepKey: 'dev_page.timeline_s6', finalKey: 'dev_page.timeline_final' },
   ];
 
-  const TimelineList = ({ steps, color = 'cyan' }) => (
-    <ul className="space-y-3 relative before:absolute before:inset-0 before:ml-2 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-cyan-500 before:via-slate-700 before:to-transparent">
-      {steps.map((step, i) => (
-        <li key={i} className="relative flex items-center justify-between pl-6 text-sm">
-          <span className={`absolute left-0 w-4 h-4 bg-[#070b14] border-2 border-${color}-400 rounded-full`}></span>
-          <span className="text-slate-300">{t(step.stepKey)}</span>
-          <span className={`text-xs font-mono text-${color}-400 bg-${color}-500/10 px-2 py-0.5 rounded`}>
-            {step.finalKey ? t(step.finalKey) : step.time}
-          </span>
-        </li>
-      ))}
-    </ul>
-  );
+  const timelines = [
+    { titleKey: 'dev_page.timeline_simple', noteKey: 'dev_page.timeline_simple_note', steps: timelineSimple },
+    { titleKey: 'dev_page.timeline_complex', noteKey: 'dev_page.timeline_complex_note', steps: timelineComplex, popular: true },
+    { titleKey: 'dev_page.timeline_supercomplex', noteKey: 'dev_page.timeline_supercomplex_note', steps: timelineSuper },
+  ];
 
   return (
     <div className="font-sans bg-[#070b14] text-slate-100 min-h-screen selection:bg-cyan-500 selection:text-black">
@@ -131,40 +175,34 @@ export default function Development() {
       </section>
 
       {/* BIAYA & PEMBAYARAN */}
-      <section className="py-28">
+      <section id="biaya" className="py-28 bg-[#0a0f1d] border-b border-cyan-500/10">
         <div className="container mx-auto px-6 max-w-6xl">
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-slate-900/60 backdrop-blur-md border border-cyan-500/30 rounded-3xl p-8 hover:shadow-[0_0_25px_rgba(6,182,212,0.15)] transition-all">
-              <div className="w-12 h-12 bg-cyan-500/10 text-cyan-400 rounded-xl flex items-center justify-center mb-5 text-2xl border border-cyan-500/30">
-                <i className="fas fa-hand-holding-usd"></i>
-              </div>
-              <h3 className="text-2xl font-bold text-white mb-3">{t('dev_page.price_title')}</h3>
-              <p className="text-slate-400 text-sm leading-relaxed mb-4 text-justify hyphens-auto">{t('dev_page.price_desc')}</p>
-              <div className="bg-slate-800/50 p-4 rounded-xl border border-slate-700 space-y-3">
-                <div className="flex justify-between items-center pb-2 border-b border-slate-700">
-                  <span className="text-sm font-semibold text-slate-300">{t('dev_page.dp')}</span>
-                  <span className="text-cyan-400 font-bold">{t('dev_page.dp_val')}</span>
-                </div>
-                <div className="flex justify-between items-center pb-2 border-b border-slate-700">
-                  <span className="text-sm font-semibold text-slate-300">{t('dev_page.pelunasan')}</span>
-                  <span className="text-green-400 font-bold">{t('dev_page.pelunasan_val')}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-semibold text-slate-300">{t('dev_page.cicilan')}</span>
-                  <span className="text-blue-400 font-bold">{t('dev_page.cicilan_val')}</span>
-                </div>
-              </div>
+          <div className="flex flex-col md:flex-row gap-10 md:gap-0 justify-between items-stretch">
+            <div className="flex-1 md:pr-12">
+              <h2 className="text-2xl font-bold text-white mb-4 tracking-wide text-center md:text-left">{t('dev_page.price_title')}</h2>
+              <p className="text-slate-300 leading-relaxed text-justify hyphens-auto mb-6">{t('dev_page.price_desc')}</p>
+              <ul>
+                {[
+                  ['dev_page.dp', 'dev_page.dp_val'],
+                  ['dev_page.pelunasan', 'dev_page.pelunasan_val'],
+                  ['dev_page.cicilan', 'dev_page.cicilan_val'],
+                ].map(([label, val]) => (
+                  <li key={label} className="flex justify-between gap-4 py-3 border-b border-cyan-500/10 first:border-t">
+                    <span className="text-slate-300">{t(label)}</span>
+                    <span className="text-cyan-400 font-bold">{t(val)}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <div className="bg-gradient-to-br from-slate-900/80 to-red-950/20 backdrop-blur-md border border-red-500/30 rounded-3xl p-8 hover:shadow-[0_0_25px_rgba(239,68,68,0.15)] transition-all">
-              <div className="w-12 h-12 bg-red-500/10 text-red-400 rounded-xl flex items-center justify-center mb-5 text-2xl border border-red-500/30">
-                <i className="fas fa-exclamation-triangle"></i>
-              </div>
-              <h3 className="text-2xl font-bold text-white mb-3">{t('dev_page.handover_title')}</h3>
-              <p className="text-slate-400 text-sm leading-relaxed mb-4 text-justify hyphens-auto">{t('dev_page.handover_desc')}</p>
-              <div className="bg-red-500/10 border border-red-500/30 p-4 rounded-xl text-xs text-red-200 leading-relaxed">
-                <strong className="text-red-400 block mb-1">{t('dev_page.handover_warning_title')}</strong>
-                {t('dev_page.handover_warning')}
+            <GlowDivider />
+
+            <div className="flex-1 md:pl-12">
+              <h2 className="text-2xl font-bold text-white mb-4 tracking-wide text-center md:text-left">{t('dev_page.handover_title')}</h2>
+              <p className="text-slate-300 leading-relaxed text-justify hyphens-auto mb-6">{t('dev_page.handover_desc')}</p>
+              <div className="border-l-2 border-cyan-400 pl-4">
+                <p className="text-white font-bold mb-1">{t('dev_page.handover_warning_title')}</p>
+                <p className="text-slate-300 text-sm leading-relaxed text-justify hyphens-auto">{t('dev_page.handover_warning')}</p>
               </div>
             </div>
           </div>
@@ -172,130 +210,92 @@ export default function Development() {
       </section>
 
       {/* TIMELINE */}
-      <section className="pb-20 relative">
-        <div className="container mx-auto px-6 max-w-7xl">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-extrabold text-white mb-4">{t('dev_page.timeline_title')}</h2>
-            <div className="w-10 h-1 bg-cyan-400 rounded-full mx-auto mb-4"></div>
-            <p className="text-slate-400 text-sm">{t('dev_page.timeline_subtitle')}</p>
-          </div>
+      <section id="timeline" className="py-28 bg-[#070b14] border-b border-cyan-500/10">
+        <div className="container mx-auto px-6 max-w-6xl">
+          <SectionHeader title={t('dev_page.timeline_title')} subtitle={t('dev_page.timeline_subtitle')} />
 
-          <div className="grid md:grid-cols-3 gap-6">
-            {/* SEDERHANA */}
-            <div className="bg-slate-900/50 border border-slate-700 hover:border-cyan-400/50 rounded-2xl p-6 transition-colors">
-              <h4 className="text-cyan-400 font-bold mb-1">{t('dev_page.timeline_simple')}</h4>
-              <p className="text-xs text-slate-400 mb-5 pb-4 border-b border-slate-700">{t('dev_page.timeline_simple_note')}</p>
-              <TimelineList steps={timelineSimple} color="cyan" />
-            </div>
-
-            {/* KOMPLEKS */}
-            <div className="bg-slate-900/80 border border-cyan-500/30 hover:border-cyan-400 rounded-2xl p-6 shadow-[0_0_20px_rgba(6,182,212,0.1)] relative">
-              <div className="absolute top-0 right-0 bg-cyan-500 text-black text-[10px] font-bold px-3 py-1 rounded-bl-lg rounded-tr-2xl">{t('dev_page.timeline_popular')}</div>
-              <h4 className="text-cyan-400 font-bold mb-1">{t('dev_page.timeline_complex')}</h4>
-              <p className="text-xs text-slate-400 mb-5 pb-4 border-b border-slate-700">{t('dev_page.timeline_complex_note')}</p>
-              <TimelineList steps={timelineComplex} color="cyan" />
-            </div>
-
-            {/* SUPER KOMPLEKS */}
-            <div className="bg-gradient-to-b from-slate-900/50 to-fuchsia-950/20 border border-fuchsia-500/30 hover:border-fuchsia-400 rounded-2xl p-6 transition-colors">
-              <h4 className="text-fuchsia-400 font-bold mb-1">{t('dev_page.timeline_supercomplex')}</h4>
-              <p className="text-xs text-slate-400 mb-5 pb-4 border-b border-slate-700">{t('dev_page.timeline_supercomplex_note')}</p>
-              <ul className="space-y-3 relative before:absolute before:inset-0 before:ml-2 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-fuchsia-500 before:via-slate-700 before:to-transparent">
-                {timelineSuper.map((step, i) => (
-                  <li key={i} className="relative flex items-center justify-between pl-6 text-sm">
-                    <span className="absolute left-0 w-4 h-4 bg-[#070b14] border-2 border-fuchsia-400 rounded-full"></span>
-                    <span className="text-slate-300">{t(step.stepKey)}</span>
-                    <span className="text-xs font-mono text-fuchsia-400 bg-fuchsia-500/10 px-2 py-0.5 rounded">
-                      {step.finalKey ? t(step.finalKey) : step.time}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="flex flex-col md:flex-row gap-10 md:gap-0 justify-between items-stretch">
+            {timelines.map((tl, i) => (
+              <React.Fragment key={tl.titleKey}>
+                {i > 0 && <GlowDivider />}
+                <div className={`flex-1 ${i > 0 ? 'md:pl-8' : ''} ${i < timelines.length - 1 ? 'md:pr-8' : ''}`}>
+                  <div className="flex items-baseline justify-between gap-3 mb-2">
+                    <h3 className="text-2xl font-bold text-white tracking-wide">{t(tl.titleKey)}</h3>
+                    {tl.popular && <span className="text-cyan-400 text-sm font-bold">{t('dev_page.timeline_popular')}</span>}
+                  </div>
+                  <p className="text-slate-400 text-sm leading-relaxed mb-8">{t(tl.noteKey)}</p>
+                  <TimelineList steps={tl.steps} />
+                </div>
+              </React.Fragment>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* DELIVERABLES */}
-      <section className="pb-20">
-        <div className="container mx-auto px-6 max-w-5xl">
-          <div className="bg-slate-900/60 border border-cyan-500/20 rounded-3xl overflow-hidden backdrop-blur-md">
-            <div className="grid md:grid-cols-2">
-              <div className="p-8 md:p-12 border-b md:border-b-0 md:border-r border-slate-800">
-                <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-                  <i className="fas fa-box-open text-cyan-400"></i> {t('dev_page.deliverable_title')}
-                </h3>
-                <ul className="space-y-4">
-                  {[
-                    { titleKey: 'dev_page.d1_title', descKey: 'dev_page.d1_desc' },
-                    { titleKey: 'dev_page.d2_title', descKey: 'dev_page.d2_desc' },
-                    { titleKey: 'dev_page.d3_title', descKey: 'dev_page.d3_desc' },
-                    { titleKey: 'dev_page.d4_title', descKey: 'dev_page.d4_desc' },
-                  ].map((item, i) => (
-                    <li key={i} className="flex items-start gap-3">
-                      <i className="fas fa-check-circle text-cyan-400 mt-1"></i>
-                      <div>
-                        <p className="text-slate-200 font-medium">{t(item.titleKey)}</p>
-                        <p className="text-xs text-slate-400">{t(item.descKey)}</p>
-                      </div>
-                    </li>
+      {/* DELIVERABLES & BONUS */}
+      <section id="deliverables" className="py-28 bg-[#0a0f1d] border-b border-cyan-500/10">
+        <div className="container mx-auto px-6 max-w-6xl">
+          <div className="flex flex-col md:flex-row gap-10 md:gap-0 justify-between items-stretch">
+            <div className="flex-1 md:pr-12">
+              <h2 className="text-2xl font-bold text-white mb-6 tracking-wide text-center md:text-left">{t('dev_page.deliverable_title')}</h2>
+              <ul className="space-y-5">
+                {[
+                  { titleKey: 'dev_page.d1_title', descKey: 'dev_page.d1_desc' },
+                  { titleKey: 'dev_page.d2_title', descKey: 'dev_page.d2_desc' },
+                  { titleKey: 'dev_page.d3_title', descKey: 'dev_page.d3_desc' },
+                  { titleKey: 'dev_page.d4_title', descKey: 'dev_page.d4_desc' },
+                ].map((item, i) => (
+                  <li key={i} className="flex items-start gap-4">
+                    <Marker />
+                    <div>
+                      <p className="text-white font-bold mb-1">{t(item.titleKey)}</p>
+                      <p className="text-slate-300 text-sm leading-relaxed text-justify hyphens-auto">{t(item.descKey)}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <GlowDivider />
+
+            <div className="flex-1 md:pl-12">
+              <h2 className="text-2xl font-bold text-white mb-4 tracking-wide text-center md:text-left">{t('dev_page.bonus_title')}</h2>
+              <p className="text-slate-300 leading-relaxed text-justify hyphens-auto mb-8">{t('dev_page.bonus_desc')}</p>
+
+              {/* Tier 1 */}
+              <div className="border-t border-cyan-500/10 pt-6">
+                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-4">
+                  <h3 className="text-white font-bold text-lg">{t('dev_page.bonus_tier1_title')}</h3>
+                  <span className="text-cyan-400 font-bold text-sm">{t('dev_page.bonus_tier1_threshold')}</span>
+                </div>
+                <ul className="space-y-3 text-slate-300">
+                  {['dev_page.bonus_shirt', 'dev_page.bonus_card', 'dev_page.bonus_cert'].map((k) => (
+                    <li key={k} className="flex items-start gap-4"><Marker /><span>{t(k)}</span></li>
                   ))}
                 </ul>
+                <p className="mt-5 border-l-2 border-cyan-400 pl-4 text-slate-300 text-sm leading-relaxed">{t('dev_page.bonus_web_hosting')}</p>
               </div>
 
-              <div className="p-8 md:p-12 bg-gradient-to-br from-slate-900/40 to-blue-900/20 relative">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-bl-full blur-2xl"></div>
-                <h3 className="text-2xl font-bold text-white mb-3 flex items-center gap-3">
-                  <i className="fas fa-gift text-blue-400"></i> {t('dev_page.bonus_title')}
-                </h3>
-                <p className="text-sm text-slate-300 mb-6 leading-relaxed">{t('dev_page.bonus_desc')}</p>
-
-                <div className="space-y-4">
-                  <div className="bg-slate-800/70 border border-cyan-500/30 rounded-2xl p-5">
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
-                      <h4 className="font-bold text-white">{t('dev_page.bonus_tier1_title')}</h4>
-                      <span className="text-xs font-semibold text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 rounded-full px-3 py-1 w-fit">
-                        {t('dev_page.bonus_tier1_threshold')}
-                      </span>
-                    </div>
-                    <ul className="space-y-2 text-sm text-slate-300">
-                      <li><i className="fas fa-check text-cyan-400 mr-2"></i>{t('dev_page.bonus_shirt')}</li>
-                      <li><i className="fas fa-check text-cyan-400 mr-2"></i>{t('dev_page.bonus_card')}</li>
-                      <li><i className="fas fa-check text-cyan-400 mr-2"></i>{t('dev_page.bonus_cert')}</li>
-                    </ul>
-                    <div className="mt-4 rounded-xl bg-blue-500/10 border border-blue-500/20 p-3 text-sm text-blue-100">
-                      <i className="fas fa-globe text-blue-300 mr-2"></i>
-                      {t('dev_page.bonus_web_hosting')}
-                    </div>
-                  </div>
-
-                  <div className="bg-gradient-to-br from-blue-950/70 to-slate-800/80 border border-blue-400/40 rounded-2xl p-5">
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
-                      <h4 className="font-bold text-white">{t('dev_page.bonus_tier2_title')}</h4>
-                      <span className="text-xs font-semibold text-amber-200 bg-amber-500/10 border border-amber-400/30 rounded-full px-3 py-1 w-fit">
-                        {t('dev_page.bonus_tier2_threshold')}
-                      </span>
-                    </div>
-                    <div className="grid sm:grid-cols-[1fr_auto] items-center gap-4">
-                      <ul className="space-y-2 text-sm text-slate-300">
-                        <li><i className="fas fa-check text-cyan-400 mr-2"></i>{t('dev_page.bonus_shirt')}</li>
-                        <li><i className="fas fa-check text-cyan-400 mr-2"></i>{t('dev_page.bonus_card')}</li>
-                        <li><i className="fas fa-check text-cyan-400 mr-2"></i>{t('dev_page.bonus_cert')}</li>
-                        <li className="font-semibold text-blue-200"><i className="fas fa-gift text-blue-300 mr-2"></i>{t('dev_page.bonus_phone')}</li>
-                      </ul>
-                      <img
-                        src="/tecno.webp"
-                        alt={t('dev_page.bonus_phone_image_alt')}
-                        loading="lazy"
-                        className="w-32 h-32 object-contain mx-auto drop-shadow-[0_8px_12px_rgba(0,0,0,0.45)]"
-                      />
-                    </div>
-                    <div className="mt-4 rounded-xl bg-blue-500/10 border border-blue-500/20 p-3 text-sm text-blue-100">
-                      <i className="fas fa-globe text-blue-300 mr-2"></i>
-                      {t('dev_page.bonus_web_hosting')}
-                    </div>
-                  </div>
+              {/* Tier 2 */}
+              <div className="border-t border-cyan-500/10 pt-6 mt-8">
+                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-4">
+                  <h3 className="text-white font-bold text-lg">{t('dev_page.bonus_tier2_title')}</h3>
+                  <span className="text-cyan-400 font-bold text-sm">{t('dev_page.bonus_tier2_threshold')}</span>
                 </div>
+                <div className="grid sm:grid-cols-[1fr_auto] items-center gap-6">
+                  <ul className="space-y-3 text-slate-300">
+                    {['dev_page.bonus_shirt', 'dev_page.bonus_card', 'dev_page.bonus_cert', 'dev_page.bonus_phone'].map((k) => (
+                      <li key={k} className="flex items-start gap-4"><Marker /><span>{t(k)}</span></li>
+                    ))}
+                  </ul>
+                  <img
+                    src="/tecno.webp"
+                    alt={t('dev_page.bonus_phone_image_alt')}
+                    loading="lazy"
+                    className="w-32 h-32 object-contain mx-auto drop-shadow-[0_8px_12px_rgba(0,0,0,0.45)]"
+                  />
+                </div>
+                <p className="mt-5 border-l-2 border-cyan-400 pl-4 text-slate-300 text-sm leading-relaxed">{t('dev_page.bonus_web_hosting')}</p>
               </div>
             </div>
           </div>
@@ -303,57 +303,45 @@ export default function Development() {
       </section>
 
       {/* GARANSI */}
-      <section className="pb-20 relative">
-        <div className="container mx-auto px-6 max-w-4xl">
-          <div className="bg-slate-900/80 border border-cyan-500/40 rounded-3xl p-8 md:p-10 shadow-[0_0_30px_rgba(6,182,212,0.1)] flex flex-col md:flex-row items-center gap-8">
-            <div className="w-24 h-24 flex-shrink-0 bg-cyan-500/10 border border-cyan-500/50 rounded-full flex items-center justify-center text-4xl text-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.3)]">
-              <i className="fas fa-file-signature"></i>
-            </div>
-            <div>
-              <h3 className="text-2xl font-bold text-white mb-3">{t('dev_page.warranty_title')}</h3>
-              <p className="text-slate-400 text-sm leading-relaxed mb-4">{t('dev_page.warranty_desc')}</p>
-              <div className="text-xs text-slate-300 space-y-1">
-                <p><i className="fas fa-check text-green-400 mr-2"></i><strong>{t('dev_page.warranty_1').split(':')[0]}:</strong> {t('dev_page.warranty_1').split(':').slice(1).join(':')}</p>
-                <p><i className="fas fa-info-circle text-blue-400 mr-2"></i><strong>{t('dev_page.warranty_2').split(':')[0]}:</strong> {t('dev_page.warranty_2').split(':').slice(1).join(':')}</p>
-              </div>
-            </div>
-          </div>
+      <section id="garansi" className="py-28 bg-[#070b14] border-b border-cyan-500/10">
+        <div className="container mx-auto px-6 max-w-6xl">
+          <SectionHeader title={t('dev_page.warranty_title')} subtitle={t('dev_page.warranty_desc')} />
+          <ul className="max-w-2xl mx-auto space-y-4">
+            {['dev_page.warranty_1', 'dev_page.warranty_2'].map((k) => {
+              const [label, text] = splitLabel(t(k));
+              return (
+                <li key={k} className="flex items-start gap-4">
+                  <Marker />
+                  <span className="text-slate-300 text-justify hyphens-auto"><strong className="text-white">{label}:</strong> {text}</span>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
 
       {/* PASCA SERAH TERIMA */}
-      <section className="pb-20 relative">
-        <div className="container mx-auto px-6 max-w-4xl">
-          <div className="bg-gradient-to-br from-slate-900/80 to-orange-950/20 border border-orange-500/30 rounded-3xl p-8 md:p-10 shadow-[0_0_30px_rgba(249,115,22,0.08)]">
-            <div className="flex flex-col md:flex-row items-start gap-6 mb-6">
-              <div className="flex-shrink-0 w-14 h-14 bg-orange-500/10 border border-orange-500/40 rounded-2xl flex items-center justify-center text-2xl text-orange-400 shadow-[0_0_15px_rgba(249,115,22,0.2)]">
-                <i className="fas fa-hand-paper"></i>
-              </div>
-              <div>
-                <h3 className="text-2xl font-bold text-white mb-3">{t('dev_page.handover_post_title')}</h3>
-                <p className="text-slate-400 text-sm leading-relaxed text-justify hyphens-auto">{t('dev_page.handover_post_desc')}</p>
-              </div>
+      <section id="pasca" className="py-28 bg-[#0a0f1d] border-b border-cyan-500/10">
+        <div className="container mx-auto px-6 max-w-6xl">
+          <SectionHeader title={t('dev_page.handover_post_title')} subtitle={t('dev_page.handover_post_desc')} />
+          <div className="flex flex-col md:flex-row gap-10 md:gap-0 justify-between items-stretch">
+            <div className="flex-1 md:pr-12 flex items-start gap-4">
+              <Marker />
+              <p className="text-slate-300 leading-relaxed text-justify hyphens-auto">{t('dev_page.handover_post_note')}</p>
             </div>
-
-            <div className="grid sm:grid-cols-2 gap-4">
-              <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-5 flex items-start gap-3">
-                <i className="fas fa-clipboard-check text-cyan-400 mt-0.5 flex-shrink-0"></i>
-                <p className="text-slate-300 text-sm leading-relaxed">{t('dev_page.handover_post_note')}</p>
-              </div>
-              <div className="bg-cyan-500/5 border border-cyan-500/30 rounded-xl p-5 flex items-start gap-3">
-                <i className="fas fa-headset text-cyan-400 mt-0.5 flex-shrink-0"></i>
-                <p className="text-slate-300 text-sm leading-relaxed">{t('dev_page.handover_post_support')}</p>
-              </div>
+            <GlowDivider />
+            <div className="flex-1 md:pl-12 flex items-start gap-4">
+              <Marker />
+              <p className="text-slate-300 leading-relaxed text-justify hyphens-auto">{t('dev_page.handover_post_support')}</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* TECH STACK */}
-      <section className="pb-28">
+      <section id="tech" className="py-28 bg-[#070b14]">
         <div className="container mx-auto px-6 max-w-5xl text-center">
-          <h2 className="text-3xl font-extrabold text-white mb-4">{t('dev_page.tech_title')}</h2>
-          <div className="w-10 h-1 bg-cyan-400 rounded-full mx-auto mb-10"></div>
+          <SectionHeader title={t('dev_page.tech_title')} />
           <div className="flex flex-wrap justify-center gap-6 md:gap-8 items-start">
             {techStack.map((tech, idx) => (
               <div key={idx} className="flex flex-col items-center gap-2.5 group">

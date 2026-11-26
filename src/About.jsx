@@ -1,4 +1,4 @@
-import React from 'react';
+import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import Navbar from './layouts/Navbar';
 import Footer from './layouts/Footer';
@@ -8,11 +8,68 @@ import Robot2 from './layouts/Robot2';
 
 import flavoryLogo from './assets/logos/flavory-logo.png';
 import keyFlavoryLogo from './assets/logos/keyflavory-logo.png';
-import isrsLogo from './assets/logos/isrs-logo.jpg';
-import vixaticLogo from './assets/logos/vixatic-logo.jpg';
 import mineLoveLogo from './assets/logos/minelove-logo.png';
 import peNoteLogo from './assets/logos/penote-logo.png';
 import jexelLogo from './assets/logos/jexel-logo.jpg';
+
+// --- KOMPONEN BANTU (bahasa visual sama dengan halaman utama) ---
+const CHAMFER_SM = 'polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px)';
+
+function GlowDivider() {
+  return (
+    <>
+      <div className="hidden md:block w-[2px] bg-cyan-400 shadow-[0_0_15px_#22d3ee,0_0_30px_#22d3ee] rounded-full"></div>
+      <div className="md:hidden h-[2px] w-full bg-cyan-400 shadow-[0_0_15px_#22d3ee,0_0_30px_#22d3ee] rounded-full"></div>
+    </>
+  );
+}
+
+function Marker() {
+  return <span className="mt-0.5 text-cyan-400 font-bold drop-shadow-[0_0_8px_rgba(34,211,238,0.8)] whitespace-nowrap">&lt;-&gt;</span>;
+}
+
+function Division({ div }) {
+  const { t } = useTranslation();
+  return (
+    <>
+      <h3 className="text-2xl font-bold text-white mb-4 tracking-wide text-center md:text-left">{t(div.titleKey)}</h3>
+
+      {div.descKey && (
+        <p className="text-slate-300 leading-relaxed mb-4 text-justify hyphens-auto">{t(div.descKey)}</p>
+      )}
+      {div.desc2Key && (
+        <p className="text-slate-300 leading-relaxed mb-4 text-justify hyphens-auto">{t(div.desc2Key)}</p>
+      )}
+
+      {div.items && (
+        <ul className="mt-6">
+          {div.items.map((item) => (
+            <li key={item.name} className="py-5 border-b border-cyan-500/10 first:border-t">
+              <div className="flex items-center gap-3 mb-2">
+                {item.logo && <img src={item.logo} alt={item.name} className="w-8 h-8 object-contain" />}
+                <span className="font-bold text-lg text-white tracking-wide">{item.name}</span>
+              </div>
+              <p className="text-slate-300 leading-relaxed text-justify hyphens-auto">{t(item.descKey)}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {div.techStack && (
+        <ul className="mt-6 space-y-4">
+          {div.techStack.map((tech) => (
+            <li key={tech.catKey} className="flex items-start gap-4">
+              <Marker />
+              <span className="text-slate-300">
+                <strong className="text-white">{t(tech.catKey)}:</strong> {tech.tools}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
 
 export default function About() {
   const { t } = useTranslation();
@@ -20,16 +77,13 @@ export default function About() {
   const divisions = [
     {
       titleKey: 'about_page.div1_title',
-      icon: 'fas fa-cloud',
       items: [
         { name: 'Flavory.id', logo: flavoryLogo, descKey: 'about_page.div1_flavory_desc' },
         { name: 'Key.Flavory.id', logo: keyFlavoryLogo, descKey: 'about_page.div1_keyflavory_desc' },
-        { name: 'ISRS', logo: isrsLogo, descKey: 'about_page.div1_isrs_desc' },
       ],
     },
     {
       titleKey: 'about_page.div2_title',
-      icon: 'fas fa-code',
       descKey: 'about_page.div2_desc',
       techStack: [
         { catKey: 'about_page.div2_frontend', tools: 'React.js, Vue.js, Next.js, HTML, CSS, Vanilla JS, TypeScript' },
@@ -40,13 +94,11 @@ export default function About() {
     },
     {
       titleKey: 'about_page.div3_title',
-      icon: 'fas fa-tools',
       descKey: 'about_page.div3_desc',
       desc2Key: 'about_page.div3_desc2',
     },
     {
       titleKey: 'about_page.div4_title',
-      icon: 'fas fa-gamepad',
       items: [
         { name: 'MineLove', logo: mineLoveLogo, descKey: 'about_page.div4_minelove_desc', link: 'minelove.libix.tech' },
         { name: 'PeNote', logo: peNoteLogo, descKey: 'about_page.div4_penote_desc', link: 'penote.libix.tech' },
@@ -55,13 +107,11 @@ export default function About() {
     },
     {
       titleKey: 'about_page.div5_title',
-      icon: 'fas fa-brain',
       items: [
         {
-          name: 'VIXATIC',
-          logo: vixaticLogo,
-          descKey: 'about_page.div5_vixatic_desc',
-          customColor: 'text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-blue-500',
+          name: 'FlavoryAI',
+          logo: flavoryLogo,
+          descKey: 'about_page.div5_flavoryai_desc',
         },
       ],
     },
@@ -127,144 +177,99 @@ export default function About() {
       </section>
 
       {/* PROFIL */}
-      <section className="py-20 bg-[#0a0f1d] border-b border-cyan-500/10">
-        <div className="container mx-auto px-6 max-w-5xl">
-          <div className="relative p-8 md:p-12">
-            <div className="absolute top-0 left-0 w-20 h-[2px] bg-cyan-400 shadow-[0_0_10px_#22d3ee]"></div>
-            <div className="absolute top-0 left-0 w-[2px] h-20 bg-cyan-400 shadow-[0_0_10px_#22d3ee]"></div>
-            <div className="absolute bottom-0 right-0 w-20 h-[2px] bg-cyan-400 shadow-[0_0_10px_#22d3ee]"></div>
-            <div className="absolute bottom-0 right-0 w-[2px] h-20 bg-cyan-400 shadow-[0_0_10px_#22d3ee]"></div>
-            <div className="absolute top-0 right-0 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <section id="profil" className="py-28 bg-[#0a0f1d] border-b border-cyan-500/10">
+        <div className="container mx-auto px-6 max-w-6xl">
+          <div className="flex flex-col items-center text-center mb-16">
+            <div className="inline-flex flex-col items-center mb-3">
+              <span className="text-cyan-400 text-xs font-bold tracking-widest uppercase">{t('about_page.founded_label')}</span>
+              <svg className="w-12 h-2 text-cyan-400 mt-1" viewBox="0 0 40 10" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M 0 0 L 20 8 L 40 0" />
+              </svg>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-extrabold mb-5 leading-tight">
+              <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">{t('about_page.founded_date')}</span>
+            </h2>
+            <div className="w-12 h-1 bg-cyan-400 rounded-full mb-6 shadow-[0_0_10px_#22d3ee]"></div>
+            <p className="text-slate-400 max-w-2xl leading-relaxed">{t('about_page.b2b')}</p>
+          </div>
 
-            <div className="flex flex-col md:flex-row items-center justify-between gap-8 mb-8 relative z-10">
-              <div>
-                <span className="text-cyan-400 font-semibold text-sm tracking-widest uppercase">{t('about_page.founded_label')}</span>
-                <h2 className="text-3xl font-bold text-white mt-1">{t('about_page.founded_date')}</h2>
-              </div>
-              <div className="relative text-cyan-300 text-sm font-medium pb-2 inline-block">
-                {t('about_page.b2b')}
-                <div className="absolute bottom-0 left-0 w-full h-[2px] bg-cyan-400 shadow-[0_0_10px_#22d3ee]"></div>
-              </div>
+          <div className="flex flex-col md:flex-row gap-10 md:gap-0 justify-between items-stretch">
+            <div className="flex-1 md:pr-12 space-y-6">
+              <p className="text-slate-300 leading-relaxed text-justify hyphens-auto">
+                <strong className="text-white">LIBIX</strong> {t('about_page.p1')}
+              </p>
+              <p className="text-slate-300 leading-relaxed text-justify hyphens-auto">{t('about_page.p2')}</p>
             </div>
 
-            <p className="text-slate-300 leading-relaxed text-justify hyphens-auto mb-6 relative z-10">
-              <strong>LIBIX</strong> {t('about_page.p1')}
-            </p>
-            <p className="text-slate-300 leading-relaxed text-justify hyphens-auto mb-6 relative z-10">{t('about_page.p2')}</p>
-            <p className="text-slate-300 leading-relaxed text-justify hyphens-auto mb-6 relative z-10">{t('about_page.p3')}</p>
-            <p className="text-slate-300 leading-relaxed text-justify hyphens-auto relative z-10">
-              {t('about_page.p4')}
-            </p>
+            <GlowDivider />
+
+            <div className="flex-1 md:pl-12 space-y-6">
+              <p className="text-slate-300 leading-relaxed text-justify hyphens-auto">{t('about_page.p3')}</p>
+              <p className="text-slate-300 leading-relaxed text-justify hyphens-auto">{t('about_page.p4')}</p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* DIVISI */}
-      <section className="py-24 bg-[#070b14] border-b border-cyan-500/10">
+      <section id="divisi" className="py-28 bg-[#070b14] border-b border-cyan-500/10">
         <div className="container mx-auto px-6 max-w-6xl">
-          <div className="text-center mb-16">
+          <div className="flex flex-col items-center text-center mb-16">
             <div className="inline-flex flex-col items-center mb-3">
               <span className="text-cyan-400 text-xs font-bold tracking-widest uppercase">{t('about_page.ecosystem_label')}</span>
               <svg className="w-12 h-2 text-cyan-400 mt-1" viewBox="0 0 40 10" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M 0 0 L 20 8 L 40 0" />
               </svg>
             </div>
-            <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-4">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-5 leading-tight">
               {t('about_page.ecosystem_title_pre')} <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">{t('about_page.ecosystem_title_highlight')}</span>
             </h2>
-            <div className="w-12 h-1 bg-cyan-400 rounded-full mx-auto shadow-[0_0_10px_#22d3ee]"></div>
+            <div className="w-12 h-1 bg-cyan-400 rounded-full shadow-[0_0_10px_#22d3ee]"></div>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-12">
-            {divisions.map((div, idx) => (
-              <div
-                key={idx}
-                className={`relative py-2 flex flex-col justify-start ${
-                  idx === 4
-                    ? 'md:col-span-2 border-t-[2px] border-cyan-400 pt-8 mt-4'
-                    : 'border-l-[2px] border-cyan-400 pl-6 md:pl-8'
-                }`}
-              >
-                <div className="relative z-10">
-                  <div className="flex items-center gap-4 mb-6">
-                    <i className={`${div.icon} text-3xl text-cyan-400 drop-shadow-[0_0_8px_rgba(34,211,238,0.6)]`}></i>
-                    <h3 className="text-xl md:text-2xl font-bold text-white tracking-wide">{t(div.titleKey)}</h3>
-                  </div>
-
-                  {div.descKey && (
-                    <p className="text-slate-300 text-sm leading-relaxed mb-4 text-justify hyphens-auto">{t(div.descKey)}</p>
-                  )}
-                  {div.desc2Key && (
-                    <p className="text-slate-300 text-sm leading-relaxed mb-4 text-justify hyphens-auto">{t(div.desc2Key)}</p>
-                  )}
-
-                  {div.items && (
-                    <div className="space-y-6 mt-6">
-                      {div.items.map((item, itemIdx) => (
-                        <div key={itemIdx} className="relative pb-6 border-b border-slate-800/80 last:border-0 last:pb-0">
-                          <div className="pr-6">
-                            <div className="flex items-center justify-between mb-2">
-                              <div className="flex items-center gap-3">
-                                {item.logo && (
-                                  <img
-                                    src={item.logo}
-                                    alt={item.name}
-                                    className="w-8 h-8 rounded-lg object-cover border border-cyan-500/30 shadow-[0_0_8px_rgba(6,182,212,0.3)]"
-                                  />
-                                )}
-                                <span className={`font-bold text-lg tracking-wide ${item.customColor ? item.customColor : 'text-cyan-300'}`}>
-                                  {item.name}
-                                </span>
-                              </div>
-                            </div>
-                            <p className="text-slate-400 text-sm leading-relaxed">{t(item.descKey)}</p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  {div.techStack && (
-                    <div className="space-y-3 mt-6 relative pb-2">
-                      <div className="pr-6 pt-2">
-                        {div.techStack.map((tech, techIdx) => (
-                          <div key={techIdx} className="text-sm border-b border-slate-800/60 pb-2 mb-2 last:border-0 last:pb-0 last:mb-0">
-                            <span className="text-cyan-400 font-medium">{t(tech.catKey)}: </span>
-                            <span className="text-slate-300">{tech.tools}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+          {[[0, 1], [2, 3], [4]].map((row, ri) => (
+            <div
+              key={ri}
+              className={`flex flex-col md:flex-row gap-10 md:gap-0 items-stretch ${ri > 0 ? 'border-t border-cyan-500/10 pt-14 mt-14' : ''}`}
+            >
+              {row.length === 1 ? (
+                <div className="flex-1 max-w-3xl mx-auto w-full">
+                  <Division div={divisions[row[0]]} />
                 </div>
-              </div>
-            ))}
-          </div>
+              ) : (
+                row.map((di, ci) => (
+                  <Fragment key={di}>
+                    {ci > 0 && <GlowDivider />}
+                    <div className={`flex-1 ${ci === 0 ? 'md:pr-12' : 'md:pl-12'}`}>
+                      <Division div={divisions[di]} />
+                    </div>
+                  </Fragment>
+                ))
+              )}
+            </div>
+          ))}
         </div>
       </section>
 
       {/* PENUTUP */}
-      <section className="py-20 bg-[#0a0f1d] relative">
-        <div className="container mx-auto px-6 max-w-4xl text-center">
-          <div className="relative p-8 md:p-12">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
-            <div className="relative z-10">
-              <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
-                {t('about_page.price_title')} <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">{t('about_page.price_highlight')}</span>
-              </h3>
-              <p className="text-slate-300 text-base md:text-lg leading-relaxed mb-8 max-w-2xl mx-auto">
-                {t('about_page.price_desc')}
-              </p>
-              <a
-                href="https://wa.me/6286797574754"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold px-8 py-3.5 rounded-full shadow-[0_0_20px_rgba(6,182,212,0.4)] transition-all duration-300 hover:-translate-y-0.5"
-              >
-                <i className="fab fa-whatsapp text-lg"></i>
-                {t('about_page.price_btn')}
-              </a>
-            </div>
+      <section id="penutup" className="py-28 bg-[#0a0f1d]">
+        <div className="container mx-auto px-6 max-w-4xl flex flex-col items-center text-center">
+          <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-5 leading-tight">
+            {t('about_page.price_title')} <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">{t('about_page.price_highlight')}</span>
+          </h2>
+          <div className="w-12 h-1 bg-cyan-400 rounded-full mb-6 shadow-[0_0_10px_#22d3ee]"></div>
+          <p className="text-slate-300 text-lg leading-relaxed mb-10 max-w-2xl">{t('about_page.price_desc')}</p>
+          <div style={{ filter: 'drop-shadow(0 0 10px rgba(34,211,238,0.55))' }}>
+            <a
+              href="https://wa.me/6286797574754"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-3 bg-cyan-400 hover:bg-white text-[#070b14] font-bold px-10 py-4 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+              style={{ clipPath: CHAMFER_SM }}
+            >
+              <i className="fab fa-whatsapp text-xl"></i>
+              {t('about_page.price_btn')}
+            </a>
           </div>
         </div>
       </section>
