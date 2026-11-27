@@ -1,65 +1,97 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { createPortal } from 'react-dom';
-import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
-import Loading from './layouts/Loading';
-import RobotError, { ErrorBoundary } from './layouts/Robot-Error';
-import Navbar from './layouts/Navbar';
-import Footer from './layouts/Footer';
-import Wa from './layouts/Wa';
-import Robot1 from './layouts/Robot1';
-import Robot2 from './layouts/Robot2';
-import About from './About';
-import Faq from './Faq';
-import PrivacyPolicy from './Privacy-Policy';
-import TermsConditions from './Terms-Conditons';
-import Saas from './Product/Saas';
-import Development from './Product/Development';
-import Maintenance from './Product/Maintenance';
-import AppAndGame from './Product/App-and-Game';
-import Ai from './Product/Ai';
-import BlogSection from './BlogSection';
-import Portofolio from './Portofolio';
-import { getLocalizedPath, getLocalizedPathForPath, LEGACY_PATHS, PAGE_PATHS } from './routing';
+import React, { useState, useEffect, useRef, useCallback } from "react";
+import { createPortal } from "react-dom";
+import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import Loading from "./layouts/Loading";
+import RobotError, { ErrorBoundary } from "./layouts/Robot-Error";
+import Navbar from "./layouts/Navbar";
+import Footer from "./layouts/Footer";
+import Wa from "./layouts/Wa";
+import Robot1 from "./layouts/Robot1";
+import Robot2 from "./layouts/Robot2";
+import About from "./About";
+import Faq from "./Faq";
+import PrivacyPolicy from "./Privacy-Policy";
+import TermsConditions from "./Terms-Conditons";
+import Saas from "./Product/Saas";
+import Development from "./Product/Development";
+import Maintenance from "./Product/Maintenance";
+import AppAndGame from "./Product/App-and-Game";
+import Ai from "./Product/Ai";
+import BlogSection from "./BlogSection";
+import Portofolio from "./Portofolio";
+import {
+  getLocalizedPath,
+  getLocalizedPathForPath,
+  LEGACY_PATHS,
+  PAGE_PATHS,
+} from "./routing";
 
-// --- DATA STATIS ---
 const techStack = [
-  { name: 'HTML', icon: 'devicon-html5-plain colored' },
-  { name: 'CSS', icon: 'devicon-css3-plain colored' },
-  { name: 'JavaScript', icon: 'devicon-javascript-plain colored' },
-  { name: 'TypeScript', icon: 'devicon-typescript-plain colored' },
-  { name: 'Node.JS', icon: 'devicon-nodejs-plain colored' },
-  { name: 'Go', icon: 'devicon-go-original-wordmark colored' },
-  { name: 'PHP', icon: 'devicon-php-plain colored' },
-  { name: 'MySQL', icon: 'devicon-mysql-plain colored' },
-  { name: 'PostgreSQL', icon: 'devicon-postgresql-plain colored' },
-  { name: 'Python', icon: 'devicon-python-plain colored' },
-  { name: 'Dart', icon: 'devicon-dart-plain colored' },
-  { name: 'Laravel', icon: 'devicon-laravel-original colored' },
-  { name: 'Next.JS', icon: 'devicon-nextjs-plain text-slate-300' },
-  { name: 'React.JS', icon: 'devicon-react-original colored' },
-  { name: 'Vue.JS', icon: 'devicon-vuejs-plain colored' },
-  { name: 'Flask', icon: 'devicon-flask-original text-slate-300' },
-  { name: 'Svelte', icon: 'devicon-svelte-plain colored' },
-  { name: 'Redis', icon: 'devicon-redis-plain colored' },
-  { name: 'Flutter', icon: 'devicon-flutter-plain colored' },
-  { name: 'Java', icon: 'devicon-java-plain colored' },
-  { name: 'Spring Boot', icon: 'devicon-spring-plain colored' },
-  { name: 'C++', icon: 'devicon-cplusplus-plain colored' },
-  { name: 'Qt', icon: 'devicon-qt-original colored' },
+  { name: "HTML", icon: "devicon-html5-plain colored" },
+  { name: "CSS", icon: "devicon-css3-plain colored" },
+  { name: "JavaScript", icon: "devicon-javascript-plain colored" },
+  { name: "TypeScript", icon: "devicon-typescript-plain colored" },
+  { name: "Node.JS", icon: "devicon-nodejs-plain colored" },
+  { name: "Go", icon: "devicon-go-original-wordmark colored" },
+  { name: "PHP", icon: "devicon-php-plain colored" },
+  { name: "MySQL", icon: "devicon-mysql-plain colored" },
+  { name: "PostgreSQL", icon: "devicon-postgresql-plain colored" },
+  { name: "Python", icon: "devicon-python-plain colored" },
+  { name: "Dart", icon: "devicon-dart-plain colored" },
+  { name: "Laravel", icon: "devicon-laravel-original colored" },
+  { name: "Next.JS", icon: "devicon-nextjs-plain text-slate-300" },
+  { name: "React.JS", icon: "devicon-react-original colored" },
+  { name: "Vue.JS", icon: "devicon-vuejs-plain colored" },
+  { name: "Flask", icon: "devicon-flask-original text-slate-300" },
+  { name: "Svelte", icon: "devicon-svelte-plain colored" },
+  { name: "Redis", icon: "devicon-redis-plain colored" },
+  { name: "Flutter", icon: "devicon-flutter-plain colored" },
+  { name: "Java", icon: "devicon-java-plain colored" },
+  { name: "Spring Boot", icon: "devicon-spring-plain colored" },
+  { name: "C++", icon: "devicon-cplusplus-plain colored" },
+  { name: "Qt", icon: "devicon-qt-original colored" },
 ];
 
 const completedProjects = [
-  { image: '/preview/POS(Point_Of_Sale).webp', titleKey: 'klien.project_pos' },
-  { image: '/preview/booking-hotel-atau-penginapan.webp', titleKey: 'klien.project_hotel' },
-  { image: '/preview/grafik-dan-manajemen-bisnis.webp', titleKey: 'klien.project_analytics' },
-  { image: '/preview/manajemen-operasional-pendidikan-dan-absensi-sekolah.webp', titleKey: 'klien.project_school' },
-  { image: '/preview/manajemen-operasional-pendidikan-pondok-pesantren.webp', titleKey: 'klien.project_pesantren' },
-  { image: '/preview/pengelolaan-stok-gudang-perusahaan-material.webp', titleKey: 'klien.project_inventory' },
-  { image: '/preview/platform-e-commerce.webp', titleKey: 'klien.project_ecommerce' },
-  { image: '/preview/platform-manajemen-tim.webp', titleKey: 'klien.project_team' },
-  { image: '/preview/platform-penyewaan-alat-atau-barang.webp', titleKey: 'klien.project_rental' },
-  { image: '/preview/situs-blog-dan-artikel.webp', titleKey: 'klien.project_blog' },
+  { image: "/preview/POS(Point_Of_Sale).webp", titleKey: "klien.project_pos" },
+  {
+    image: "/preview/booking-hotel-atau-penginapan.webp",
+    titleKey: "klien.project_hotel",
+  },
+  {
+    image: "/preview/grafik-dan-manajemen-bisnis.webp",
+    titleKey: "klien.project_analytics",
+  },
+  {
+    image: "/preview/manajemen-operasional-pendidikan-dan-absensi-sekolah.webp",
+    titleKey: "klien.project_school",
+  },
+  {
+    image: "/preview/manajemen-operasional-pendidikan-pondok-pesantren.webp",
+    titleKey: "klien.project_pesantren",
+  },
+  {
+    image: "/preview/pengelolaan-stok-gudang-perusahaan-material.webp",
+    titleKey: "klien.project_inventory",
+  },
+  {
+    image: "/preview/platform-e-commerce.webp",
+    titleKey: "klien.project_ecommerce",
+  },
+  {
+    image: "/preview/platform-manajemen-tim.webp",
+    titleKey: "klien.project_team",
+  },
+  {
+    image: "/preview/platform-penyewaan-alat-atau-barang.webp",
+    titleKey: "klien.project_rental",
+  },
+  {
+    image: "/preview/situs-blog-dan-artikel.webp",
+    titleKey: "klien.project_blog",
+  },
+  { image: "/preview/chatbot-AI.webp", titleKey: "klien.project_chatbot" },
 ];
 
 const PAGE_COMPONENTS = {
@@ -74,40 +106,35 @@ const PAGE_COMPONENTS = {
   ai: Ai,
 };
 
-// --- KOMPONEN UTAMA ---
 export default function App() {
   const location = useLocation();
   const navigate = useNavigate();
   const { i18n: activeI18n } = useTranslation();
-
-  // --- Loading state ---
-  // appReady: false hanya saat pertama kali visit (geo-detection, hanya 1x selamanya)
-  const [appReady, setAppReady] = useState(() => !!sessionStorage.getItem('libix_geo_done'));
-
-  // pageLoading: HANYA aktif saat berpindah antar route (bukan saat mount pertama / reload)
+  const [appReady, setAppReady] = useState(
+    () => !!sessionStorage.getItem("libix_geo_done"),
+  );
   const [pageLoading, setPageLoading] = useState(false);
-  const prevPath = useRef(location.pathname); // diinit dengan path saat ini, bukan null
+  const prevPath = useRef(location.pathname);
 
-  // Polling geo: hanya aktif saat pertama kali visit (appReady masih false)
   useEffect(() => {
     if (appReady) return;
     const interval = setInterval(() => {
-      if (sessionStorage.getItem('libix_geo_done')) {
+      if (sessionStorage.getItem("libix_geo_done")) {
         setAppReady(true);
         clearInterval(interval);
       }
     }, 80);
-    // Safety: 6 detik tetap lanjut
     const safety = setTimeout(() => {
       setAppReady(true);
-      sessionStorage.setItem('libix_geo_done', '1');
+      sessionStorage.setItem("libix_geo_done", "1");
       clearInterval(interval);
     }, 6000);
-    return () => { clearInterval(interval); clearTimeout(safety); };
+    return () => {
+      clearInterval(interval);
+      clearTimeout(safety);
+    };
   }, [appReady]);
 
-  // pageLoading: aktif HANYA saat berpindah route (prevPath berubah dari path yang sudah dikenal)
-  // Tidak aktif saat mount pertama karena prevPath diinit dengan path saat ini
   useEffect(() => {
     if (prevPath.current === location.pathname) return;
     prevPath.current = location.pathname;
@@ -119,7 +146,10 @@ export default function App() {
   useEffect(() => {
     if (!appReady || pageLoading) return;
 
-    const localizedPath = getLocalizedPathForPath(location.pathname, activeI18n.language);
+    const localizedPath = getLocalizedPathForPath(
+      location.pathname,
+      activeI18n.language,
+    );
     if (localizedPath !== location.pathname) {
       navigate(localizedPath, { replace: true });
     }
@@ -128,16 +158,16 @@ export default function App() {
   useEffect(() => {
     if (!appReady || pageLoading) return;
 
-    const sections = document.querySelectorAll('.font-sans section');
-    const directions = ['up', 'left', 'right', 'scale'];
+    const sections = document.querySelectorAll(".font-sans section");
+    const directions = ["up", "left", "right", "scale"];
 
     sections.forEach((section, index) => {
       section.dataset.scrollReveal = directions[index % directions.length];
     });
 
-    if (!('IntersectionObserver' in window)) {
+    if (!("IntersectionObserver" in window)) {
       sections.forEach((section) => {
-        section.dataset.scrollRevealed = 'true';
+        section.dataset.scrollRevealed = "true";
       });
       return () => {
         sections.forEach((section) => {
@@ -151,12 +181,12 @@ export default function App() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.dataset.scrollRevealed = 'true';
+            entry.target.dataset.scrollRevealed = "true";
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
     );
 
     sections.forEach((section) => observer.observe(section));
@@ -170,9 +200,6 @@ export default function App() {
     };
   }, [appReady, location.pathname, pageLoading]);
 
-  // Tampilkan loading saat geo belum selesai (hanya visit pertama)
-  // ATAU saat transisi halaman (selalu, termasuk reload)
-  // Dua kondisi ini independen dan tidak saling menunggu
   if (!appReady || pageLoading) return <Loading />;
 
   return (
@@ -181,24 +208,34 @@ export default function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/portofolio" element={<Portofolio />} />
         {Object.entries(PAGE_COMPONENTS).flatMap(([page, Component]) => [
-          <Route key={`${page}-id`} path={PAGE_PATHS[page].id} element={<Component />} />,
-          <Route key={`${page}-en`} path={PAGE_PATHS[page].en} element={<Component />} />,
+          <Route
+            key={`${page}-id`}
+            path={PAGE_PATHS[page].id}
+            element={<Component />}
+          />,
+          <Route
+            key={`${page}-en`}
+            path={PAGE_PATHS[page].en}
+            element={<Component />}
+          />,
         ])}
         {Object.entries(LEGACY_PATHS).map(([path, page]) => {
           const Component = PAGE_COMPONENTS[page];
-          return <Route key={`legacy-${path}`} path={path} element={<Component />} />;
+          return (
+            <Route key={`legacy-${path}`} path={path} element={<Component />} />
+          );
         })}
-        {/* 404 — semua route yang tidak dikenal */}
-        <Route path="*" element={<RobotError code={404} detail={location.pathname} />} />
+        {/* 404 - semua route yang tidak dikenal */}
+        <Route
+          path="*"
+          element={<RobotError code={404} detail={location.pathname} />}
+        />
       </Routes>
     </>
   );
 }
 
-// --- ANGKA BERJALAN (0 → end) ---
-// Mulai saat angka terlihat di layar (sekali saja). Lebar dikunci sesuai angka akhir
-// supaya judul tidak bergeser selama menghitung.
-function CountUp({ end, suffix = '', duration = 1800, className = '' }) {
+function CountUp({ end, suffix = "", duration = 1800, className = "" }) {
   const ref = useRef(null);
   const [value, setValue] = useState(0);
 
@@ -206,8 +243,10 @@ function CountUp({ end, suffix = '', duration = 1800, className = '' }) {
     const el = ref.current;
     if (!el) return undefined;
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || !('IntersectionObserver' in window)) {
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (reduced || !("IntersectionObserver" in window)) {
       setValue(end);
       return undefined;
     }
@@ -217,7 +256,7 @@ function CountUp({ end, suffix = '', duration = 1800, className = '' }) {
       const start = performance.now();
       const tick = (now) => {
         const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic: cepat di awal, melambat di akhir
+        const eased = 1 - Math.pow(1 - progress, 3);
         setValue(Math.round(end * eased));
         if (progress < 1) raf = requestAnimationFrame(tick);
       };
@@ -231,7 +270,7 @@ function CountUp({ end, suffix = '', duration = 1800, className = '' }) {
           run();
         }
       },
-      { threshold: 0.6 }
+      { threshold: 0.6 },
     );
     observer.observe(el);
 
@@ -242,25 +281,39 @@ function CountUp({ end, suffix = '', duration = 1800, className = '' }) {
   }, [end, duration]);
 
   return (
-    <span ref={ref} className={`relative inline-block tabular-nums ${className}`}>
-      <span className="sr-only">{end}{suffix}</span>
-      <span className="invisible" aria-hidden="true">{end}{suffix}</span>
-      <span className="absolute inset-0 text-left" aria-hidden="true">{value}{suffix}</span>
+    <span
+      ref={ref}
+      className={`relative inline-block tabular-nums ${className}`}
+    >
+      <span className="sr-only">
+        {end}
+        {suffix}
+      </span>
+      <span className="invisible" aria-hidden="true">
+        {end}
+        {suffix}
+      </span>
+      <span className="absolute inset-0 text-left" aria-hidden="true">
+        {value}
+        {suffix}
+      </span>
     </span>
   );
 }
 
-// --- SLIDER PROYEK (animasi geser antar gambar + modal perbesar gambar) ---
-const CHAMFER_LG = 'polygon(24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%, 0 24px)';
-const CHAMFER_XS = 'polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px)';
-const FRAME_GRADIENT = 'linear-gradient(90deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) top/100% 2px no-repeat,linear-gradient(90deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) bottom/100% 2px no-repeat,linear-gradient(180deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) left/2px 100% no-repeat,linear-gradient(180deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) right/2px 100% no-repeat';
+const CHAMFER_LG =
+  "polygon(24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%, 0 24px)";
+const CHAMFER_XS =
+  "polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px)";
+const FRAME_GRADIENT =
+  "linear-gradient(90deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) top/100% 2px no-repeat,linear-gradient(90deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) bottom/100% 2px no-repeat,linear-gradient(180deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) left/2px 100% no-repeat,linear-gradient(180deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) right/2px 100% no-repeat";
 const SLIDE_MS = 700;
 
 function SliderArrow({ side, label, onClick, icon }) {
   return (
     <div
-      className={`absolute top-1/2 -translate-y-1/2 z-10 ${side === 'left' ? 'left-3 md:left-6' : 'right-3 md:right-6'}`}
-      style={{ filter: 'drop-shadow(0 0 8px rgba(34,211,238,0.45))' }}
+      className={`absolute top-1/2 -translate-y-1/2 z-10 ${side === "left" ? "left-3 md:left-6" : "right-3 md:right-6"}`}
+      style={{ filter: "drop-shadow(0 0 8px rgba(34,211,238,0.45))" }}
     >
       <button
         type="button"
@@ -275,44 +328,66 @@ function SliderArrow({ side, label, onClick, icon }) {
   );
 }
 
-// Modal gambar penuh. Dirender lewat portal ke <body> karena section induk punya
-// transform (efek scroll-reveal) yang akan merusak position: fixed.
 function ProjectLightbox({
-  slide, total, title, labels, renderSlide, enterCls, leaveCls,
-  step, onClose, onTouchStart, onTouchEnd,
+  slide,
+  total,
+  title,
+  labels,
+  renderSlide,
+  enterCls,
+  leaveCls,
+  step,
+  onClose,
+  onTouchStart,
+  onTouchEnd,
 }) {
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
 
-  // Fokus masuk ke modal, kunci scroll body, lalu kembalikan keduanya saat ditutup
   useEffect(() => {
     const previouslyFocused = document.activeElement;
     const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = "hidden";
     closeRef.current?.focus();
     return () => {
       document.body.style.overflow = previousOverflow;
-      if (previouslyFocused && previouslyFocused.focus) previouslyFocused.focus();
+      if (previouslyFocused && previouslyFocused.focus)
+        previouslyFocused.focus();
     };
   }, []);
 
-  // Keyboard: Escape = tutup, panah = pindah, Tab = tetap di dalam modal
   useEffect(() => {
     const handleKey = (e) => {
-      if (e.key === 'Escape') { onClose(); return; }
-      if (e.key === 'ArrowRight') { step(1); return; }
-      if (e.key === 'ArrowLeft') { step(-1); return; }
-      if (e.key === 'Tab' && dialogRef.current) {
-        const focusable = dialogRef.current.querySelectorAll('button:not([disabled])');
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (e.key === "ArrowRight") {
+        step(1);
+        return;
+      }
+      if (e.key === "ArrowLeft") {
+        step(-1);
+        return;
+      }
+      if (e.key === "Tab" && dialogRef.current) {
+        const focusable = dialogRef.current.querySelectorAll(
+          "button:not([disabled])",
+        );
         if (!focusable.length) return;
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
-    document.addEventListener('keydown', handleKey);
-    return () => document.removeEventListener('keydown', handleKey);
+    document.addEventListener("keydown", handleKey);
+    return () => document.removeEventListener("keydown", handleKey);
   }, [onClose, step]);
 
   return (
@@ -323,10 +398,16 @@ function ProjectLightbox({
       aria-label={title}
       className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8"
     >
-      <div className="pj-backdrop absolute inset-0 bg-black/85 backdrop-blur-sm" onClick={onClose}></div>
+      <div
+        className="pj-backdrop absolute inset-0 bg-black/85 backdrop-blur-sm"
+        onClick={onClose}
+      ></div>
 
       <div className="pj-modal relative z-10 w-full">
-        <div className="mx-auto" style={{ width: 'min(100%, calc(76vh * 16 / 9))' }}>
+        <div
+          className="mx-auto"
+          style={{ width: "min(100%, calc(76vh * 16 / 9))" }}
+        >
           {/* Header: judul, counter, tombol tutup */}
           <div className="flex items-center gap-4 mb-4">
             <h4
@@ -337,9 +418,13 @@ function ProjectLightbox({
               {title}
             </h4>
             <span className="text-cyan-400 text-sm font-bold tabular-nums drop-shadow-[0_0_8px_rgba(34,211,238,0.6)] flex-shrink-0">
-              {String(slide.current + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+              {String(slide.current + 1).padStart(2, "0")} /{" "}
+              {String(total).padStart(2, "0")}
             </span>
-            <div className="flex-shrink-0" style={{ filter: 'drop-shadow(0 0 8px rgba(34,211,238,0.45))' }}>
+            <div
+              className="flex-shrink-0"
+              style={{ filter: "drop-shadow(0 0 8px rgba(34,211,238,0.45))" }}
+            >
               <button
                 ref={closeRef}
                 type="button"
@@ -354,7 +439,7 @@ function ProjectLightbox({
           </div>
 
           {/* Frame neon + gambar */}
-          <div style={{ filter: 'drop-shadow(0 0 20px rgba(29,78,216,0.55))' }}>
+          <div style={{ filter: "drop-shadow(0 0 20px rgba(29,78,216,0.55))" }}>
             <div className="relative">
               <div
                 className="absolute inset-0 pointer-events-none z-20"
@@ -369,8 +454,18 @@ function ProjectLightbox({
               >
                 {slide.prev !== null && renderSlide(slide.prev, leaveCls)}
                 {renderSlide(slide.current, enterCls)}
-                <SliderArrow side="left" label={labels.prev} icon="fa-chevron-left" onClick={() => step(-1)} />
-                <SliderArrow side="right" label={labels.next} icon="fa-chevron-right" onClick={() => step(1)} />
+                <SliderArrow
+                  side="left"
+                  label={labels.prev}
+                  icon="fa-chevron-left"
+                  onClick={() => step(-1)}
+                />
+                <SliderArrow
+                  side="right"
+                  label={labels.next}
+                  icon="fa-chevron-right"
+                  onClick={() => step(1)}
+                />
               </div>
             </div>
           </div>
@@ -383,54 +478,75 @@ function ProjectLightbox({
 function ProjectSlider() {
   const { t, i18n } = useTranslation();
   const total = completedProjects.length;
-  const isId = i18n.language?.startsWith('id');
-
-  // Label baru (klien.zoom_project, klien.close_preview) punya fallback bawaan,
-  // jadi tetap tampil benar walau belum ditambahkan ke file terjemahan.
+  const isId = i18n.language?.startsWith("id");
   const labels = {
-    prev: t('klien.previous_project'),
-    next: t('klien.next_project'),
-    zoom: t('klien.zoom_project', { defaultValue: isId ? 'Perbesar gambar' : 'Enlarge image' }),
-    close: t('klien.close_preview', { defaultValue: isId ? 'Tutup' : 'Close' }),
+    prev: t("klien.previous_project"),
+    next: t("klien.next_project"),
+    zoom: t("klien.zoom_project", {
+      defaultValue: isId ? "Perbesar gambar" : "Enlarge image",
+    }),
+    close: t("klien.close_preview", { defaultValue: isId ? "Tutup" : "Close" }),
   };
 
-  // current = slide yang tampil, prev = slide yang sedang keluar (null saat diam),
-  // dir = arah geser (1 = maju / masuk dari kanan, -1 = mundur / masuk dari kiri)
-  const [slide, setSlide] = useState({ current: 0, prev: null, dir: 1, moved: false });
+  const [slide, setSlide] = useState({
+    current: 0,
+    prev: null,
+    dir: 1,
+    moved: false,
+  });
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const pausedRef = useRef(false);
   const touchX = useRef(null);
   const swipedRef = useRef(false);
-
-  // Klik saat animasi masih berjalan diabaikan supaya geserannya selalu mulus
-  const step = useCallback((dir) => setSlide((s) => (
-    s.prev !== null ? s : { current: (s.current + dir + total) % total, prev: s.current, dir, moved: true }
-  )), [total]);
-  const jump = (i) => setSlide((s) => (
-    s.prev !== null || i === s.current ? s : { current: i, prev: s.current, dir: i > s.current ? 1 : -1, moved: true }
-  ));
+  const step = useCallback(
+    (dir) =>
+      setSlide((s) =>
+        s.prev !== null
+          ? s
+          : {
+              current: (s.current + dir + total) % total,
+              prev: s.current,
+              dir,
+              moved: true,
+            },
+      ),
+    [total],
+  );
+  const jump = (i) =>
+    setSlide((s) =>
+      s.prev !== null || i === s.current
+        ? s
+        : {
+            current: i,
+            prev: s.current,
+            dir: i > s.current ? 1 : -1,
+            moved: true,
+          },
+    );
   const closeLightbox = useCallback(() => setLightboxOpen(false), []);
 
-  // Hapus slide lama setelah animasi selesai
   useEffect(() => {
     if (slide.prev === null) return undefined;
-    const timer = setTimeout(() => setSlide((s) => ({ ...s, prev: null })), SLIDE_MS + 50);
+    const timer = setTimeout(
+      () => setSlide((s) => ({ ...s, prev: null })),
+      SLIDE_MS + 50,
+    );
     return () => clearTimeout(timer);
   }, [slide.current, slide.prev]);
 
-  // Preload gambar tetangga agar tidak kosong saat bergeser masuk
   useEffect(() => {
-    [(slide.current + 1) % total, (slide.current - 1 + total) % total].forEach((i) => {
-      const img = new Image();
-      img.src = completedProjects[i].image;
-    });
+    [(slide.current + 1) % total, (slide.current - 1 + total) % total].forEach(
+      (i) => {
+        const img = new Image();
+        img.src = completedProjects[i].image;
+      },
+    );
   }, [slide.current, total]);
 
-  // Auto-play: berhenti saat di-hover/fokus, modal terbuka, tab tidak aktif,
-  // atau pengguna memilih reduced-motion
   useEffect(() => {
     if (lightboxOpen) return undefined;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return undefined;
     const timer = setInterval(() => {
       if (!pausedRef.current && !document.hidden) step(1);
     }, 4500);
@@ -445,17 +561,19 @@ function ProjectSlider() {
     if (touchX.current === null) return;
     const dx = e.changedTouches[0].clientX - touchX.current;
     touchX.current = null;
-    // Geseran > 10px tidak dihitung sebagai klik (agar swipe tidak membuka modal)
     if (Math.abs(dx) > 10) swipedRef.current = true;
     if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
   };
   const handleOpen = () => {
-    if (swipedRef.current) { swipedRef.current = false; return; }
+    if (swipedRef.current) {
+      swipedRef.current = false;
+      return;
+    }
     setLightboxOpen(true);
   };
 
-  const enterCls = slide.moved ? (slide.dir === 1 ? 'pj-in-r' : 'pj-in-l') : '';
-  const leaveCls = slide.dir === 1 ? 'pj-out-l' : 'pj-out-r';
+  const enterCls = slide.moved ? (slide.dir === 1 ? "pj-in-r" : "pj-in-l") : "";
+  const leaveCls = slide.dir === 1 ? "pj-out-l" : "pj-out-r";
   const active = completedProjects[slide.current];
 
   const renderSlide = (index, cls) => (
@@ -474,11 +592,19 @@ function ProjectSlider() {
       className="mx-auto max-w-5xl"
       role="region"
       aria-roledescription="carousel"
-      aria-label={t('klien.projects_title')}
-      onMouseEnter={() => { pausedRef.current = true; }}
-      onMouseLeave={() => { pausedRef.current = false; }}
-      onFocus={() => { pausedRef.current = true; }}
-      onBlur={() => { pausedRef.current = false; }}
+      aria-label={t("klien.projects_title")}
+      onMouseEnter={() => {
+        pausedRef.current = true;
+      }}
+      onMouseLeave={() => {
+        pausedRef.current = false;
+      }}
+      onFocus={() => {
+        pausedRef.current = true;
+      }}
+      onBlur={() => {
+        pausedRef.current = false;
+      }}
     >
       <style>{`
         @keyframes pjInR  { from{transform:translateX(100%)}  to{transform:translateX(0)} }
@@ -502,7 +628,7 @@ function ProjectSlider() {
       `}</style>
 
       {/* Frame neon chamfer, sama seperti panel hero */}
-      <div style={{ filter: 'drop-shadow(0 0 16px rgba(29,78,216,0.45))' }}>
+      <div style={{ filter: "drop-shadow(0 0 16px rgba(29,78,216,0.45))" }}>
         <div className="relative">
           <div
             className="absolute inset-0 pointer-events-none z-20"
@@ -536,8 +662,18 @@ function ProjectSlider() {
               <i className="fas fa-expand text-sm"></i>
             </div>
 
-            <SliderArrow side="left" label={labels.prev} icon="fa-chevron-left" onClick={() => step(-1)} />
-            <SliderArrow side="right" label={labels.next} icon="fa-chevron-right" onClick={() => step(1)} />
+            <SliderArrow
+              side="left"
+              label={labels.prev}
+              icon="fa-chevron-left"
+              onClick={() => step(-1)}
+            />
+            <SliderArrow
+              side="right"
+              label={labels.next}
+              icon="fa-chevron-right"
+              onClick={() => step(1)}
+            />
           </div>
         </div>
       </div>
@@ -551,7 +687,8 @@ function ProjectSlider() {
           {t(active.titleKey)}
         </h4>
         <span className="text-cyan-400 text-sm font-bold tabular-nums drop-shadow-[0_0_8px_rgba(34,211,238,0.6)]">
-          {String(slide.current + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+          {String(slide.current + 1).padStart(2, "0")} /{" "}
+          {String(total).padStart(2, "0")}
         </span>
       </div>
 
@@ -569,30 +706,31 @@ function ProjectSlider() {
             <span
               className={`block h-[3px] transition-all duration-300 ${
                 i === slide.current
-                  ? 'w-10 bg-cyan-400 shadow-[0_0_10px_#22d3ee]'
-                  : 'w-5 bg-slate-700 group-hover:bg-cyan-500/60'
+                  ? "w-10 bg-cyan-400 shadow-[0_0_10px_#22d3ee]"
+                  : "w-5 bg-slate-700 group-hover:bg-cyan-500/60"
               }`}
             ></span>
           </button>
         ))}
       </div>
 
-      {lightboxOpen && createPortal(
-        <ProjectLightbox
-          slide={slide}
-          total={total}
-          title={t(active.titleKey)}
-          labels={labels}
-          renderSlide={renderSlide}
-          enterCls={enterCls}
-          leaveCls={leaveCls}
-          step={step}
-          onClose={closeLightbox}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-        />,
-        document.body
-      )}
+      {lightboxOpen &&
+        createPortal(
+          <ProjectLightbox
+            slide={slide}
+            total={total}
+            title={t(active.titleKey)}
+            labels={labels}
+            renderSlide={renderSlide}
+            enterCls={enterCls}
+            leaveCls={leaveCls}
+            step={step}
+            onClose={closeLightbox}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          />,
+          document.body,
+        )}
     </div>
   );
 }
@@ -601,12 +739,12 @@ function HomePage() {
   const { t } = useTranslation();
 
   useEffect(() => {
-    const target = sessionStorage.getItem('scrollTarget');
+    const target = sessionStorage.getItem("scrollTarget");
     if (target) {
-      sessionStorage.removeItem('scrollTarget');
+      sessionStorage.removeItem("scrollTarget");
       setTimeout(() => {
         const el = document.getElementById(target);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 100);
     }
   }, []);
@@ -616,7 +754,10 @@ function HomePage() {
       <Navbar />
 
       {/* 1. HERO */}
-      <section id="beranda" className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+      <section
+        id="beranda"
+        className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden"
+      >
         <div
           className="absolute inset-0 z-0 bg-cover bg-center"
           style={{ backgroundImage: "url('/hero.gif')" }}
@@ -655,7 +796,7 @@ function HomePage() {
               50%     { filter: drop-shadow(0 0 9px rgba(59,130,246,.7)) drop-shadow(0 0 18px rgba(29,78,216,.4)); }
             }
 
-            /* Wrapper — transform-origin kiri agar scaleX slide dari kiri */
+            /* Wrapper - transform-origin kiri agar scaleX slide dari kiri */
             .lx-wrap {
               transform-origin: left center;
               animation: lxWrapSlide 0.6s cubic-bezier(.22,.61,.36,1) both;
@@ -682,61 +823,102 @@ function HomePage() {
             }
           `}</style>
 
-          {/* Wrapper — scaleX slide dari kiri, tidak mengubah clip-path panel */}
+          {/* Wrapper - scaleX slide dari kiri, tidak mengubah clip-path panel */}
           <div className="lx-wrap relative">
-            {/* Frame neon — polygon chamfer, absolutely di atas panel */}
+            {/* Frame neon - polygon chamfer, absolutely di atas panel */}
             <div
               className="absolute inset-0 pointer-events-none z-20"
               style={{
-                clipPath: 'polygon(40px 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%, 0 40px)',
+                clipPath:
+                  "polygon(40px 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%, 0 40px)",
                 background: [
-                  'linear-gradient(90deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) top/100% 2px no-repeat',
-                  'linear-gradient(90deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) bottom/100% 2px no-repeat',
-                  'linear-gradient(180deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) left/2px 100% no-repeat',
-                  'linear-gradient(180deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) right/2px 100% no-repeat',
-                ].join(','),
-                boxShadow: '0 0 16px rgba(29,78,216,0.5), 0 0 30px rgba(29,78,216,0.2)',
+                  "linear-gradient(90deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) top/100% 2px no-repeat",
+                  "linear-gradient(90deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) bottom/100% 2px no-repeat",
+                  "linear-gradient(180deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) left/2px 100% no-repeat",
+                  "linear-gradient(180deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) right/2px 100% no-repeat",
+                ].join(","),
+                boxShadow:
+                  "0 0 16px rgba(29,78,216,0.5), 0 0 30px rgba(29,78,216,0.2)",
               }}
             />
 
-            {/* Panel — bentuk polygon chamfer cyberpunk TETAP terjaga */}
+            {/* Panel - bentuk polygon chamfer cyberpunk TETAP terjaga */}
             <div
               className="relative bg-slate-900/75 backdrop-blur-md p-8 md:p-14 text-center overflow-hidden"
-              style={{ clipPath: 'polygon(40px 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%, 0 40px)' }}
+              style={{
+                clipPath:
+                  "polygon(40px 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%, 0 40px)",
+              }}
             >
               {/* Accent lines */}
-              <div className="lx-line-t absolute top-0 left-10 w-20 h-[2px] bg-gradient-to-r from-blue-500 to-slate-300/80" style={{ boxShadow: '0 0 8px rgba(59,130,246,0.7)' }}></div>
-              <div className="lx-line-b absolute bottom-0 right-10 w-20 h-[2px] bg-gradient-to-l from-blue-500 to-slate-300/80" style={{ boxShadow: '0 0 8px rgba(148,163,184,0.6)' }}></div>
+              <div
+                className="lx-line-t absolute top-0 left-10 w-20 h-[2px] bg-gradient-to-r from-blue-500 to-slate-300/80"
+                style={{ boxShadow: "0 0 8px rgba(59,130,246,0.7)" }}
+              ></div>
+              <div
+                className="lx-line-b absolute bottom-0 right-10 w-20 h-[2px] bg-gradient-to-l from-blue-500 to-slate-300/80"
+                style={{ boxShadow: "0 0 8px rgba(148,163,184,0.6)" }}
+              ></div>
 
-              {/* Isi panel — fade+scale in setelah panel muncul */}
+              {/* Isi panel - fade+scale in setelah panel muncul */}
               <div className="lx-content">
-                {/* LIBIX — SVG dengan stroke gradient biru↔silver bergerak + neon pulse */}
+                {/* LIBIX - SVG dengan stroke gradient biru↔silver bergerak + neon pulse */}
                 <svg
                   className="lx-text w-[92%] max-w-xl sm:max-w-2xl md:max-w-4xl mx-auto block"
                   viewBox="0 0 880 155"
                   preserveAspectRatio="xMidYMid meet"
                   role="img"
                   aria-label="LIBIX"
-                  style={{ filter: 'drop-shadow(0 0 6px rgba(59,130,246,0.55)) drop-shadow(0 0 12px rgba(29,78,216,0.3))' }}
+                  style={{
+                    filter:
+                      "drop-shadow(0 0 6px rgba(59,130,246,0.55)) drop-shadow(0 0 12px rgba(29,78,216,0.3))",
+                  }}
                 >
                   <defs>
-                    <linearGradient id="lxStroke" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%"   stopColor="#1d4ed8">
-                        <animate attributeName="stop-color" values="#1d4ed8;#e2e8f0;#1d4ed8" dur="5s" repeatCount="indefinite"/>
+                    <linearGradient
+                      id="lxStroke"
+                      x1="0%"
+                      y1="0%"
+                      x2="100%"
+                      y2="0%"
+                    >
+                      <stop offset="0%" stopColor="#1d4ed8">
+                        <animate
+                          attributeName="stop-color"
+                          values="#1d4ed8;#e2e8f0;#1d4ed8"
+                          dur="5s"
+                          repeatCount="indefinite"
+                        />
                       </stop>
-                      <stop offset="40%"  stopColor="#94a3b8">
-                        <animate attributeName="stop-color" values="#94a3b8;#2563eb;#94a3b8" dur="5s" repeatCount="indefinite"/>
+                      <stop offset="40%" stopColor="#94a3b8">
+                        <animate
+                          attributeName="stop-color"
+                          values="#94a3b8;#2563eb;#94a3b8"
+                          dur="5s"
+                          repeatCount="indefinite"
+                        />
                       </stop>
-                      <stop offset="70%"  stopColor="#e2e8f0">
-                        <animate attributeName="stop-color" values="#e2e8f0;#1d4ed8;#e2e8f0" dur="5s" repeatCount="indefinite"/>
+                      <stop offset="70%" stopColor="#e2e8f0">
+                        <animate
+                          attributeName="stop-color"
+                          values="#e2e8f0;#1d4ed8;#e2e8f0"
+                          dur="5s"
+                          repeatCount="indefinite"
+                        />
                       </stop>
                       <stop offset="100%" stopColor="#1d4ed8">
-                        <animate attributeName="stop-color" values="#1d4ed8;#e2e8f0;#1d4ed8" dur="5s" repeatCount="indefinite"/>
+                        <animate
+                          attributeName="stop-color"
+                          values="#1d4ed8;#e2e8f0;#1d4ed8"
+                          dur="5s"
+                          repeatCount="indefinite"
+                        />
                       </stop>
                     </linearGradient>
                   </defs>
                   <text
-                    x="50%" y="52%"
+                    x="50%"
+                    y="52%"
                     textAnchor="middle"
                     dominantBaseline="central"
                     fontFamily="'Rajdhani', 'Orbitron', sans-serif"
@@ -747,7 +929,7 @@ function HomePage() {
                     stroke="url(#lxStroke)"
                     strokeWidth="2.5"
                     vectorEffect="non-scaling-stroke"
-                    style={{ paintOrder: 'stroke' }}
+                    style={{ paintOrder: "stroke" }}
                   >
                     LIBIX
                   </text>
@@ -763,33 +945,57 @@ function HomePage() {
       </section>
 
       {/* 2. TENTANG */}
-      <section id="tentang" className="py-28 bg-[#0a0f1d] relative border-b border-cyan-500/10">
+      <section
+        id="tentang"
+        className="py-28 bg-[#0a0f1d] relative border-b border-cyan-500/10"
+      >
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="flex flex-col items-center text-center mb-16">
             <div className="inline-flex flex-col items-center mb-3">
-              <span className="text-cyan-400 text-xs font-bold tracking-widest uppercase">{t('tentang.label')}</span>
-              <svg className="w-12 h-2 text-cyan-400 mt-1" viewBox="0 0 40 10" fill="none" stroke="currentColor" strokeWidth="2">
+              <span className="text-cyan-400 text-xs font-bold tracking-widest uppercase">
+                {t("tentang.label")}
+              </span>
+              <svg
+                className="w-12 h-2 text-cyan-400 mt-1"
+                viewBox="0 0 40 10"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
                 <path d="M 0 0 L 20 8 L 40 0" />
               </svg>
             </div>
             <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-5 leading-tight">
-              <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">LIBIX</span>
+              <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">
+                LIBIX
+              </span>
             </h2>
             <div className="w-12 h-1 bg-cyan-400 rounded-full mb-6 shadow-[0_0_10px_#22d3ee]"></div>
             <p className="text-slate-400 max-w-2xl leading-relaxed text-justify hyphens-auto">
-              <strong>LIBIX </strong>{t('tentang.desc')}
+              <strong>LIBIX </strong>
+              {t("tentang.desc")}
             </p>
           </div>
 
           <div className="flex flex-col md:flex-row gap-10 md:gap-0 justify-between items-stretch mt-12">
             {/* MISI */}
             <div className="flex-1 md:pr-12">
-              <h3 className="text-2xl font-bold text-white mb-6 tracking-wide text-center md:text-left">{t('tentang.misi_title')}</h3>
+              <h3 className="text-2xl font-bold text-white mb-6 tracking-wide text-center md:text-left">
+                {t("tentang.misi_title")}
+              </h3>
               <ul className="space-y-4">
-                {[t('tentang.misi_1'), t('tentang.misi_2'), t('tentang.misi_3')].map((item, i) => (
+                {[
+                  t("tentang.misi_1"),
+                  t("tentang.misi_2"),
+                  t("tentang.misi_3"),
+                ].map((item, i) => (
                   <li key={i} className="flex items-start gap-4">
-                    <span className="mt-0.5 text-cyan-400 font-bold drop-shadow-[0_0_8px_rgba(34,211,238,0.8)] whitespace-nowrap">&lt;-&gt;</span>
-                    <span className="text-slate-300 text-justify hyphens-auto">{item}</span>
+                    <span className="mt-0.5 text-cyan-400 font-bold drop-shadow-[0_0_8px_rgba(34,211,238,0.8)] whitespace-nowrap">
+                      &lt;-&gt;
+                    </span>
+                    <span className="text-slate-300 text-justify hyphens-auto">
+                      {item}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -800,9 +1006,11 @@ function HomePage() {
 
             {/* VISI */}
             <div className="flex-1 md:pl-12">
-              <h3 className="text-2xl font-bold text-white mb-6 tracking-wide text-center md:text-left">{t('tentang.visi_title')}</h3>
+              <h3 className="text-2xl font-bold text-white mb-6 tracking-wide text-center md:text-left">
+                {t("tentang.visi_title")}
+              </h3>
               <p className="text-slate-300 leading-relaxed text-justify hyphens-auto">
-                {t('tentang.visi_desc')}
+                {t("tentang.visi_desc")}
               </p>
             </div>
           </div>
@@ -810,37 +1018,66 @@ function HomePage() {
       </section>
 
       {/* 3. KLIEN & PROYEK */}
-      <section id="klien" className="py-28 bg-[#070b14] border-b border-cyan-500/10">
+      <section
+        id="klien"
+        className="py-28 bg-[#070b14] border-b border-cyan-500/10"
+      >
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="flex flex-col items-center text-center mb-16">
             <div className="inline-flex flex-col items-center mb-3">
-              <span className="text-cyan-400 text-xs font-bold tracking-widest uppercase">{t('klien.label')}</span>
-              <svg className="w-12 h-2 text-cyan-400 mt-1" viewBox="0 0 40 10" fill="none" stroke="currentColor" strokeWidth="2">
+              <span className="text-cyan-400 text-xs font-bold tracking-widest uppercase">
+                {t("klien.label")}
+              </span>
+              <svg
+                className="w-12 h-2 text-cyan-400 mt-1"
+                viewBox="0 0 40 10"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
                 <path d="M 0 0 L 20 8 L 40 0" />
               </svg>
             </div>
             <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-5 leading-tight">
-              {t('klien.title_pre')}{' '}
-              <CountUp end={50} suffix="+" className="text-cyan-400 drop-shadow-[0_0_12px_rgba(34,211,238,0.8)]" />
-              <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">{t('klien.title_post')}</span>
+              {t("klien.title_pre")}{" "}
+              <CountUp
+                end={50}
+                suffix="+"
+                className="text-cyan-400 drop-shadow-[0_0_12px_rgba(34,211,238,0.8)]"
+              />
+              <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">
+                {t("klien.title_post")}
+              </span>
             </h2>
             <div className="w-12 h-1 bg-cyan-400 rounded-full mb-6 shadow-[0_0_10px_#22d3ee]"></div>
-            <p className="text-slate-400 max-w-2xl leading-relaxed text-justify hyphens-auto">{t('klien.subtitle')}</p>
+            <p className="text-slate-400 max-w-2xl leading-relaxed text-justify hyphens-auto">
+              {t("klien.subtitle")}
+            </p>
           </div>
 
-          {/* Kategori klien — tanpa pill, pakai marker seperti daftar Misi */}
+          {/* Kategori klien - tanpa pill, pakai marker seperti daftar Misi */}
           <ul className="flex flex-wrap justify-center gap-x-10 gap-y-4 mb-24 text-slate-300">
-            {['companies', 'individuals', 'smes', 'organizations'].map((category) => (
-              <li key={category} className="flex items-center gap-3">
-                <span className="text-cyan-400 font-bold drop-shadow-[0_0_8px_rgba(34,211,238,0.8)] whitespace-nowrap">&lt;-&gt;</span>
-                <span className="font-semibold">{t(`klien.category_${category}`)}</span>
-              </li>
-            ))}
+            {["companies", "individuals", "smes", "organizations"].map(
+              (category) => (
+                <li key={category} className="flex items-center gap-3">
+                  <span className="text-cyan-400 font-bold drop-shadow-[0_0_8px_rgba(34,211,238,0.8)] whitespace-nowrap">
+                    &lt;-&gt;
+                  </span>
+                  <span className="font-semibold">
+                    {t(`klien.category_${category}`)}
+                  </span>
+                </li>
+              ),
+            )}
           </ul>
 
           <div className="flex flex-col items-center text-center mb-10">
-            <h3 className="text-2xl font-bold text-white mb-3 tracking-wide">{t('klien.projects_title')}</h3>
-            <p className="text-slate-400 max-w-2xl leading-relaxed">{t('klien.projects_subtitle')}</p>
+            <h3 className="text-2xl font-bold text-white mb-3 tracking-wide">
+              {t("klien.projects_title")}
+            </h3>
+            <p className="text-slate-400 max-w-2xl leading-relaxed">
+              {t("klien.projects_subtitle")}
+            </p>
           </div>
 
           <ProjectSlider />
@@ -851,28 +1088,49 @@ function HomePage() {
       <BlogSection />
 
       {/* 5. SUPPORT TEKNOLOGI */}
-      <section id="support" className="py-28 bg-[#0a0f1d] border-b border-cyan-500/10">
+      <section
+        id="support"
+        className="py-28 bg-[#0a0f1d] border-b border-cyan-500/10"
+      >
         <div className="container mx-auto px-6 max-w-5xl text-center">
           <div className="inline-flex flex-col items-center mb-4">
-            <span className="text-cyan-400 text-xs font-bold tracking-widest uppercase">{t('support.label')}</span>
-            <svg className="w-8 h-1.5 text-cyan-400 mt-1" viewBox="0 0 40 10" fill="none" stroke="currentColor" strokeWidth="3">
+            <span className="text-cyan-400 text-xs font-bold tracking-widest uppercase">
+              {t("support.label")}
+            </span>
+            <svg
+              className="w-8 h-1.5 text-cyan-400 mt-1"
+              viewBox="0 0 40 10"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3"
+            >
               <path d="M 0 0 L 20 8 L 40 0"></path>
             </svg>
           </div>
 
           <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-4 leading-tight">
-            <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">{t('support.title_pre')}</span>{t('support.title_post')}
+            <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">
+              {t("support.title_pre")}
+            </span>
+            {t("support.title_post")}
           </h2>
           <div className="w-12 h-1 bg-cyan-400 rounded-full mb-5 mx-auto shadow-[0_0_10px_#22d3ee]"></div>
-          <p className="text-slate-400 mb-16 max-w-2xl mx-auto leading-relaxed">{t('support.subtitle')}</p>
+          <p className="text-slate-400 mb-16 max-w-2xl mx-auto leading-relaxed">
+            {t("support.subtitle")}
+          </p>
 
           <div className="flex flex-wrap justify-center gap-6 md:gap-8 items-start">
             {techStack.map((tech, idx) => (
-              <div key={idx} className="flex flex-col items-center gap-2.5 group">
+              <div
+                key={idx}
+                className="flex flex-col items-center gap-2.5 group"
+              >
                 <div className="w-16 h-16 bg-slate-900/80 rounded-2xl flex items-center justify-center border border-slate-800 group-hover:border-cyan-400 group-hover:shadow-[0_0_15px_rgba(6,182,212,0.3)] group-hover:-translate-y-2 transition-all duration-300">
                   <i className={`${tech.icon} text-4xl`}></i>
                 </div>
-                <span className="text-slate-400 text-xs font-medium group-hover:text-cyan-300 transition-colors">{tech.name}</span>
+                <span className="text-slate-400 text-xs font-medium group-hover:text-cyan-300 transition-colors">
+                  {tech.name}
+                </span>
               </div>
             ))}
           </div>
@@ -884,25 +1142,38 @@ function HomePage() {
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="flex flex-col items-center text-center mb-16">
             <div className="inline-flex flex-col items-center mb-3">
-              <span className="text-cyan-400 text-xs font-bold tracking-widest uppercase">{t('biaya.label')}</span>
-              <svg className="w-12 h-2 text-cyan-400 mt-1" viewBox="0 0 40 10" fill="none" stroke="currentColor" strokeWidth="2">
+              <span className="text-cyan-400 text-xs font-bold tracking-widest uppercase">
+                {t("biaya.label")}
+              </span>
+              <svg
+                className="w-12 h-2 text-cyan-400 mt-1"
+                viewBox="0 0 40 10"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
                 <path d="M 0 0 L 20 8 L 40 0" />
               </svg>
             </div>
             <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-5 leading-tight">
-              {t('biaya.title_line1')}<br />
-              <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">{t('biaya.title_line2')}</span>
+              {t("biaya.title_line1")}
+              <br />
+              <span className="text-blue-400 [-webkit-text-stroke:0.8px_#94a3b8]">
+                {t("biaya.title_line2")}
+              </span>
             </h2>
             <div className="w-12 h-1 bg-cyan-400 rounded-full mb-6 shadow-[0_0_10px_#22d3ee]"></div>
-            <p className="text-slate-400 max-w-2xl leading-relaxed">{t('biaya.subtitle')}</p>
+            <p className="text-slate-400 max-w-2xl leading-relaxed">
+              {t("biaya.subtitle")}
+            </p>
           </div>
 
-          {/* Tiga poin — tanpa card, dipisah garis neon seperti Misi / Visi */}
+          {/* Tiga poin - tanpa card, dipisah garis neon seperti Misi / Visi */}
           <div className="flex flex-col md:flex-row md:items-stretch gap-10 md:gap-0 mt-12">
             {[
-              { titleKey: 'biaya.card1_title', descKey: 'biaya.card1_desc' },
-              { titleKey: 'biaya.card2_title', descKey: 'biaya.card2_desc' },
-              { titleKey: 'biaya.card3_title', descKey: 'biaya.card3_desc' },
+              { titleKey: "biaya.card1_title", descKey: "biaya.card1_desc" },
+              { titleKey: "biaya.card2_title", descKey: "biaya.card2_desc" },
+              { titleKey: "biaya.card3_title", descKey: "biaya.card3_desc" },
             ].map((item, i, arr) => (
               <React.Fragment key={i}>
                 {i > 0 && (
@@ -911,27 +1182,40 @@ function HomePage() {
                     <div className="md:hidden h-[2px] w-full bg-cyan-400 shadow-[0_0_15px_#22d3ee,0_0_30px_#22d3ee] rounded-full"></div>
                   </>
                 )}
-                <div className={`flex-1 ${i > 0 ? 'md:pl-10' : ''} ${i < arr.length - 1 ? 'md:pr-10' : ''}`}>
-                  <h3 className="text-2xl font-bold text-white mb-4 tracking-wide text-center md:text-left">{t(item.titleKey)}</h3>
-                  <p className="text-slate-300 leading-relaxed text-justify hyphens-auto">{t(item.descKey)}</p>
+                <div
+                  className={`flex-1 ${i > 0 ? "md:pl-10" : ""} ${i < arr.length - 1 ? "md:pr-10" : ""}`}
+                >
+                  <h3 className="text-2xl font-bold text-white mb-4 tracking-wide text-center md:text-left">
+                    {t(item.titleKey)}
+                  </h3>
+                  <p className="text-slate-300 leading-relaxed text-justify hyphens-auto">
+                    {t(item.descKey)}
+                  </p>
                 </div>
               </React.Fragment>
             ))}
           </div>
 
-          {/* CTA — teks + tombol chamfer (bahasa bentuk yang sama dengan hero) */}
+          {/* CTA - teks + tombol chamfer (bahasa bentuk yang sama dengan hero) */}
           <div className="flex flex-col items-center text-center mt-20">
-            <p className="text-slate-300 text-lg leading-relaxed mb-8 max-w-xl">{t('biaya.cta_desc')}</p>
-            <div style={{ filter: 'drop-shadow(0 0 10px rgba(34,211,238,0.55))' }}>
+            <p className="text-slate-300 text-lg leading-relaxed mb-8 max-w-xl">
+              {t("biaya.cta_desc")}
+            </p>
+            <div
+              style={{ filter: "drop-shadow(0 0 10px rgba(34,211,238,0.55))" }}
+            >
               <a
                 href="https://wa.me/6286797574754"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-3 bg-cyan-400 hover:bg-white text-[#070b14] font-bold px-10 py-4 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
-                style={{ clipPath: 'polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px)' }}
+                style={{
+                  clipPath:
+                    "polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px)",
+                }}
               >
                 <i className="fab fa-whatsapp text-xl"></i>
-                {t('biaya.cta_btn')}
+                {t("biaya.cta_btn")}
               </a>
             </div>
           </div>

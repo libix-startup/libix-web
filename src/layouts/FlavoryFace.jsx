@@ -1,20 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-
-/*
- * FlavoryFace — hanya bagian WAJAH dari maskot Flavory (kepala, layar wajah, mata, mulut).
- * Diambil dari robot.blade.php + robot.js; badan, lengan, roket, dan speech bubble tidak ikut.
- *
- * Perilaku:
- *  - Mata mengikuti kursor / jari; saat idle sesekali melirik sendiri
- *  - Hover  -> senang
- *  - Klik / tap / Enter -> bereaksi bergantian (kaget, malu, senang)
- *  - Klik cepat 5x dalam 2 detik -> panik + bintang pusing
- *  - Berkedip, antena berdenyut, melayang pelan (dimatikan bila prefers-reduced-motion)
- *
- * Simpan di: src/layouts/FlavoryFace.jsx
- * Semua class diawali "ffc-" agar tidak bentrok dengan Tailwind / robot.blade.
- */
-
+import React, { useCallback, useEffect, useRef, useState } from "react";
 const STYLES = `
 .ffc {
   --ffc-w: var(--ffc-size, clamp(150px, 22vw, 220px));
@@ -101,12 +85,11 @@ const STYLES = `
 }
 `;
 
-// Reaksi saat diklik, bergantian
-const REACTIONS = ['surprised', 'shy', 'happy'];
+const REACTIONS = ["surprised", "shy", "happy"];
 
 const rand = (min, max) => min + Math.random() * (max - min);
 
-export default function FlavoryFace({ label = 'FlavoryAI', size }) {
+export default function FlavoryFace({ label = "FlavoryAI", size }) {
   const rootRef = useRef(null);
   const bodyRef = useRef(null);
   const reactionTimer = useRef(null);
@@ -114,12 +97,11 @@ export default function FlavoryFace({ label = 'FlavoryAI', size }) {
   const nextReaction = useRef(0);
 
   const [hover, setHover] = useState(false);
-  const [reaction, setReaction] = useState(null); // { expression, dizzy }
+  const [reaction, setReaction] = useState(null);
 
-  const expression = reaction ? reaction.expression : hover ? 'happy' : 'smile';
+  const expression = reaction ? reaction.expression : hover ? "happy" : "smile";
   const dizzy = reaction ? reaction.dizzy : false;
 
-  // ---------- Mata: ikuti kursor + lirik sendiri saat idle ----------
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return undefined;
@@ -130,8 +112,8 @@ export default function FlavoryFace({ label = 'FlavoryAI', size }) {
     let resetTimer = 0;
 
     const setLook = (x, y) => {
-      root.style.setProperty('--px', `${x}px`);
-      root.style.setProperty('--py', `${y}px`);
+      root.style.setProperty("--px", `${x}px`);
+      root.style.setProperty("--py", `${y}px`);
     };
 
     const onMove = (e) => {
@@ -143,7 +125,7 @@ export default function FlavoryFace({ label = 'FlavoryAI', size }) {
         const dx = e.clientX - cx;
         const dy = e.clientY - cy;
         const dist = Math.hypot(dx, dy) || 1;
-        const k = Math.min(1, dist / (r.width * 1.1)); // makin dekat kursor, makin kecil geseran
+        const k = Math.min(1, dist / (r.width * 1.1));
         setLook((dx / dist) * 5 * k, (dy / dist) * 3.5 * k);
         lastMove = performance.now();
       });
@@ -152,31 +134,36 @@ export default function FlavoryFace({ label = 'FlavoryAI', size }) {
     const onLeaveWindow = () => setLook(0, 0);
 
     const scheduleIdle = () => {
-      idleTimer = window.setTimeout(() => {
-        if (performance.now() - lastMove > 2500) {
-          setLook(rand(-5, 5), rand(-2, 3));
-          resetTimer = window.setTimeout(() => setLook(0, 0), 900);
-        }
-        scheduleIdle();
-      }, rand(3200, 6200));
+      idleTimer = window.setTimeout(
+        () => {
+          if (performance.now() - lastMove > 2500) {
+            setLook(rand(-5, 5), rand(-2, 3));
+            resetTimer = window.setTimeout(() => setLook(0, 0), 900);
+          }
+          scheduleIdle();
+        },
+        rand(3200, 6200),
+      );
     };
     scheduleIdle();
 
-    window.addEventListener('pointermove', onMove, { passive: true });
-    document.documentElement.addEventListener('pointerleave', onLeaveWindow);
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onLeaveWindow);
 
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(idleTimer);
       clearTimeout(resetTimer);
-      window.removeEventListener('pointermove', onMove);
-      document.documentElement.removeEventListener('pointerleave', onLeaveWindow);
+      window.removeEventListener("pointermove", onMove);
+      document.documentElement.removeEventListener(
+        "pointerleave",
+        onLeaveWindow,
+      );
     };
   }, []);
 
   useEffect(() => () => clearTimeout(reactionTimer.current), []);
 
-  // ---------- Klik / tap / Enter ----------
   const react = useCallback(() => {
     const now = Date.now();
     clicks.current = clicks.current.filter((t) => now - t < 2000).concat(now);
@@ -186,33 +173,37 @@ export default function FlavoryFace({ label = 'FlavoryAI', size }) {
     let next;
     let duration;
     if (clicks.current.length >= 5) {
-      next = { expression: 'panic', dizzy: true };   // diklik terlalu cepat -> panik
+      next = { expression: "panic", dizzy: true };
       duration = 2200;
       clicks.current = [];
     } else {
-      next = { expression: REACTIONS[nextReaction.current % REACTIONS.length], dizzy: false };
+      next = {
+        expression: REACTIONS[nextReaction.current % REACTIONS.length],
+        dizzy: false,
+      };
       nextReaction.current += 1;
       duration = 1400;
     }
     setReaction(next);
     reactionTimer.current = setTimeout(() => setReaction(null), duration);
 
-    // sentakan kecil
-    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reduced && bodyRef.current && bodyRef.current.animate) {
       bodyRef.current.animate(
         [
-          { transform: 'translateY(0) scale(1)' },
-          { transform: 'translateY(-6%) scale(1.07)', offset: 0.35 },
-          { transform: 'translateY(0) scale(1)' },
+          { transform: "translateY(0) scale(1)" },
+          { transform: "translateY(-6%) scale(1.07)", offset: 0.35 },
+          { transform: "translateY(0) scale(1)" },
         ],
-        { duration: 380, easing: 'cubic-bezier(.34,1.56,.64,1)' }
+        { duration: 380, easing: "cubic-bezier(.34,1.56,.64,1)" },
       );
     }
   }, []);
 
   const onKeyDown = (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
+    if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       react();
     }
@@ -222,9 +213,9 @@ export default function FlavoryFace({ label = 'FlavoryAI', size }) {
     <div
       ref={rootRef}
       className="ffc"
-      style={size ? { '--ffc-size': size } : undefined}
+      style={size ? { "--ffc-size": size } : undefined}
       data-expression={expression}
-      data-dizzy={dizzy ? 'on' : 'off'}
+      data-dizzy={dizzy ? "on" : "off"}
       role="button"
       tabIndex={0}
       aria-label={label}
@@ -236,36 +227,110 @@ export default function FlavoryFace({ label = 'FlavoryAI', size }) {
       <style>{STYLES}</style>
       <div ref={bodyRef}>
         <div className="ffc-bob">
-          <svg className="ffc-svg" viewBox="12 0 176 136" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+          <svg
+            className="ffc-svg"
+            viewBox="12 0 176 136"
+            xmlns="http://www.w3.org/2000/svg"
+            focusable="false"
+            aria-hidden="true"
+          >
             <defs>
               <linearGradient id="ffc-g-head" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stopColor="#FFB460" />
                 <stop offset="1" stopColor="#F26A0F" />
               </linearGradient>
-              <path id="ffc-star" d="M0 -6 L1.8 -1.8 L6 0 L1.8 1.8 L0 6 L-1.8 1.8 L-6 0 L-1.8 -1.8 Z" />
+              <path
+                id="ffc-star"
+                d="M0 -6 L1.8 -1.8 L6 0 L1.8 1.8 L0 6 L-1.8 1.8 L-6 0 L-1.8 -1.8 Z"
+              />
             </defs>
 
             <g className="ffc-head">
               {/* telinga */}
-              <rect x="20" y="70" width="20" height="34" rx="10" fill="#FFF4E8" />
+              <rect
+                x="20"
+                y="70"
+                width="20"
+                height="34"
+                rx="10"
+                fill="#FFF4E8"
+              />
               <rect x="25" y="80" width="8" height="14" rx="4" fill="#F26A0F" />
-              <rect x="160" y="70" width="20" height="34" rx="10" fill="#FFF4E8" />
-              <rect x="167" y="80" width="8" height="14" rx="4" fill="#F26A0F" />
+              <rect
+                x="160"
+                y="70"
+                width="20"
+                height="34"
+                rx="10"
+                fill="#FFF4E8"
+              />
+              <rect
+                x="167"
+                y="80"
+                width="8"
+                height="14"
+                rx="4"
+                fill="#F26A0F"
+              />
 
               {/* antena */}
               <rect x="97" y="18" width="6" height="20" rx="3" fill="#3A2316" />
-              <circle className="ffc-orb-glow" cx="100" cy="14" r="13" fill="#FFD27A" />
+              <circle
+                className="ffc-orb-glow"
+                cx="100"
+                cy="14"
+                r="13"
+                fill="#FFD27A"
+              />
               <circle cx="100" cy="14" r="8" fill="#FFD27A" />
               <circle cx="97.5" cy="11.5" r="2.5" fill="#fff" />
 
               {/* cangkang kepala */}
-              <rect x="34" y="34" width="132" height="98" rx="44" fill="url(#ffc-g-head)" />
-              <path d="M52 52 Q60 42 82 40" fill="none" stroke="#fff" strokeOpacity=".45" strokeWidth="5" strokeLinecap="round" />
+              <rect
+                x="34"
+                y="34"
+                width="132"
+                height="98"
+                rx="44"
+                fill="url(#ffc-g-head)"
+              />
+              <path
+                d="M52 52 Q60 42 82 40"
+                fill="none"
+                stroke="#fff"
+                strokeOpacity=".45"
+                strokeWidth="5"
+                strokeLinecap="round"
+              />
 
               {/* layar wajah */}
-              <rect x="46" y="48" width="108" height="70" rx="32" fill="#2A1810" />
-              <rect x="46" y="48" width="108" height="70" rx="32" fill="none" stroke="#FFB067" strokeOpacity=".35" strokeWidth="2" />
-              <path d="M62 56 Q76 50 96 52" fill="none" stroke="#fff" strokeOpacity=".12" strokeWidth="4" strokeLinecap="round" />
+              <rect
+                x="46"
+                y="48"
+                width="108"
+                height="70"
+                rx="32"
+                fill="#2A1810"
+              />
+              <rect
+                x="46"
+                y="48"
+                width="108"
+                height="70"
+                rx="32"
+                fill="none"
+                stroke="#FFB067"
+                strokeOpacity=".35"
+                strokeWidth="2"
+              />
+              <path
+                d="M62 56 Q76 50 96 52"
+                fill="none"
+                stroke="#fff"
+                strokeOpacity=".12"
+                strokeWidth="4"
+                strokeLinecap="round"
+              />
 
               {/* alis (sedih) */}
               <path className="ffc-brow" d="M67 68 L89 60" />
@@ -290,20 +355,55 @@ export default function FlavoryFace({ label = 'FlavoryAI', size }) {
               <g className="ffc-cheek">
                 <ellipse cx="63" cy="101" rx="10" ry="6" fill="#FF6F8A" />
                 <ellipse cx="137" cy="101" rx="10" ry="6" fill="#FF6F8A" />
-                <path d="M58 98 l3 6 M63 98 l3 6 M68 98 l3 6 M132 98 l3 6 M137 98 l3 6 M142 98 l3 6" fill="none" stroke="#FFD0DA" strokeWidth="1.8" strokeLinecap="round" />
+                <path
+                  d="M58 98 l3 6 M63 98 l3 6 M68 98 l3 6 M132 98 l3 6 M137 98 l3 6 M142 98 l3 6"
+                  fill="none"
+                  stroke="#FFD0DA"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
               </g>
 
               {/* variasi mulut */}
-              <path className="ffc-mouth ffc-mouth--smile" d="M88 98 Q100 110 112 98" />
-              <path className="ffc-mouth ffc-mouth--happy" d="M88 96 Q100 116 112 96 Z" />
-              <ellipse className="ffc-mouth ffc-mouth--surprised" cx="100" cy="106" rx="6" ry="8" />
-              <path className="ffc-mouth ffc-mouth--shy" d="M91 101 Q95.5 96 100 101 T109 101" />
-              <path className="ffc-mouth ffc-mouth--sad" d="M90 108 Q100 98 110 108" />
-              <path className="ffc-mouth ffc-mouth--panic" d="M87 104 L92 98 L97 105 L102 98 L107 105 L113 99" />
+              <path
+                className="ffc-mouth ffc-mouth--smile"
+                d="M88 98 Q100 110 112 98"
+              />
+              <path
+                className="ffc-mouth ffc-mouth--happy"
+                d="M88 96 Q100 116 112 96 Z"
+              />
+              <ellipse
+                className="ffc-mouth ffc-mouth--surprised"
+                cx="100"
+                cy="106"
+                rx="6"
+                ry="8"
+              />
+              <path
+                className="ffc-mouth ffc-mouth--shy"
+                d="M91 101 Q95.5 96 100 101 T109 101"
+              />
+              <path
+                className="ffc-mouth ffc-mouth--sad"
+                d="M90 108 Q100 98 110 108"
+              />
+              <path
+                className="ffc-mouth ffc-mouth--panic"
+                d="M87 104 L92 98 L97 105 L102 98 L107 105 L113 99"
+              />
 
               {/* air mata & keringat */}
-              <path className="ffc-tear" d="M70 94 Q74 101 70 105 Q66 101 70 94 Z" fill="#8FD8FF" />
-              <path className="ffc-sweat" d="M152 46 Q158 56 152 62 Q146 56 152 46 Z" fill="#8FD8FF" />
+              <path
+                className="ffc-tear"
+                d="M70 94 Q74 101 70 105 Q66 101 70 94 Z"
+                fill="#8FD8FF"
+              />
+              <path
+                className="ffc-sweat"
+                d="M152 46 Q158 56 152 62 Q146 56 152 46 Z"
+                fill="#8FD8FF"
+              />
             </g>
 
             {/* bintang pusing */}

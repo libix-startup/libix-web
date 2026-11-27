@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 const BLOG_API = 'https://blog.libix.tech/api/posts?limit=3';
 const BLOG_URL = 'https://blog.libix.tech';
 
-/** Normalisasi cover_image: jadikan URL absolut jika masih berupa path relatif */
 function resolveImageUrl(url) {
   if (!url) return null;
   if (url.startsWith('http://') || url.startsWith('https://')) return url;

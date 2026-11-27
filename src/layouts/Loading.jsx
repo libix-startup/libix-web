@@ -1,23 +1,12 @@
-import React from 'react';
+import React from "react";
 
-/**
- * Loading screen — versi mini dari hero, konsisten dengan desain utama web Libix.
- * Ditampilkan saat:
- *  - Initial page load / browser reload
- *  - Navigasi antar halaman (route change, ~700ms)
- *  - Menunggu deteksi bahasa via geo IP (bisa sampai beberapa detik)
- *
- * Animasi MASUK dibuat singkat (< 0.5 dtk) karena loading antar halaman hanya tampil
- * sebentar. Animasi yang BERULANG (denyut logo X dan sapuan garis) yang mengisi waktu
- * tunggu di kunjungan pertama.
- */
-
-const CHAMFER = 'polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px)';
+const CHAMFER =
+  "polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px)";
 const FRAME_GRADIENT =
-  'linear-gradient(90deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) top/100% 2px no-repeat,' +
-  'linear-gradient(90deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) bottom/100% 2px no-repeat,' +
-  'linear-gradient(180deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) left/2px 100% no-repeat,' +
-  'linear-gradient(180deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) right/2px 100% no-repeat';
+  "linear-gradient(90deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) top/100% 2px no-repeat," +
+  "linear-gradient(90deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) bottom/100% 2px no-repeat," +
+  "linear-gradient(180deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) left/2px 100% no-repeat," +
+  "linear-gradient(180deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1d4ed8) right/2px 100% no-repeat";
 
 export default function Loading() {
   return (
@@ -65,23 +54,28 @@ export default function Loading() {
       `}</style>
 
       {/* Scan line tipis */}
-      <div className="lb-scan absolute left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent pointer-events-none" aria-hidden="true" />
+      <div
+        className="lb-scan absolute left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent pointer-events-none"
+        aria-hidden="true"
+      />
 
       {/* Grid latar tipis */}
       <div
         className="absolute inset-0 pointer-events-none opacity-[0.06]"
         style={{
           backgroundImage:
-            'linear-gradient(rgba(6,182,212,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(6,182,212,0.4) 1px, transparent 1px)',
-          backgroundSize: '40px 40px',
+            "linear-gradient(rgba(6,182,212,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(6,182,212,0.4) 1px, transparent 1px)",
+          backgroundSize: "40px 40px",
         }}
         aria-hidden="true"
       />
 
       <div className="relative z-10 flex flex-col items-center gap-5 px-4 w-full max-w-[300px]">
-
         {/* Panel chamfer + frame neon (versi mini panel hero) */}
-        <div className="lb-wrap relative w-full" style={{ filter: 'drop-shadow(0 0 14px rgba(29,78,216,0.5))' }}>
+        <div
+          className="lb-wrap relative w-full"
+          style={{ filter: "drop-shadow(0 0 14px rgba(29,78,216,0.5))" }}
+        >
           <div
             className="absolute inset-0 pointer-events-none z-20"
             style={{ clipPath: CHAMFER, background: FRAME_GRADIENT }}
@@ -91,8 +85,16 @@ export default function Loading() {
             className="relative bg-slate-900/75 backdrop-blur-md px-5 py-6 sm:px-6 sm:py-7 text-center overflow-hidden"
             style={{ clipPath: CHAMFER }}
           >
-            <div className="lb-line-t absolute top-0 left-4 w-9 h-[2px] bg-gradient-to-r from-blue-500 to-slate-300/80" style={{ boxShadow: '0 0 8px rgba(59,130,246,0.7)' }} aria-hidden="true" />
-            <div className="lb-line-b absolute bottom-0 right-4 w-9 h-[2px] bg-gradient-to-l from-blue-500 to-slate-300/80" style={{ boxShadow: '0 0 8px rgba(148,163,184,0.6)' }} aria-hidden="true" />
+            <div
+              className="lb-line-t absolute top-0 left-4 w-9 h-[2px] bg-gradient-to-r from-blue-500 to-slate-300/80"
+              style={{ boxShadow: "0 0 8px rgba(59,130,246,0.7)" }}
+              aria-hidden="true"
+            />
+            <div
+              className="lb-line-b absolute bottom-0 right-4 w-9 h-[2px] bg-gradient-to-l from-blue-500 to-slate-300/80"
+              style={{ boxShadow: "0 0 8px rgba(148,163,184,0.6)" }}
+              aria-hidden="true"
+            />
 
             {/* Label status + garis V, seperti label hero */}
             <div className="inline-flex flex-col items-center mb-4">
@@ -100,7 +102,14 @@ export default function Loading() {
                 <span>Loading</span>
                 <span className="lb-cursor ml-0.5">_</span>
               </span>
-              <svg className="w-8 h-1.5 text-cyan-400 mt-1" viewBox="0 0 40 10" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <svg
+                className="w-8 h-1.5 text-cyan-400 mt-1"
+                viewBox="0 0 40 10"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
                 <path d="M 0 0 L 20 8 L 40 0" />
               </svg>
             </div>
@@ -112,8 +121,14 @@ export default function Loading() {
                 style={{ fontFamily: "'Rajdhani','Orbitron',sans-serif" }}
                 aria-hidden="true"
               >
-                {['L', 'I', 'B', 'I'].map((ch, i) => (
-                  <span key={i} className="lb-letter" style={{ animationDelay: `${i * 0.06}s` }}>{ch}</span>
+                {["L", "I", "B", "I"].map((ch, i) => (
+                  <span
+                    key={i}
+                    className="lb-letter"
+                    style={{ animationDelay: `${i * 0.06}s` }}
+                  >
+                    {ch}
+                  </span>
                 ))}
                 <img
                   src="/libix-logo.png"
@@ -126,7 +141,10 @@ export default function Loading() {
         </div>
 
         {/* Garis glow bawah dengan sorotan yang menyapu (pengganti progress bar) */}
-        <div className="relative w-28 sm:w-36 h-[2px] bg-cyan-400/15 overflow-hidden" aria-hidden="true">
+        <div
+          className="relative w-28 sm:w-36 h-[2px] bg-cyan-400/15 overflow-hidden"
+          aria-hidden="true"
+        >
           <div className="lb-sweep absolute inset-y-0 w-1/3 bg-cyan-400 shadow-[0_0_15px_#22d3ee,0_0_30px_#22d3ee]" />
         </div>
       </div>
