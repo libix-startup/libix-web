@@ -15,7 +15,7 @@ const FRAME_GRADIENT = "linear-gradient(90deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1
 const SLIDE_MS = 700;
 
 const completedProjects = [
-  { image: '/preview/POS(Point_Of_Sale).webp', titleKey: 'klien.project_pos' },
+  { image: '/preview/pos-point-of-sale.webp', titleKey: 'klien.project_pos' },
   { image: '/preview/booking-hotel-atau-penginapan.webp', titleKey: 'klien.project_hotel' },
   { image: '/preview/grafik-dan-manajemen-bisnis.webp', titleKey: 'klien.project_analytics' },
   { image: '/preview/manajemen-operasional-pendidikan-dan-absensi-sekolah.webp', titleKey: 'klien.project_school' },
@@ -248,7 +248,7 @@ function ProjectSlider() {
   useEffect(() => {
     [(slide.current + 1) % total, (slide.current - 1 + total) % total].forEach((i) => {
       const img = new Image();
-      img.src = encodeURI(completedProjects[i].image);
+      img.src = completedProjects[i].image;
     });
   }, [slide.current, total]);
 
@@ -280,7 +280,7 @@ function ProjectSlider() {
 
   const renderSlide = (index, cls) => (
     <div key={index} className={`absolute inset-0 ${cls}`}>
-      <img src={encodeURI(completedProjects[index].image)} alt={t(completedProjects[index].titleKey)} className="w-full h-full object-contain select-none" draggable={false} />
+      <img src={completedProjects[index].image} alt={t(completedProjects[index].titleKey)} className="w-full h-full object-contain select-none" draggable={false} />
     </div>
   );
 
