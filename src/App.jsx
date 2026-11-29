@@ -538,7 +538,7 @@ function ProjectSlider() {
     [(slide.current + 1) % total, (slide.current - 1 + total) % total].forEach(
       (i) => {
         const img = new Image();
-        img.src = completedProjects[i].image;
+        img.src = encodeURI(completedProjects[i].image);
       },
     );
   }, [slide.current, total]);
@@ -579,7 +579,7 @@ function ProjectSlider() {
   const renderSlide = (index, cls) => (
     <div key={index} className={`absolute inset-0 ${cls}`}>
       <img
-        src={completedProjects[index].image}
+        src={encodeURI(completedProjects[index].image)}
         alt={t(completedProjects[index].titleKey)}
         className="w-full h-full object-contain select-none"
         draggable={false}
