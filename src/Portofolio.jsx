@@ -15,17 +15,17 @@ const FRAME_GRADIENT = "linear-gradient(90deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1
 const SLIDE_MS = 700;
 
 const completedProjects = [
-  { image: '/preview/project-pos.webp', titleKey: 'klien.project_pos' },
-  { image: '/preview/project-hotel.webp', titleKey: 'klien.project_hotel' },
-  { image: '/preview/project-analytics.webp', titleKey: 'klien.project_analytics' },
-  { image: '/preview/project-school.webp', titleKey: 'klien.project_school' },
-  { image: '/preview/project-pesantren.webp', titleKey: 'klien.project_pesantren' },
-  { image: '/preview/project-inventory.webp', titleKey: 'klien.project_inventory' },
-  { image: '/preview/project-ecommerce.webp', titleKey: 'klien.project_ecommerce' },
-  { image: '/preview/project-team.webp', titleKey: 'klien.project_team' },
-  { image: '/preview/project-rental.webp', titleKey: 'klien.project_rental' },
-  { image: '/preview/project-blog.webp', titleKey: 'klien.project_blog' },
-  { image: '/preview/project-chatbot.webp', titleKey: 'klien.project_chatbot' },
+  { image: previewProjectPos, titleKey: 'klien.project_pos' },
+  { image: previewProjectHotel, titleKey: 'klien.project_hotel' },
+  { image: previewProjectAnalytics, titleKey: 'klien.project_analytics' },
+  { image: previewProjectSchool, titleKey: 'klien.project_school' },
+  { image: previewProjectPesantren, titleKey: 'klien.project_pesantren' },
+  { image: previewProjectInventory, titleKey: 'klien.project_inventory' },
+  { image: previewProjectEcommerce, titleKey: 'klien.project_ecommerce' },
+  { image: previewProjectTeam, titleKey: 'klien.project_team' },
+  { image: previewProjectRental, titleKey: 'klien.project_rental' },
+  { image: previewProjectBlog, titleKey: 'klien.project_blog' },
+  { image: previewProjectChatbot, titleKey: 'klien.project_chatbot' },
 ];
 
 function SectionHeader({ label, title, subtitle }) {
@@ -348,17 +348,17 @@ export default function Portofolio() {
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const products = [
-    { id: "flavory", name: "Flavory.id", category: "saas", logo: "/src/assets/logos/flavory-logo.png", descKey: "portofolio.flavory_desc", year: "2024", status: "active", link: "https://flavory.id" },
-    { id: "keyflavory", name: "Key.Flavory.id", category: "saas", logo: "/src/assets/logos/keyflavory-logo.png", descKey: "portofolio.keyflavory_desc", year: "2024", status: "active", link: "https://key.flavory.id" },
-    { id: "minelove", name: "MineLove", category: "app", logo: "/src/assets/logos/minelove-logo.png", descKey: "portofolio.minelove_desc", year: "2024", status: "active", link: "/apk/minelove-app.apk" },
-    { id: "penote", name: "PeNote", category: "app", logo: "/src/assets/logos/penote-logo.png", descKey: "portofolio.penote_desc", year: "2024", status: "development", link: null },
-    { id: "jexel", name: "JeXel", category: "game", logo: "/src/assets/logos/jexel-logo.jpg", descKey: "portofolio.jexel_desc", year: "2024", status: "development", link: null },
+    { id: "flavory", name: "Flavory.id", category: "saas", logo: flavoryLogo, descKey: "portofolio.flavory_desc", year: "2024", status: "active", link: "https://flavory.id" },
+    { id: "keyflavory", name: "Key.Flavory.id", category: "saas", logo: keyflavoryLogo, descKey: "portofolio.keyflavory_desc", year: "2024", status: "active", link: "https://key.flavory.id" },
+    { id: "minelove", name: "MineLove", category: "app", logo: mineloveLogo, descKey: "portofolio.minelove_desc", year: "2024", status: "active", link: "/apk/minelove-app.apk" },
+    { id: "penote", name: "PeNote", category: "app", logo: penoteLogo, descKey: "portofolio.penote_desc", year: "2024", status: "development", link: null },
+    { id: "jexel", name: "JeXel", category: "game", logo: jexelLogo, descKey: "portofolio.jexel_desc", year: "2024", status: "development", link: null },
     { id: "flavoryai", name: "FlavoryAI", category: "ai", mascot: true, descKey: "portofolio.mineai_desc", year: "2025", status: "development", link: null },
   ];
 
   const clients = [
-    { name: "PineCoffe", industryKey: "portofolio.client_1_industry", projectKey: "portofolio.client_1_project", testimonialKey: "portofolio.client_1_testimonial", year: "2024", image: "/src/assets/reviews/flavory1.png" },
-    { name: "HomePlate", industryKey: "portofolio.client_2_industry", projectKey: "portofolio.client_2_project", testimonialKey: "portofolio.client_2_testimonial", year: "2024", image: "/src/assets/reviews/flavory2.png" },
+    { name: "PineCoffe", industryKey: "portofolio.client_1_industry", projectKey: "portofolio.client_1_project", testimonialKey: "portofolio.client_1_testimonial", year: "2024", image: flavory1Review },
+    { name: "HomePlate", industryKey: "portofolio.client_2_industry", projectKey: "portofolio.client_2_project", testimonialKey: "portofolio.client_2_testimonial", year: "2024", image: flavory2Review },
     { name: "PT BRYCLO MEGA JAYA", industry: "E-commerce", project: "Web & App Development - E-commerce Platform", year: null, image: null },
   ];
 
