@@ -15,17 +15,17 @@ const FRAME_GRADIENT = "linear-gradient(90deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1
 const SLIDE_MS = 700;
 
 const completedProjects = [
-  { image: previewProjectPos, titleKey: 'klien.project_pos' },
-  { image: previewProjectHotel, titleKey: 'klien.project_hotel' },
-  { image: previewProjectAnalytics, titleKey: 'klien.project_analytics' },
-  { image: previewProjectSchool, titleKey: 'klien.project_school' },
-  { image: previewProjectPesantren, titleKey: 'klien.project_pesantren' },
-  { image: previewProjectInventory, titleKey: 'klien.project_inventory' },
-  { image: previewProjectEcommerce, titleKey: 'klien.project_ecommerce' },
-  { image: previewProjectTeam, titleKey: 'klien.project_team' },
-  { image: previewProjectRental, titleKey: 'klien.project_rental' },
-  { image: previewProjectBlog, titleKey: 'klien.project_blog' },
-  { image: previewProjectChatbot, titleKey: 'klien.project_chatbot' },
+  { image: '/project-pos.webp', titleKey: 'klien.project_pos' },
+  { image: '/project-hotel.webp', titleKey: 'klien.project_hotel' },
+  { image: '/project-analytics.webp', titleKey: 'klien.project_analytics' },
+  { image: '/project-school.webp', titleKey: 'klien.project_school' },
+  { image: '/project-pesantren.webp', titleKey: 'klien.project_pesantren' },
+  { image: '/project-inventory.webp', titleKey: 'klien.project_inventory' },
+  { image: '/project-ecommerce.webp', titleKey: 'klien.project_ecommerce' },
+  { image: '/project-team.webp', titleKey: 'klien.project_team' },
+  { image: '/project-rental.webp', titleKey: 'klien.project_rental' },
+  { image: '/project-blog.webp', titleKey: 'klien.project_blog' },
+  { image: '/project-chatbot.webp', titleKey: 'klien.project_chatbot' },
 ];
 
 function SectionHeader({ label, title, subtitle }) {

@@ -54,17 +54,17 @@ const techStack = [
 ];
 
 const completedProjects = [
-  { image: "/preview/project-pos.webp", titleKey: "klien.project_pos" },
-  { image: "/preview/project-hotel.webp", titleKey: "klien.project_hotel" },
-  { image: "/preview/project-analytics.webp", titleKey: "klien.project_analytics" },
-  { image: "/preview/project-school.webp", titleKey: "klien.project_school" },
-  { image: "/preview/project-pesantren.webp", titleKey: "klien.project_pesantren" },
-  { image: "/preview/project-inventory.webp", titleKey: "klien.project_inventory" },
-  { image: "/preview/project-ecommerce.webp", titleKey: "klien.project_ecommerce" },
-  { image: "/preview/project-team.webp", titleKey: "klien.project_team" },
-  { image: "/preview/project-rental.webp", titleKey: "klien.project_rental" },
-  { image: "/preview/project-blog.webp", titleKey: "klien.project_blog" },
-  { image: "/preview/project-chatbot.webp", titleKey: "klien.project_chatbot" },
+  { image: "/project-pos.webp", titleKey: "klien.project_pos" },
+  { image: "/project-hotel.webp", titleKey: "klien.project_hotel" },
+  { image: "/project-analytics.webp", titleKey: "klien.project_analytics" },
+  { image: "/project-school.webp", titleKey: "klien.project_school" },
+  { image: "/project-pesantren.webp", titleKey: "klien.project_pesantren" },
+  { image: "/project-inventory.webp", titleKey: "klien.project_inventory" },
+  { image: "/project-ecommerce.webp", titleKey: "klien.project_ecommerce" },
+  { image: "/project-team.webp", titleKey: "klien.project_team" },
+  { image: "/project-rental.webp", titleKey: "klien.project_rental" },
+  { image: "/project-blog.webp", titleKey: "klien.project_blog" },
+  { image: "/project-chatbot.webp", titleKey: "klien.project_chatbot" },
 ];
 
 const PAGE_COMPONENTS = {
