@@ -26,6 +26,17 @@ import {
   LEGACY_PATHS,
   PAGE_PATHS,
 } from "./routing";
+import projectPos from "../public/project-pos.webp";
+import projectHotel from "../public/project-hotel.webp";
+import projectAnalytics from "../public/project-analytics.webp";
+import projectSchool from "../public/project-school.webp";
+import projectPesantren from "../public/project-pesantren.webp";
+import projectInventory from "../public/project-inventory.webp";
+import projectEcommerce from "../public/project-ecommerce.webp";
+import projectTeam from "../public/project-team.webp";
+import projectRental from "../public/project-rental.webp";
+import projectBlog from "../public/project-blog.webp";
+import projectChatbot from "../public/project-chatbot.webp";
 
 const techStack = [
   { name: "HTML", icon: "devicon-html5-plain colored" },
@@ -54,17 +65,17 @@ const techStack = [
 ];
 
 const completedProjects = [
-  { image: "/project-pos.webp", titleKey: "klien.project_pos" },
-  { image: "/project-hotel.webp", titleKey: "klien.project_hotel" },
-  { image: "/project-analytics.webp", titleKey: "klien.project_analytics" },
-  { image: "/project-school.webp", titleKey: "klien.project_school" },
-  { image: "/project-pesantren.webp", titleKey: "klien.project_pesantren" },
-  { image: "/project-inventory.webp", titleKey: "klien.project_inventory" },
-  { image: "/project-ecommerce.webp", titleKey: "klien.project_ecommerce" },
-  { image: "/project-team.webp", titleKey: "klien.project_team" },
-  { image: "/project-rental.webp", titleKey: "klien.project_rental" },
-  { image: "/project-blog.webp", titleKey: "klien.project_blog" },
-  { image: "/project-chatbot.webp", titleKey: "klien.project_chatbot" },
+  { image: projectPos, titleKey: "klien.project_pos" },
+  { image: projectHotel, titleKey: "klien.project_hotel" },
+  { image: projectAnalytics, titleKey: "klien.project_analytics" },
+  { image: projectSchool, titleKey: "klien.project_school" },
+  { image: projectPesantren, titleKey: "klien.project_pesantren" },
+  { image: projectInventory, titleKey: "klien.project_inventory" },
+  { image: projectEcommerce, titleKey: "klien.project_ecommerce" },
+  { image: projectTeam, titleKey: "klien.project_team" },
+  { image: projectRental, titleKey: "klien.project_rental" },
+  { image: projectBlog, titleKey: "klien.project_blog" },
+  { image: projectChatbot, titleKey: "klien.project_chatbot" },
 ];
 
 const PAGE_COMPONENTS = {

@@ -7,6 +7,17 @@ import Wa from "./layouts/Wa";
 import Robot1 from "./layouts/Robot1";
 import Robot2 from "./layouts/Robot2";
 import FlavoryFace from "./layouts/FlavoryFace";
+import projectPos from "../public/project-pos.webp";
+import projectHotel from "../public/project-hotel.webp";
+import projectAnalytics from "../public/project-analytics.webp";
+import projectSchool from "../public/project-school.webp";
+import projectPesantren from "../public/project-pesantren.webp";
+import projectInventory from "../public/project-inventory.webp";
+import projectEcommerce from "../public/project-ecommerce.webp";
+import projectTeam from "../public/project-team.webp";
+import projectRental from "../public/project-rental.webp";
+import projectBlog from "../public/project-blog.webp";
+import projectChatbot from "../public/project-chatbot.webp";
 
 const CHAMFER_SM = "polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px)";
 const CHAMFER_XS = "polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px)";
@@ -15,17 +26,17 @@ const FRAME_GRADIENT = "linear-gradient(90deg,#1d4ed8,#94a3b8,#e2e8f0,#94a3b8,#1
 const SLIDE_MS = 700;
 
 const completedProjects = [
-  { image: '/project-pos.webp', titleKey: 'klien.project_pos' },
-  { image: '/project-hotel.webp', titleKey: 'klien.project_hotel' },
-  { image: '/project-analytics.webp', titleKey: 'klien.project_analytics' },
-  { image: '/project-school.webp', titleKey: 'klien.project_school' },
-  { image: '/project-pesantren.webp', titleKey: 'klien.project_pesantren' },
-  { image: '/project-inventory.webp', titleKey: 'klien.project_inventory' },
-  { image: '/project-ecommerce.webp', titleKey: 'klien.project_ecommerce' },
-  { image: '/project-team.webp', titleKey: 'klien.project_team' },
-  { image: '/project-rental.webp', titleKey: 'klien.project_rental' },
-  { image: '/project-blog.webp', titleKey: 'klien.project_blog' },
-  { image: '/project-chatbot.webp', titleKey: 'klien.project_chatbot' },
+  { image: projectPos, titleKey: 'klien.project_pos' },
+  { image: projectHotel, titleKey: 'klien.project_hotel' },
+  { image: projectAnalytics, titleKey: 'klien.project_analytics' },
+  { image: projectSchool, titleKey: 'klien.project_school' },
+  { image: projectPesantren, titleKey: 'klien.project_pesantren' },
+  { image: projectInventory, titleKey: 'klien.project_inventory' },
+  { image: projectEcommerce, titleKey: 'klien.project_ecommerce' },
+  { image: projectTeam, titleKey: 'klien.project_team' },
+  { image: projectRental, titleKey: 'klien.project_rental' },
+  { image: projectBlog, titleKey: 'klien.project_blog' },
+  { image: projectChatbot, titleKey: 'klien.project_chatbot' },
 ];
 
 function SectionHeader({ label, title, subtitle }) {
