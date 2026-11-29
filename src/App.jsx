@@ -54,44 +54,17 @@ const techStack = [
 ];
 
 const completedProjects = [
-  { image: "/preview/pos-point-of-sale.webp", titleKey: "klien.project_pos" },
-  {
-    image: "/preview/booking-hotel-atau-penginapan.webp",
-    titleKey: "klien.project_hotel",
-  },
-  {
-    image: "/preview/grafik-dan-manajemen-bisnis.webp",
-    titleKey: "klien.project_analytics",
-  },
-  {
-    image: "/preview/manajemen-operasional-pendidikan-dan-absensi-sekolah.webp",
-    titleKey: "klien.project_school",
-  },
-  {
-    image: "/preview/manajemen-operasional-pendidikan-pondok-pesantren.webp",
-    titleKey: "klien.project_pesantren",
-  },
-  {
-    image: "/preview/pengelolaan-stok-gudang-perusahaan-material.webp",
-    titleKey: "klien.project_inventory",
-  },
-  {
-    image: "/preview/platform-e-commerce.webp",
-    titleKey: "klien.project_ecommerce",
-  },
-  {
-    image: "/preview/platform-manajemen-tim.webp",
-    titleKey: "klien.project_team",
-  },
-  {
-    image: "/preview/platform-penyewaan-alat-atau-barang.webp",
-    titleKey: "klien.project_rental",
-  },
-  {
-    image: "/preview/situs-blog-dan-artikel.webp",
-    titleKey: "klien.project_blog",
-  },
-  { image: "/preview/chatbot-AI.webp", titleKey: "klien.project_chatbot" },
+  { image: "/preview/project-pos.webp", titleKey: "klien.project_pos" },
+  { image: "/preview/project-hotel.webp", titleKey: "klien.project_hotel" },
+  { image: "/preview/project-analytics.webp", titleKey: "klien.project_analytics" },
+  { image: "/preview/project-school.webp", titleKey: "klien.project_school" },
+  { image: "/preview/project-pesantren.webp", titleKey: "klien.project_pesantren" },
+  { image: "/preview/project-inventory.webp", titleKey: "klien.project_inventory" },
+  { image: "/preview/project-ecommerce.webp", titleKey: "klien.project_ecommerce" },
+  { image: "/preview/project-team.webp", titleKey: "klien.project_team" },
+  { image: "/preview/project-rental.webp", titleKey: "klien.project_rental" },
+  { image: "/preview/project-blog.webp", titleKey: "klien.project_blog" },
+  { image: "/preview/project-chatbot.webp", titleKey: "klien.project_chatbot" },
 ];
 
 const PAGE_COMPONENTS = {
