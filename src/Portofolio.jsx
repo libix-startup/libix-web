@@ -348,17 +348,17 @@ export default function Portofolio() {
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const products = [
-    { id: "flavory", name: "Flavory.id", category: "saas", logo: flavoryLogo, descKey: "portofolio.flavory_desc", year: "2024", status: "active", link: "https://flavory.id" },
-    { id: "keyflavory", name: "Key.Flavory.id", category: "saas", logo: keyflavoryLogo, descKey: "portofolio.keyflavory_desc", year: "2024", status: "active", link: "https://key.flavory.id" },
-    { id: "minelove", name: "MineLove", category: "app", logo: mineloveLogo, descKey: "portofolio.minelove_desc", year: "2024", status: "active", link: "/apk/minelove-app.apk" },
-    { id: "penote", name: "PeNote", category: "app", logo: penoteLogo, descKey: "portofolio.penote_desc", year: "2024", status: "development", link: null },
-    { id: "jexel", name: "JeXel", category: "game", logo: jexelLogo, descKey: "portofolio.jexel_desc", year: "2024", status: "development", link: null },
+    { id: "flavory", name: "Flavory.id", category: "saas", logo: "/src/assets/logos/flavory-logo.png", descKey: "portofolio.flavory_desc", year: "2024", status: "active", link: "https://flavory.id" },
+    { id: "keyflavory", name: "Key.Flavory.id", category: "saas", logo: "/src/assets/logos/keyflavory-logo.png", descKey: "portofolio.keyflavory_desc", year: "2024", status: "active", link: "https://key.flavory.id" },
+    { id: "minelove", name: "MineLove", category: "app", logo: "/src/assets/logos/minelove-logo.png", descKey: "portofolio.minelove_desc", year: "2024", status: "active", link: "/apk/minelove-app.apk" },
+    { id: "penote", name: "PeNote", category: "app", logo: "/src/assets/logos/penote-logo.png", descKey: "portofolio.penote_desc", year: "2024", status: "development", link: null },
+    { id: "jexel", name: "JeXel", category: "game", logo: "/src/assets/logos/jexel-logo.jpg", descKey: "portofolio.jexel_desc", year: "2024", status: "development", link: null },
     { id: "flavoryai", name: "FlavoryAI", category: "ai", mascot: true, descKey: "portofolio.mineai_desc", year: "2025", status: "development", link: null },
   ];
 
   const clients = [
-    { name: "PineCoffe", industryKey: "portofolio.client_1_industry", projectKey: "portofolio.client_1_project", testimonialKey: "portofolio.client_1_testimonial", year: "2024", image: flavory1Review },
-    { name: "HomePlate", industryKey: "portofolio.client_2_industry", projectKey: "portofolio.client_2_project", testimonialKey: "portofolio.client_2_testimonial", year: "2024", image: flavory2Review },
+    { name: "PineCoffe", industryKey: "portofolio.client_1_industry", projectKey: "portofolio.client_1_project", testimonialKey: "portofolio.client_1_testimonial", year: "2024", image: "/src/assets/reviews/flavory1.png" },
+    { name: "HomePlate", industryKey: "portofolio.client_2_industry", projectKey: "portofolio.client_2_project", testimonialKey: "portofolio.client_2_testimonial", year: "2024", image: "/src/assets/reviews/flavory2.png" },
     { name: "PT BRYCLO MEGA JAYA", industry: "E-commerce", project: "Web & App Development - E-commerce Platform", year: null, image: null },
   ];
 
