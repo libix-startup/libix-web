@@ -26,17 +26,17 @@ import {
   LEGACY_PATHS,
   PAGE_PATHS,
 } from "./routing";
-import projectPos from "../public/project-pos.webp";
-import projectHotel from "../public/project-hotel.webp";
-import projectAnalytics from "../public/project-analytics.webp";
-import projectSchool from "../public/project-school.webp";
-import projectPesantren from "../public/project-pesantren.webp";
-import projectInventory from "../public/project-inventory.webp";
-import projectEcommerce from "../public/project-ecommerce.webp";
-import projectTeam from "../public/project-team.webp";
-import projectRental from "../public/project-rental.webp";
-import projectBlog from "../public/project-blog.webp";
-import projectChatbot from "../public/project-chatbot.webp";
+import projectPos from "./assets/projects/project-pos.webp";
+import projectHotel from "./assets/projects/project-hotel.webp";
+import projectAnalytics from "./assets/projects/project-analytics.webp";
+import projectSchool from "./assets/projects/project-school.webp";
+import projectPesantren from "./assets/projects/project-pesantren.webp";
+import projectInventory from "./assets/projects/project-inventory.webp";
+import projectEcommerce from "./assets/projects/project-ecommerce.webp";
+import projectTeam from "./assets/projects/project-team.webp";
+import projectRental from "./assets/projects/project-rental.webp";
+import projectBlog from "./assets/projects/project-blog.webp";
+import projectChatbot from "./assets/projects/project-chatbot.webp";
 
 const techStack = [
   { name: "HTML", icon: "devicon-html5-plain colored" },
