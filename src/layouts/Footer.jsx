@@ -77,6 +77,7 @@ export default function Footer() {
 
   const navLinks = [
     { labelKey: "footer.about", page: "about" },
+    { labelKey: "footer.portofolio", path: "/portofolio" },
     { labelKey: "footer.terms", page: "terms" },
     { labelKey: "footer.privacy", page: "privacy" },
     { labelKey: "footer.faq", page: "faq" },
@@ -168,7 +169,7 @@ export default function Footer() {
             {navLinks.map((link) => (
               <Link
                 key={link.labelKey}
-                to={getLocalizedPath(link.page, language)}
+                to={link.path || getLocalizedPath(link.page, language)}
                 className={`group text-sm text-slate-400 hover:text-cyan-300 transition-colors duration-200 w-fit flex items-center gap-3 ${focusRing}`}
               >
                 <Marker className="text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
